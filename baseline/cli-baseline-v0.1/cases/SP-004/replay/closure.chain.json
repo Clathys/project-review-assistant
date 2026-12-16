@@ -1,0 +1,115 @@
+{
+  "targets": [
+    {
+      "id": "D01",
+      "name": "串口波特率",
+      "target": "9600",
+      "unit": "bit/s",
+      "verification_stage": "样机联调",
+      "evidence": [
+        {
+          "block_id": "B0004"
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "name": "OLED 刷新周期",
+      "target": "不超过 3",
+      "unit": "秒",
+      "verification_stage": "样机联调",
+      "evidence": [
+        {
+          "block_id": "B0005"
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "name": "低水位停泵",
+      "target": "2 秒内停泵",
+      "unit": "",
+      "verification_stage": "样机联调",
+      "evidence": [
+        {
+          "block_id": "B0006"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "D01",
+      "test_item_id": "D01",
+      "change_status": "documented",
+      "result_status": "supported",
+      "reason": "CR-01 批准改为 115200，测试与结题值一致。",
+      "design_evidence": [
+        {
+          "block_id": "B0004"
+        }
+      ],
+      "test_evidence": [
+        {
+          "block_id": "B0004"
+        }
+      ],
+      "closure_evidence": [
+        {
+          "block_id": "B0004"
+        }
+      ],
+      "change_evidence": [
+        {
+          "block_id": "B0008"
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "test_item_id": "D02",
+      "change_status": "unjustified",
+      "result_status": "contradicted",
+      "reason": "3 秒改为 1 秒未见变更依据，实测最长 2 秒。",
+      "design_evidence": [
+        {
+          "block_id": "B0005"
+        }
+      ],
+      "test_evidence": [
+        {
+          "block_id": "B0005"
+        }
+      ],
+      "closure_evidence": [
+        {
+          "block_id": "B0005"
+        }
+      ],
+      "change_evidence": []
+    },
+    {
+      "id": "D03",
+      "test_item_id": "D03",
+      "change_status": "unchanged",
+      "result_status": "missing",
+      "reason": "保留 2 秒停泵目标，尚无实测。",
+      "design_evidence": [
+        {
+          "block_id": "B0006"
+        }
+      ],
+      "test_evidence": [
+        {
+          "block_id": "B0006"
+        }
+      ],
+      "closure_evidence": [
+        {
+          "block_id": "B0006"
+        }
+      ],
+      "change_evidence": []
+    }
+  ]
+}

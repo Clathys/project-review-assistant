@@ -1,0 +1,10 @@
+{
+    "archived_at": "2026-12-15T18:16:50.077971+00:00",
+    "project_id": "sp-004",
+    "document_id": "closure",
+    "source_sha256": "d95407151a02af8703abff174626a5d8aa57f317a4378ea22469c325c6831e7e",
+    "reports": {
+        "review-report.docx": "958c47bab7819f30fa5d52bf1fa5526191795e9aed384d56b54d902f997097cc",
+        "review-report.html": "cac7893556dd5633420d80652f101e31906202d4b37d98c15cd1c88fe1a34644"
+    }
+}

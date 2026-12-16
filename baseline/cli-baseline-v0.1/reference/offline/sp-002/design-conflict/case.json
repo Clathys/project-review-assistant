@@ -1,0 +1,20 @@
+{
+    "schema_version": "1.0",
+    "project_id": "sp-002",
+    "document_id": "design-conflict",
+    "source_name": "design-conflict.docx",
+    "source_sha256": "3c23e4b78f6eedbc5720d1fea87765e7364118d580bb75b960a6a76ed55304ce",
+    "document_sha256": "9d0d08bd3050ed78e9df681c86abf7f7b0c3d2fd2e299be1e68a7d856f9dcc29",
+    "document_type": {
+        "type": "design_report",
+        "label": "设计报告",
+        "source": "title",
+        "evidence": {
+            "block_id": "B0002",
+            "text": "基础版实物制作设计报告  V1.0  /  2026年12月10日"
+        },
+        "template_version": "0.1"
+    },
+    "required_predecessors": [],
+    "received_at": "2026-12-15T18:16:44.519496+00:00"
+}

@@ -1,0 +1,87 @@
+{
+    "schema_version": "1.0",
+    "metadata": {
+        "file_name": "prototype-test.docx",
+        "file_type": "docx",
+        "parsed_at": "2026-12-15T18:16:45.891435+00:00",
+        "block_count": 8
+    },
+    "blocks": [
+        {
+            "type": "paragraph",
+            "block_index": 0,
+            "style": "Title",
+            "text": "SmartPlant 单盆样机",
+            "block_id": "B0001",
+            "heading_path": []
+        },
+        {
+            "type": "paragraph",
+            "block_index": 1,
+            "style": "Normal",
+            "text": "样机测试报告 V1.0",
+            "block_id": "B0002",
+            "heading_path": []
+        },
+        {
+            "type": "paragraph",
+            "block_index": 2,
+            "style": "Heading 1",
+            "text": "样机联调",
+            "block_id": "B0003",
+            "heading_path": [
+                "样机联调"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 3,
+            "style": "Normal",
+            "text": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。",
+            "block_id": "B0004",
+            "heading_path": [
+                "样机联调"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 4,
+            "style": "Normal",
+            "text": "OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。",
+            "block_id": "B0005",
+            "heading_path": [
+                "样机联调"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 5,
+            "style": "Normal",
+            "text": "本次为样机联调，低水位停泵尚未安排实测。",
+            "block_id": "B0006",
+            "heading_path": [
+                "样机联调"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 6,
+            "style": "Heading 1",
+            "text": "范围说明",
+            "block_id": "B0007",
+            "heading_path": [
+                "范围说明"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 7,
+            "style": "Normal",
+            "text": "本文件记录当前样机联调范围。",
+            "block_id": "B0008",
+            "heading_path": [
+                "范围说明"
+            ]
+        }
+    ]
+}

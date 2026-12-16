@@ -1,0 +1,20 @@
+{
+    "schema_version": "1.0",
+    "project_id": "sp-004",
+    "document_id": "initiation",
+    "source_name": "initiation.docx",
+    "source_sha256": "c0a2f99895178bab818a1120154a86217c66a316c5266945523ad817536f664b",
+    "document_sha256": "3be983314468c875d814103f24ae033736741209c56a654d9e7ad126f38d13f4",
+    "document_type": {
+        "type": "initiation_analysis",
+        "label": "立项分析报告",
+        "source": "title",
+        "evidence": {
+            "block_id": "B0002",
+            "text": "立项分析报告 V1.0"
+        },
+        "template_version": "0.1"
+    },
+    "required_predecessors": [],
+    "received_at": "2026-12-15T18:16:46.982931+00:00"
+}

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>研发文档审查报告</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #172435; background: #f3f6f9; font: 16px/1.7 system-ui, "Microsoft YaHei", sans-serif; }
+main { max-width: 76ch; margin: 2rem auto; padding: clamp(1.2rem, 4vw, 3.2rem); background: #fff; overflow-wrap: anywhere; }
+h1, h2, h3 { line-height: 1.35; }
+h1 { margin: 0 0 .4rem; font-size: clamp(1.65rem, 5vw, 2.35rem); }
+h2 { margin: 2rem 0 .8rem; padding-bottom: .4rem; border-bottom: 1px solid #dbe3ec; }
+h3 { margin: 1.1rem 0 .5rem; }
+p { margin: .4rem 0; }
+p, blockquote { white-space: pre-wrap; }
+.subtitle { color: #274e6a; font-weight: 600; margin-bottom: .8rem; }
+.meta { color: #47576a; font-size: .92rem; }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: .8rem 0; text-align: left; }
+th, td { padding: .45rem .6rem; border-bottom: 1px solid #dbe3ec; }
+th { background: #eaf0f6; }
+blockquote { margin: .35rem 0 .45rem; padding-left: .8rem; border-left: 3px solid #8eabc0; color: #34475c; }
+@media (max-width: 600px) { main { margin: 0; } }
+@media print { body { background: #fff; } main { margin: 0; padding: 0; } h2, h3 { break-after: avoid; } }
+</style>
+</head>
+<body>
+<main>
+<h1 class="title">研发文档审查报告</h1>
+<p class="subtitle">具有Wi-Fi通信的智能种植系统</p>
+<p class="meta">原文  test.docx</p>
+<p class="meta">审查范围  嵌入式项目，需求与方案设计，设计报告</p>
+<p class="meta">报告门禁  三道门禁通过，覆盖 54 个文档部分</p>
+<h2 class="heading">总体评价</h2>
+<table><thead><tr><th scope="col">已满足</th><th scope="col">发现问题</th><th scope="col">证据不足</th><th scope="col">不适用</th></tr></thead><tbody><tr><td>7</td><td>1</td><td>0</td><td>2</td></tr></tbody></table>
+<p class="body">产品画像  本次审查围绕《具有Wi-Fi通信的智能种植系统》的需求与方案设计阶段文档展开。</p>
+<p class="body">短板与补证  审查结果记录了 1 条问题、0 条证据不足。</p>
+<p class="body">补充核对  本报告列出 3 条独立候选提示，请结合对应原文章节判断。</p>
+<h2 class="heading">问题与补证</h2>
+<h3 class="entry">CON-002  实测与结论的可比性和证据支撑（发现问题）</h3>
+<p class="body">审查判断  文档多次声明报告是设计基线而非实测报告，第16章验收表的结果均为“未测试”，第13章JSON为接口示例；这些状态本身不构成已完成验证结论。但第14章直接给出了“D=3186、W=1123”并称来自旧资料，未标明旧装置、原电路及标定条件，容易被误读为当前最终电路结果，也缺少可用于比较的测试工况和记录。</p>
+<p class="body">处理建议  删除或弱化旧端点数值，明确其仅作历史参考资料；若必须保留，应补充来源、原电路、传感器版本、标定条件及记录位置，并将当前装置端点统一标为待最终电路实测。</p>
+<blockquote class="evidence">原文摘录  13  Wi-Fi网页与数据接口（B0083）「以上是接口示例，不是实测数据。无效测量值用null，valid=false；不可把NaN直接写入JSON，不可用0冒充正常值。各传感器成功采样时才更新时间戳。」</blockquote>
+<blockquote class="evidence">原文摘录  14  传感器标定与参数设置 / 土壤两点标定必须在最终电路上做（B0091）「soil_index = clamp((D - raw) × 100.0 / (D - W), 0, 100)
+校准有效条件：D/W在50~4000之间，且D-W≥200 ADC计数
+本方案若测得方向相反，先检查型号/电路，不静默套用原公式
+D=3186、W=1123来自旧资料，…」</blockquote>
+<blockquote class="evidence">原文摘录  16  实物验收与记录表（B0104）「设计目标，不是已完成测试；结果栏需后续实测填写」</blockquote>
+<blockquote class="evidence">原文摘录  16  实物验收与记录表（B0105，R2C4）「未测试」</blockquote>
+<h2 class="heading">其他条款结论</h2>
+<h3 class="entry">GEN-001  研发目标明确性（已满足）</h3>
+<p class="body">审查判断  报告在第2章明确单盆种植演示范围及九类功能边界与验收目标，规定温湿度、光照、土壤相对湿度指数、泵/灯/风扇、OLED、网页、按键和PCB等预期成果；同时明确不承诺体积含水率、传感器精度及长期种植效果，目标总体可核验。</p>
+<blockquote class="evidence">原文摘录  文档开头（B0003）「本报告用于指导后续采购、接线、程序开发、PCB设计、装配和验收。范围固定为单盆种植演示装置：土壤湿度、空气温湿度、光照检测；自动浇水、补光和温度通风；OLED显示；ESP32自建Wi-Fi网页监控；自制PCB底板。」</blockquote>
+<blockquote class="evidence">原文摘录  2  设计依据与功能边界（B0011，R2C2）「土壤相对湿度指数、温度℃、空气湿度%RH、光照lx；每2.5s更新一组」</blockquote>
+<blockquote class="evidence">原文摘录  2  设计依据与功能边界 / 本版不承诺的指标（B0015）「SEN0193得到的是经两点标定的相对湿度指数，不是可溯源体积含水率；不直接承诺±3%。BH1750用于明暗控制，不直接承诺±5%。白光灯条用于补光动作演示，不以照度lx替代植物光合光子通量，也不验证长期种植效果。」</blockquote>
+<h3 class="entry">GEN-002  技术方案合理性（已满足）</h3>
+<p class="body">审查判断  技术方案覆盖采集、驱动、供电、显示、通信、PCB和软件保护：给出ESP32与传感器/负载选型、12V/5V供电链、三路MOSFET驱动、GPIO与互斥规则、控制状态机、SoftAP网页和分阶段验证安排，主要功能均有对应实现路径，未发现明显无法实施的方案障碍。</p>
+<blockquote class="evidence">原文摘录  文档开头（B0004，R2C2）「ESP32-DevKitC V4插接双层PCB底板；保留USB下载接口」</blockquote>
+<blockquote class="evidence">原文摘录  7  系统架构与供电设计 / 供电网络（B0037）「适配器+12V → F1(T2A) → D4阳极 → D4阴极 → SW0 → 12V_BUS
+12V_BUS → 水泵/灯条/风扇正极；负极分别接Q1/Q2/Q3漏极
+12V_BUS → LM2596 IN+；GND → IN-；OUT-接GND
+LM2596 OUT+(5.0…」</blockquote>
+<blockquote class="evidence">原文摘录  8  电路连接与保护器件 / 三路驱动使用同一电路（B0044）「以水泵为例：GPIO26经R1=100Ω到Q1栅极；R4=100kΩ从栅极接GND；Q1源极接GND；漏极接PUMP_SW和J_PUMP-2；J_PUMP-1接12V_BUS。D1跨接负载：有色环一端（阴极）接12V_BUS，阳极接PUMP_SW。灯、风扇分别复制到GPIO14/…」</blockquote>
+<blockquote class="evidence">原文摘录  11  补光、通风与故障策略（B0065，R2C2）「连续3样本&lt;50lx开；连续3样本&gt;150lx关；切换间隔≥30s」</blockquote>
+<blockquote class="evidence">原文摘录  13  Wi-Fi网页与数据接口（B0080）「基础版固定为ESP32 SoftAP，不依赖校园网、路由器、云账户和互联网。热点名PlantLab-XXXX，XXXX取芯片MAC后四位；演示初始密码PlantLab2026（可在config.h修改，至少8位）。固定热点地址192.168.4.1，HTTP端口80[S4]。」</blockquote>
+<h3 class="entry">EMB-001  硬件设计合理性（已满足）</h3>
+<p class="body">审查判断  硬件选型、电源链路、驱动、复位默认态及ADC/接口保护均有依据：明确ESP32-DevKitC V4及完整模块规格、12V/3A与5V降压预算、AO3400A低端驱动和二极管钳位、栅极下拉保持复位关闭，并给出线宽、去耦、ADC分压滤波及引脚核对要求。</p>
+<blockquote class="evidence">原文摘录  3  主硬件采购清单（B0018，R2C2）「ESP32-DevKitC V4，ESP32-WROOM-32E，38针」</blockquote>
+<blockquote class="evidence">原文摘录  4  PCB元器件采购清单（B0022，R2C4）「泵、灯、风扇低端开关；G=1，S=2，D=3[S6]」</blockquote>
+<blockquote class="evidence">原文摘录  7  系统架构与供电设计 / 供电网络（B0038，R6C3）「12V/3A=36W适配器留余量；实际联合启动验证」</blockquote>
+<blockquote class="evidence">原文摘录  8  电路连接与保护器件 / 三路驱动使用同一电路（B0044）「以水泵为例：GPIO26经R1=100Ω到Q1栅极；R4=100kΩ从栅极接GND；Q1源极接GND；漏极接PUMP_SW和J_PUMP-2；J_PUMP-1接12V_BUS。D1跨接负载：有色环一端（阴极）接12V_BUS，阳极接PUMP_SW。灯、风扇分别复制到GPIO14/…」</blockquote>
+<blockquote class="evidence">原文摘录  9  PCB设计与下单要求 / 必须实际设计并制板的内容（B0054，R6C2）「1oz双层板：12V主干/公共功率地≥1.5mm，支路≥1.0mm，信号≥0.25mm；不跨细颈；按实测电流和板厂规则复核」</blockquote>
+<h3 class="entry">CON-001  同一指标与参数的口径一致性（已满足）</h3>
+<p class="body">审查判断  多个相同规格均能相互对应：BH1750地址0x23、OLED地址0x3C、DHT上拉4.7kΩ、土壤分压系数100/122、12V/3A适配器及三路MOSFET栅极下拉等，在采购表、接口表和连接章节口径一致；预算功率与适配器额定功率也已区分标注。</p>
+<blockquote class="evidence">原文摘录  3  主硬件采购清单（B0018，R5C5）「3.3V供电；ADDR接地，7位地址0x23」</blockquote>
+<blockquote class="evidence">原文摘录  6  GPIO分配与接口定义（B0032，R5C4）「4.7kΩ上拉到3.3V」</blockquote>
+<blockquote class="evidence">原文摘录  8  电路连接与保护器件 / 水位、按键与I2C（B0050）「LEVEL经10kΩ上拉到3.3V，浮球接LEVEL与GND：有水LOW、缺水/断线HIGH。缺水边沿立即禁止启动并停泵；恢复有水需稳定2s后才视为可用。按键使用内部上拉与30ms消抖；四脚按键先用通断档识别同侧内部短接脚。I2C扫描应找到0x23、0x3C；需要上拉时装R11/…」</blockquote>
+<blockquote class="evidence">原文摘录  附录C  完整网络核对与设计冻结（B0156，R15C2）「R11从GPIO21到3V3；R12从GPIO22到3V3；默认不装，按模块上拉实测决定」</blockquote>
+<h3 class="entry">CON-003  同一事项的时间线一致性（不适用）</h3>
+<p class="body">审查判断  原文给出报告版本日期和资料核对日期，但未列出同一活动或版本内具有先后关系的实测、评审、修订或完成时间，无法构成需要核对的时间线。</p>
+<blockquote class="evidence">原文摘录  文档开头（B0002）「基础版实物制作设计报告  V1.0  /  2026年12月10日」</blockquote>
+<blockquote class="evidence">原文摘录  18  后续工作、交付物与参考资料 / 参考资料与核对日期（B0121）「以下资料于2026-12-10核对。官方/原厂文档优先；通用模块的针序、外形和实际电流仍以到货实物为准。文中[S编号]对应下一页链接。原始本地文档仅作为方案来源，不作为器件电气额定值的证明。」</blockquote>
+<h3 class="entry">CON-004  标题中的事实判断与正文一致（不适用）</h3>
+<p class="body">审查判断  标题均为章节、范围或工作项目名称，如“供电网络”“实物验收与记录表”“冻结记录”等，未出现“无故障运行”“已通过验证”等明确事实判断标题，因此不存在标题事实判断与正文矛盾。</p>
+<blockquote class="evidence">原文摘录  7  系统架构与供电设计 / 供电网络（B0036）「供电网络」</blockquote>
+<blockquote class="evidence">原文摘录  16  实物验收与记录表（B0103）「16  实物验收与记录表」</blockquote>
+<blockquote class="evidence">原文摘录  附录C  完整网络核对与设计冻结 / 冻结记录（B0158）「冻结记录」</blockquote>
+<h3 class="entry">DES-001  设计目标到验证安排的可追溯性（已满足）</h3>
+<p class="body">审查判断  主要目标均能追踪到方案和验证：环境采集对应传感器、GPIO、ADC分压及T03和标定方法；自动浇水对应状态机、浮球与故障联锁及T05—T09、T13；补光/通风对应回差规则及T10、T11；OLED和网页对应SSD1306、SoftAP接口及T12；按键、PCB和供电对应GPIO/按键规则、布局要求和T01/T02/T09。第16章明确为待测验收计划，未冒充实测结果。</p>
+<blockquote class="evidence">原文摘录  2  设计依据与功能边界（B0011，R2C2）「土壤相对湿度指数、温度℃、空气湿度%RH、光照lx；每2.5s更新一组」</blockquote>
+<blockquote class="evidence">原文摘录  10  浇水控制状态机（B0060，R2C2）「30 / 45」</blockquote>
+<blockquote class="evidence">原文摘录  11  补光、通风与故障策略（B0065，R2C2）「连续3样本&lt;50lx开；连续3样本&gt;150lx关；切换间隔≥30s」</blockquote>
+<blockquote class="evidence">原文摘录  16  实物验收与记录表（B0105，R2C3）「5V=4.85~5.15V；3V3=3.2~3.4V；无复位」</blockquote>
+<blockquote class="evidence">原文摘录  16  实物验收与记录表（B0105，R8C3）「目标≤200ms停泵；恢复有水稳定2s」</blockquote>
+<blockquote class="evidence">原文摘录  16  实物验收与记录表（B0105，R13C3）「2s刷新；过期有提示；本地控制不中断」</blockquote>
+<h3 class="entry">FMT-01  设计报告分节与定位（已满足）</h3>
+<p class="body">审查判断  文档按编号设有总体方案、供电、连接、PCB、软件、网页、标定、制作、验收和仿真等章节，能够定位设计范围与详细设计；正文引用第2~6章、第7~8章、第9章、第10~14章和第15~18章等具体章节，附录A/B/C及图表也均以名称或编号定位。</p>
+<blockquote class="evidence">原文摘录  使用顺序（B0006）「先阅读第2~6章并按清单核对实物；完成第7~8章的电路和上电检查，再按第9章设计PCB；软件遵循第10~14章；最后按第15~18章制作、测试和留存资料。采购和PCB画板前，不跳过引脚及封装核对。」</blockquote>
+<blockquote class="evidence">原文摘录  7  系统架构与供电设计（B0035）「7  系统架构与供电设计」</blockquote>
+<blockquote class="evidence">原文摘录  9  PCB设计与下单要求（B0051）「9  PCB设计与下单要求」</blockquote>
+<blockquote class="evidence">原文摘录  附录A  存储分配与烧录操作（B0139）「附录A  存储分配与烧录操作」</blockquote>
+<blockquote class="evidence">原文摘录  附录B  控制逻辑实现参考（B0150）「附录B  控制逻辑实现参考」</blockquote>
+<h3 class="entry">FMT-02  设计版本标识（已满足）</h3>
+<p class="body">审查判断  封面标识给出项目名称“基础版实物制作设计报告”、版本V1.0和日期2026年12月10日，能够识别文档名称、版本与日期；顶部还标明智能种植系统项目主题。</p>
+<blockquote class="evidence">原文摘录  文档开头（B0001）「具有Wi-Fi通信的智能种植系统」</blockquote>
+<blockquote class="evidence">原文摘录  文档开头（B0002）「基础版实物制作设计报告  V1.0  /  2026年12月10日」</blockquote>
+<h2 class="heading">候选提示（待人工判断）</h2>
+<h3 class="entry">项目特质  模块、数据和外部依赖的接口</h3>
+<p class="body">追问  模块边界、数据流和外部依赖接口是否完整到可以据此开展后续设计与集成？</p>
+<p class="body">候选建议  候选追问：在设计阶段补充一页系统架构图，标明采集、控制、显示、网页、电源和安全保护的模块边界及数据流。</p>
+<blockquote class="evidence">原文摘录  6  GPIO分配与接口定义（B0032，R2C2）「I2C SDA」</blockquote>
+<blockquote class="evidence">原文摘录  6  GPIO分配与接口定义（B0033，R2C2）「1=5V，2=GND，3=AO_SOIL」</blockquote>
+<blockquote class="evidence">原文摘录  13  Wi-Fi网页与数据接口（B0080）「基础版固定为ESP32 SoftAP，不依赖校园网、路由器、云账户和互联网。热点名PlantLab-XXXX，XXXX取芯片MAC后四位；演示初始密码PlantLab2026（可在config.h修改，至少8位）。固定热点地址192.168.4.1，HTTP端口80[S4]。」</blockquote>
+<blockquote class="evidence">原文摘录  13  Wi-Fi网页与数据接口（B0081，R3C2）「JSON；当前数据、有效性、模式、三路输出、缺水/锁定、校准与使能状态」</blockquote>
+<h3 class="entry">项目特质  异常、降级和恢复</h3>
+<p class="body">追问  异常、降级和恢复是否有明确状态转换、动作优先级与人工介入条件？</p>
+<p class="body">候选建议  候选追问：在设计阶段增补故障状态转换表，列明每个故障的进入条件、立即动作、保持条件、恢复动作和是否需要人工确认。</p>
+<blockquote class="evidence">原文摘录  10  浇水控制状态机（B0063）「STOP会关闭三路负载、取消自动使能并进入停机状态；重新使能前必须人工确认。ACK仅清故障锁定，不自动启动水泵，且应重置浇水间隔。软件限时要求主循环持续运行，不能等同于独立硬件断电；正式无人值守需额外独立保护，本基础版按有人值守课设演示使用。」</blockquote>
+<blockquote class="evidence">原文摘录  11  补光、通风与故障策略（B0065，R4C2）「短按切换AUTO/MANUAL；长按≥2s请求ARM切换」</blockquote>
+<blockquote class="evidence">原文摘录  14  传感器标定与参数设置 / 土壤两点标定必须在最终电路上做（B0092）「NVS存cal_version、dry_raw、wet_raw；只在人工保存时写入。校准缺失或无效时继续显示raw，但指数标“未标定”，禁止水泵。DRY/WET应由软件对稳定样本批次计算，不能只抓一次读数。断电再开后端点应保留，ARM仍为false。」</blockquote>
+<blockquote class="evidence">原文摘录  附录B  控制逻辑实现参考（B0152）「every loop:
+  now = millis()
+  read_water_and_debounced_buttons()
+  if STOP_requested:
+    all_outputs_off(); armed=false; stopped=true
+  if…」</blockquote>
+<h3 class="entry">干系人  系统设计人员</h3>
+<p class="body">追问  能否定位模块边界、各模块之间的接口和关键依赖？</p>
+<p class="body">候选建议  候选追问：在后续软件和PCB工程启动前，补充一页标有模块边界、外部依赖、供电域、控制信号和关键接口的系统架构图，并与GPIO表、端子表和网络核对表相互对照。</p>
+<blockquote class="evidence">原文摘录  6  GPIO分配与接口定义（B0032，R2C2）「I2C SDA」</blockquote>
+<blockquote class="evidence">原文摘录  6  GPIO分配与接口定义（B0033，R2C2）「1=5V，2=GND，3=AO_SOIL」</blockquote>
+<blockquote class="evidence">原文摘录  7  系统架构与供电设计 / 供电网络（B0037）「适配器+12V → F1(T2A) → D4阳极 → D4阴极 → SW0 → 12V_BUS
+12V_BUS → 水泵/灯条/风扇正极；负极分别接Q1/Q2/Q3漏极
+12V_BUS → LM2596 IN+；GND → IN-；OUT-接GND
+LM2596 OUT+(5.0…」</blockquote>
+<blockquote class="evidence">原文摘录  7  系统架构与供电设计 / USB下载与外部供电互斥（B0041）「USB下载前先断开总电源并拔掉JP_PWR，再接USB；下载后先拔USB，再恢复JP_PWR和12V。调试时若必须保留12V负载，JP_PWR保持断开，开发板由USB单独供电，GND保持相连。ESP32官方将USB、5V针脚和3V3针脚供电列为互斥选项[S1]。」</blockquote>
+<blockquote class="evidence">原文摘录  12  软件工程与任务调度 / 调度顺序（B0077）「setup: 先置三路LOW → 读NVS → 初始化I2C/传感器/OLED
+       → 启动Wi-Fi热点和HTTP → ARM=false
+loop:  读水位/按键 → 最高优先级STOP和保护 → 执行器限时
+       → 到期采样(2.5s) → 更新控制状…」</blockquote>
+<blockquote class="evidence">原文摘录  13  Wi-Fi网页与数据接口（B0081，R3C2）「JSON；当前数据、有效性、模式、三路输出、缺水/锁定、校准与使能状态」</blockquote>
+<blockquote class="evidence">原文摘录  17  仿真方案与调试排查 / 仿真分为逻辑验证和电路验证（B0110，R2C2）「泵始终关闭，页面提示未标定」</blockquote>
+<h2 class="heading">格式检查与人工核实</h2>
+<h3 class="entry">LAY-01  标题从 文档开头 跳到 2 级。</h3>
+<blockquote class="evidence">使用顺序（B0005）「使用顺序」</blockquote>
+<p class="body">待人工核实  页眉页脚、文本框、图内文字和公式的内容及排版请对照原文件核实。</p>
+<h2 class="heading">外部参考（待人工判断）</h2>
+<p class="body">本轮没有登记外部资料快照。</p>
+</main>
+</body>
+</html>

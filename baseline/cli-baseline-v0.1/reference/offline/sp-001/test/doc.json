@@ -1,0 +1,5334 @@
+{
+    "schema_version": "1.0",
+    "metadata": {
+        "file_name": "test.docx",
+        "file_type": "docx",
+        "parsed_at": "2026-12-15T18:16:43.233471+00:00",
+        "block_count": 159
+    },
+    "blocks": [
+        {
+            "type": "paragraph",
+            "block_index": 0,
+            "style": "Title",
+            "text": "具有Wi-Fi通信的智能种植系统",
+            "block_id": "B0001",
+            "heading_path": []
+        },
+        {
+            "type": "paragraph",
+            "block_index": 1,
+            "style": "Caption",
+            "text": "基础版实物制作设计报告  V1.0  /  2026年12月10日",
+            "block_id": "B0002",
+            "heading_path": []
+        },
+        {
+            "type": "paragraph",
+            "block_index": 2,
+            "style": "Normal",
+            "text": "本报告用于指导后续采购、接线、程序开发、PCB设计、装配和验收。范围固定为单盆种植演示装置：土壤湿度、空气温湿度、光照检测；自动浇水、补光和温度通风；OLED显示；ESP32自建Wi-Fi网页监控；自制PCB底板。",
+            "block_id": "B0003",
+            "heading_path": []
+        },
+        {
+            "type": "table",
+            "block_index": 3,
+            "rows": [
+                {
+                    "row_index": 0,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "已经确定"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "本版采用"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 1,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "主控与结构"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "ESP32-DevKitC V4插接双层PCB底板；保留USB下载接口"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 2,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "检测与执行"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "SEN0193＋DHT22＋BH1750；12V泵、LED灯条、风扇"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 3,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "电源与驱动"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "12V/3A适配器＋5V降压；三路AO3400A低端驱动"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 4,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "无线与显示"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "ESP32热点＋内置网页，手机直连；0.96英寸OLED"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 5,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "暂不实施"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "CO2、MQ-2、施肥、LoRa、云平台、手机独立APP、历史数据库"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 6,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "保护措施"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "缺水停泵、单次限时、浇水间隔、重复浇水锁定、故障显示"
+                        }
+                    ]
+                }
+            ],
+            "block_id": "B0004",
+            "heading_path": []
+        },
+        {
+            "type": "paragraph",
+            "block_index": 4,
+            "style": "Heading 2",
+            "text": "使用顺序",
+            "block_id": "B0005",
+            "heading_path": [
+                "使用顺序"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 5,
+            "style": "Normal",
+            "text": "先阅读第2~6章并按清单核对实物；完成第7~8章的电路和上电检查，再按第9章设计PCB；软件遵循第10~14章；最后按第15~18章制作、测试和留存资料。采购和PCB画板前，不跳过引脚及封装核对。",
+            "block_id": "B0006",
+            "heading_path": [
+                "使用顺序"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 6,
+            "style": "Heading 2",
+            "text": "文档状态",
+            "block_id": "B0007",
+            "heading_path": [
+                "使用顺序",
+                "文档状态"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 7,
+            "style": "Normal",
+            "text": "本报告是设计基线，不是已完成实物的测试报告。现有资料未包含可核验的完整源码工程、PCB源文件或实测记录。本次给出明确的制作规格、接线网络、软件接口、控制伪代码和验收表；后续仍需据此完成固件、EDA工程和实物验证。文中的阈值为调试初值，不构成作物最优生长条件或精度承诺。",
+            "block_id": "B0008",
+            "heading_path": [
+                "使用顺序",
+                "文档状态"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 8,
+            "style": "Heading 1",
+            "text": "2  设计依据与功能边界",
+            "block_id": "B0009",
+            "heading_path": [
+                "2  设计依据与功能边界"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 9,
+            "style": "Normal",
+            "text": "依据本地1.docx的接线及代码、2.docx的种植方案、课程任务书模板，以及用户确认的“基础版、暂不做CO2和施肥、保留Wi-Fi网页和PCB制板”。任务书模板的智能家居火灾逻辑不沿用。PCB、无线、仿真和报告按课程通用要求保留；底板插接开发板的制板形式，应在下单前向指导教师确认符合课程深度要求。",
+            "block_id": "B0010",
+            "heading_path": [
+                "2  设计依据与功能边界"
+            ]
+        },
+        {
+            "type": "table",
+            "block_index": 10,
+            "rows": [
+                {
+                    "row_index": 0,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "功能"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "实现边界与验收目标"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 1,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "环境采集"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "土壤相对湿度指数、温度℃、空气湿度%RH、光照lx；每2.5s更新一组"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 2,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "自动浇水"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "校准后才能启用；低湿触发短脉冲浇水，停泵等待渗透；缺水/异常立即停泵"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 3,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "自动补光"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "暗时开灯、亮时关灯，加入回差和最短切换间隔"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 4,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "温度通风"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "温度≥30℃开风扇，≤28℃关闭；温度无效时关闭并报错"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 5,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "本地显示"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "OLED显示数据、AUTO/MANUAL、泵/灯/风扇、缺水或故障提示"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 6,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "网页监控"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "手机接入ESP32热点，访问192.168.4.1；只读刷新数据和状态"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 7,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "人工操作"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "两个物理按键完成模式切换、手动短时浇水、停止/解除自动使能"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 8,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "PCB"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "电源分配、三路驱动、按键、滤波及接口实际集成到自制板"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 9,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "报告与证明"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "原理图、PCB、流程图、仿真记录、照片、源码版本和验收记录"
+                        }
+                    ]
+                }
+            ],
+            "block_id": "B0011",
+            "heading_path": [
+                "2  设计依据与功能边界"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 11,
+            "style": "Heading 2",
+            "text": "与原资料相比的固定改动",
+            "block_id": "B0012",
+            "heading_path": [
+                "2  设计依据与功能边界",
+                "与原资料相比的固定改动"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 12,
+            "style": "Normal",
+            "text": "删除MQ-2及其ppm计算；DHT11统一改为DHT22；土壤传感器统一采用SEN0193并重新标定；负载统一12V；继电器改为低压直流MOSFET驱动。原代码的GPIO21/22、34、17、26/27/14保留，其余新增按键与水位接口见第6章。原ESP-IDF片段仅作参考，不直接拼接到Arduino工程。",
+            "block_id": "B0013",
+            "heading_path": [
+                "2  设计依据与功能边界",
+                "与原资料相比的固定改动"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 13,
+            "style": "Heading 2",
+            "text": "本版不承诺的指标",
+            "block_id": "B0014",
+            "heading_path": [
+                "2  设计依据与功能边界",
+                "本版不承诺的指标"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 14,
+            "style": "Normal",
+            "text": "SEN0193得到的是经两点标定的相对湿度指数，不是可溯源体积含水率；不直接承诺±3%。BH1750用于明暗控制，不直接承诺±5%。白光灯条用于补光动作演示，不以照度lx替代植物光合光子通量，也不验证长期种植效果。",
+            "block_id": "B0015",
+            "heading_path": [
+                "2  设计依据与功能边界",
+                "本版不承诺的指标"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 15,
+            "style": "Heading 1",
+            "text": "3  主硬件采购清单",
+            "block_id": "B0016",
+            "heading_path": [
+                "3  主硬件采购清单"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 16,
+            "style": "Caption",
+            "text": "装机数量按1套；通用模块须按完整规格采购",
+            "block_id": "B0017",
+            "heading_path": [
+                "3  主硬件采购清单"
+            ]
+        },
+        {
+            "type": "table",
+            "block_index": 17,
+            "rows": [
+                {
+                    "row_index": 0,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "标号"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "型号/规格"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "数量"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "用途"
+                        },
+                        {
+                            "cell_index": 4,
+                            "text": "采购与兼容要求"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 1,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "U1"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "ESP32-DevKitC V4，ESP32-WROOM-32E，38针"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "1块"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "主控、Wi-Fi、USB下载"
+                        },
+                        {
+                            "cell_index": 4,
+                            "text": "采购同一版本；底板封装以实物核对，不换成C3/S3或30针板"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 2,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "SEN1"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "DFRobot SEN0193 V1.0电容式土壤湿度模块"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "1个"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "土壤相对湿度检测"
+                        },
+                        {
+                            "cell_index": 4,
+                            "text": "5V供电，模拟输出0~3V；包含配套传感器线[S2]"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 3,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "SEN2"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "ASAIR AM2302/DHT22，4针裸传感器"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "1个"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "空气温湿度检测"
+                        },
+                        {
+                            "cell_index": 4,
+                            "text": "3.3V供电、短线；4.7kΩ数据上拉；不混用DHT11驱动[S3]"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 4,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "SEN3"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "GY-302，BH1750FVI光照模块"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "1块"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "环境明暗检测"
+                        },
+                        {
+                            "cell_index": 4,
+                            "text": "3.3V供电；ADDR接地，7位地址0x23"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 5,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "DISP1"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "0.96英寸SSD1306 OLED，128×64，4针I2C"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "1块"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "本地显示数据与状态"
+                        },
+                        {
+                            "cell_index": 4,
+                            "text": "购买3.3V可用、地址0x3C版本；不买SH1106或SPI版本"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 6,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "M1"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "DFRobot FIT0200潜水泵及配套水管"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "1套"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "自动灌溉"
+                        },
+                        {
+                            "cell_index": 4,
+                            "text": "本方案使用12V；到货核对额定范围含12V、功率≤5W；水管配原泵出水口[S5]"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 7,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "L1"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "2835-12V恒压白光LED灯条，0.5m，≤6W"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "1段"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "补光控制演示"
+                        },
+                        {
+                            "cell_index": 4,
+                            "text": "通用规格件；两线直接12V供电型，自带限流；不选裸灯珠/恒流输入板"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 8,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "M2"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "4010-12V双线直流风扇，40×40×10mm，≤0.15A"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "1个"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "温度超限通风"
+                        },
+                        {
+                            "cell_index": 4,
+                            "text": "通用规格件；红正黑负；不选24V型"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 9,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "SW_LEVEL"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "ZP4510，PP材质M10两线干簧浮球开关"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "1个"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "储水容器缺水联锁"
+                        },
+                        {
+                            "cell_index": 4,
+                            "text": "调整浮球方向，使有水闭合、缺水断开；只接GPIO，不串接泵电流"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 10,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "PS1"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "成品DC12V/3A稳压适配器，5.5×2.1mm内正外负"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "1个"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "整机供电"
+                        },
+                        {
+                            "cell_index": 4,
+                            "text": "定规格采购；选有适用认证和铭牌的完整适配器；不在PCB上接市电"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 11,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "U2"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "LM2596S可调降压模块，带输入/输出焊孔"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "1块"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "12V转5V"
+                        },
+                        {
+                            "cell_index": 4,
+                            "text": "实际连续输出能力≥1A；接板前调至5.00V；不按“3A”宣传直接满载"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 12,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "PCB1"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "双层FR-4底板，1.6mm、1oz铜，建议100×80mm"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "设计1款，打样5片"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "主控插座、驱动、电源、传感器接口"
+                        },
+                        {
+                            "cell_index": 4,
+                            "text": "实际装配1片，余片备用；尺寸随实物测量调整"
+                        }
+                    ]
+                }
+            ],
+            "block_id": "B0018",
+            "heading_path": [
+                "3  主硬件采购清单"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 18,
+            "style": "Normal",
+            "text": "型号说明：SEN0193、AM2302、FIT0200为可追溯型号；GY-302、4010及2835灯条是通用模块/尺寸类别，不能仅凭名称认定所有卖家参数一致。下单时逐项核对供电、接口、功率、尺寸和附带线束；本表给出的组合规格是采购条件。已有器件满足本表时可复用，不重复购买。",
+            "block_id": "B0019",
+            "heading_path": [
+                "3  主硬件采购清单"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 19,
+            "style": "Heading 1",
+            "text": "4  PCB元器件采购清单",
+            "block_id": "B0020",
+            "heading_path": [
+                "4  PCB元器件采购清单"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 20,
+            "style": "Caption",
+            "text": "以下数量为单块装机数量；备用上拉注明默认不装",
+            "block_id": "B0021",
+            "heading_path": [
+                "4  PCB元器件采购清单"
+            ]
+        },
+        {
+            "type": "table",
+            "block_index": 21,
+            "rows": [
+                {
+                    "row_index": 0,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "标号"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "型号/规格"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "数量"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "用途及装配要求"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 1,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "Q1~Q3"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "AO3400A，N沟道，SOT-23"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "3只"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "泵、灯、风扇低端开关；G=1，S=2，D=3[S6]"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 2,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "D1~D3"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "SS34，3A/40V，SMA/DO-214AC"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "3只"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "负载钳位；阴极接12V_BUS，阳极接各SW负端"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 3,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "D4"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "SS54，5A/40V，SMC/DO-214AB"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "1只"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "输入串联防反接；与SS34封装不同"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 4,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "F1及座"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "T2A慢断保险丝，5×20mm；PCB保险座"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "1只＋1座"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "输入过流保护；电流实测后复核"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 5,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "SW0"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "KCD1-101两脚开关，额定≥3A/12VDC"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "1个"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "整机总开关，串在12V输入正极"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 6,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "R1~R3"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "100Ω，1%，0805"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "3只"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "GPIO到MOSFET栅极串联电阻"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 7,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "R4~R6"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "100kΩ，1%，0805"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "3只"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "MOSFET栅极下拉，复位时负载关闭"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 8,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "R7/R8"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "22kΩ / 100kΩ，1%，0805"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "各1只"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "土壤AO分压，ADC电压=AO×100/122"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 9,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "R9"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "4.7kΩ，1%，0805"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "1只"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "DHT22数据线到3.3V上拉"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 10,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "R10"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "10kΩ，1%，0805"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "1只"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "浮球输入到3.3V上拉"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 11,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "R11/R12"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "4.7kΩ，1%，0805"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "2只，默认不装"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "I2C备用上拉；先测模块已有上拉，避免重复过强"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 12,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "R13"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "1kΩ，0805；LED1绿色0805"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "各1只"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "5V电源指示灯及限流"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 13,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "C1"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "470uF/25V，直插电解"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "1只"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "12V总线储能；确认正负极"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 14,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "C2"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "220uF/10V，直插电解"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "1只"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "5V总线储能"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 15,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "C3~C7"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "100nF/50V，X7R，0805"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "5只"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "12V、5V、DHT、OLED支路去耦和ADC滤波"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 16,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "C8"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "10uF/10V，X7R，0805"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "1只"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "3.3V传感器支路去耦"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 17,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "S1/S2"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "6×6mm四脚轻触按键，直插"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "2只"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "模式切换；手动浇水/停机"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 18,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "J_U1A/J_U1B"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "1×19排母，2.54mm"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "2条"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "插接38针ESP32开发板；两排间距实测"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 19,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "J_PWR/J_PUMP/J_LIGHT/J_FAN/J_LEVEL/J_SWITCH"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "KF301-2P，5.08mm端子"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "6只"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "12V输入、三路负载、浮球、面板总开关"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 20,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "J_SOIL/J_DHT"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "KF301-3P，5.08mm端子"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "2只"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "土壤模块和DHT22线束"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 21,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "J_OLED/J_BH"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "KF301-4P，5.08mm端子"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "2只"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "两路I2C传感器/显示屏"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 22,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "J_BUCK"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "KF301-4P，5.08mm端子"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "1只"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "外接LM2596：12V输入、地、5V输出、地"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 23,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "JP_PWR及短路帽"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "1×2排针2.54mm＋短路帽"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "各1个"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "断开降压5V到开发板5V的供电路径"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 24,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "TP1~TP9"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "2.0mm测试焊盘/测试环"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "9点"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "12V、5V、3V3、GND、ADC、三路GATE、LEVEL"
+                        }
+                    ]
+                }
+            ],
+            "block_id": "B0022",
+            "heading_path": [
+                "4  PCB元器件采购清单"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 22,
+            "style": "Normal",
+            "text": "器件封装是本次设计选择，不能只按型号在EDA中随意选库。AO3400A使用SOT-23；SS34使用SMA；SS54使用SMC。陶瓷电容可替换为同容量、更高耐压且焊盘一致的器件。电解电容的直径、脚距与高度按到货件核对。",
+            "block_id": "B0023",
+            "heading_path": [
+                "4  PCB元器件采购清单"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 23,
+            "style": "Heading 1",
+            "text": "5  结构、线材与工具清单",
+            "block_id": "B0024",
+            "heading_path": [
+                "5  结构、线材与工具清单"
+            ]
+        },
+        {
+            "type": "table",
+            "block_index": 24,
+            "rows": [
+                {
+                    "row_index": 0,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "物品"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "型号/规格"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "数量"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "用途"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 1,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "储水容器"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "带盖PP容器，1~2L"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "1个"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "装水、固定浮球，水面低于出水口"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 2,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "种植部分"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "直径12~15cm带孔花盆＋托盘＋营养土＋小株绿植"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "1套"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "种植和接水；不以短期演示证明长期增产"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 3,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "水管与配件"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "FIT0200原配水管；匹配接口的调流夹、固定夹"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "1套"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "控流、固定出水口；长度按实际距离裁剪"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 4,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "底座"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "约300×250mm亚克力/木质底板"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "1块"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "固定花盆、支架和控制盒"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 5,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "外壳"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "ABS盒，内部至少120×100×50mm"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "1个"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "容纳底板和接线，预留通风、USB开口"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 6,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "支架"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "补光灯固定支架，高度可调"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "1套"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "调节照射范围，BH1750避免直视灯珠"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 7,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "紧固"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "M3绝缘铜柱/螺柱、螺钉、螺母、扎带"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "1套（铜柱≥4）"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "PCB架空安装和线束固定"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 8,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "导线"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "负载线0.5mm2红黑各2m；信号线0.14mm2约5m"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "1套"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "负载电源和传感器线束"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 9,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "接口转接"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "DC5.5×2.1mm母座转接线，额定≥3A"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "1条"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "适配器接到J_PWR，先验证极性"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 10,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "下载线"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "Micro-USB数据线，含数据芯"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "1条"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "程序烧录；仅充电线不能下载"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 11,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "备件"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "AO3400A、SS34、阻容、端子"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "关键件各多购2~5只"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "焊接损耗和故障替换，不计入装机数量"
+                        }
+                    ]
+                }
+            ],
+            "block_id": "B0025",
+            "heading_path": [
+                "5  结构、线材与工具清单"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 25,
+            "style": "Heading 2",
+            "text": "需要借用或准备的工具",
+            "block_id": "B0026",
+            "heading_path": [
+                "5  结构、线材与工具清单",
+                "需要借用或准备的工具"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 26,
+            "style": "Normal",
+            "text": "电脑1台；带细表笔的数字万用表1台；可调限流直流电源1台（建议借用）；恒温电烙铁、焊锡、助焊剂、吸锡带各1套；镊子、剪线钳、剥线钳、螺丝刀各1套；热缩管和绝缘胶带；PCB焊接用放大镜。示波器用于排查电源跌落和I2C问题，可借用，不计入装机清单。",
+            "block_id": "B0027",
+            "heading_path": [
+                "5  结构、线材与工具清单",
+                "需要借用或准备的工具"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 27,
+            "style": "Heading 2",
+            "text": "替换器件时只允许有条件替换",
+            "block_id": "B0028",
+            "heading_path": [
+                "5  结构、线材与工具清单",
+                "替换器件时只允许有条件替换"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 28,
+            "style": "Normal",
+            "text": "实验室已有HW-390可用于先行调试，但替换SEN0193后必须重新测供电与输出范围、重新标定，不能继承原ADC端点。已有DHT11仅适合早期验证，若使用它需改驱动类型并重写报告型号。已有12V负载只有在电流不超过本报告预算且驱动验证通过时才可替换。所有替换记录进BOM修订栏。",
+            "block_id": "B0029",
+            "heading_path": [
+                "5  结构、线材与工具清单",
+                "替换器件时只允许有条件替换"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 29,
+            "style": "Heading 1",
+            "text": "6  GPIO分配与接口定义",
+            "block_id": "B0030",
+            "heading_path": [
+                "6  GPIO分配与接口定义"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 30,
+            "style": "Caption",
+            "text": "所有GPIO号指ESP32芯片编号，不是开发板排针序号",
+            "block_id": "B0031",
+            "heading_path": [
+                "6  GPIO分配与接口定义"
+            ]
+        },
+        {
+            "type": "table",
+            "block_index": 31,
+            "rows": [
+                {
+                    "row_index": 0,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "引脚"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "功能"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "连接网络"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "要求"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 1,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "GPIO21"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "I2C SDA"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "J_OLED-3、J_BH-3"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "OLED与BH1750共用，3.3V逻辑"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 2,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "GPIO22"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "I2C SCL"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "J_OLED-4、J_BH-4"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "100kHz；线束尽量≤20cm"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 3,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "GPIO34"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "ADC1_CH6"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "ADC_SOIL"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "经22k/100k分压＋100nF滤波；输入专用"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 4,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "GPIO17"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "DHT22 DATA"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "J_DHT-3"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "4.7kΩ上拉到3.3V"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 5,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "GPIO26"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "水泵控制"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "R1→Q1-G"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "高电平开；100kΩ栅极下拉"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 6,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "GPIO14"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "补光控制"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "R2→Q2-G"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "高电平开；100kΩ栅极下拉"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 7,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "GPIO27"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "风扇控制"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "R3→Q3-G"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "高电平开；100kΩ栅极下拉"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 8,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "GPIO32"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "水位输入"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "J_LEVEL-2"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "10kΩ上拉；有水闭合到GND=LOW"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 9,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "GPIO33"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "模式按键S1"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "S1→GND"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "INPUT_PULLUP；按下LOW"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 10,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "GPIO25"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "操作按键S2"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "S2→GND"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "INPUT_PULLUP；短按浇水，长按停机"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 11,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "GPIO35"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "备用测试输入"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "仅测试焊盘可选"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "不接正式传感器；仿真时可作光照替代输入"
+                        }
+                    ]
+                }
+            ],
+            "block_id": "B0032",
+            "heading_path": [
+                "6  GPIO分配与接口定义"
+            ]
+        },
+        {
+            "type": "table",
+            "block_index": 32,
+            "rows": [
+                {
+                    "row_index": 0,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "接口"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "自定义PCB针脚顺序"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "外接对象"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 1,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "J_SOIL（3P）"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "1=5V，2=GND，3=AO_SOIL"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "SEN0193，按实际模块丝印转接"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 2,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "J_DHT（3P）"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "1=3V3，2=GND，3=DHT_DATA"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "裸DHT22正面朝向自己时：1VDD、2DATA、3NC、4GND"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 3,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "J_OLED/J_BH（4P）"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "1=3V3，2=GND，3=SDA，4=SCL"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "模块引脚顺序不统一，线束按信号交叉连接"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 4,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "J_LEVEL（2P）"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "1=GND，2=LEVEL"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "无源干接点，不接外部电压"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 5,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "J_PUMP/LIGHT/FAN（2P）"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "1=12V_BUS，2=相应SW负端"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "负端由MOSFET切换，不等同于永久GND"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 6,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "J_PWR（2P）"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "1=适配器+12V，2=GND"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "先测极性再插接"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 7,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "J_SWITCH（2P）"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "1=D4阴极，2=12V_BUS"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "两脚面板SW0接在两端之间"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 8,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "J_BUCK（4P）"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "1=12V_BUS，2=GND，3=5V_BUS，4=GND"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "分别接LM2596 IN+、IN-、OUT+、OUT-"
+                        }
+                    ]
+                }
+            ],
+            "block_id": "B0033",
+            "heading_path": [
+                "6  GPIO分配与接口定义"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 33,
+            "style": "Normal",
+            "text": "本方案不使用GPIO0/2/5/12/15等启动配置脚，不使用GPIO6~11的Flash连接脚。GPIO34属于ADC1，便于与Wi-Fi同时工作。线束按信号名接，不能按线色或模块外观猜测。开发板J2/J3具体孔位按官方指南与实物双重核对[S1]。",
+            "block_id": "B0034",
+            "heading_path": [
+                "6  GPIO分配与接口定义"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 34,
+            "style": "Heading 1",
+            "text": "7  系统架构与供电设计",
+            "block_id": "B0035",
+            "heading_path": [
+                "7  系统架构与供电设计"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 35,
+            "style": "Heading 2",
+            "text": "供电网络",
+            "block_id": "B0036",
+            "heading_path": [
+                "7  系统架构与供电设计",
+                "供电网络"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 36,
+            "style": "Normal",
+            "text": "适配器+12V → F1(T2A) → D4阳极 → D4阴极 → SW0 → 12V_BUS\n12V_BUS → 水泵/灯条/风扇正极；负极分别接Q1/Q2/Q3漏极\n12V_BUS → LM2596 IN+；GND → IN-；OUT-接GND\nLM2596 OUT+(5.00V) → 5V_BUS → 土壤传感器、LED1、JP_PWR\nJP_PWR闭合 → ESP32开发板5V；板载3V3 → DHT/BH1750/OLED\n适配器负极、降压负极、ESP32 GND、Q1~Q3源极全部共地",
+            "block_id": "B0037",
+            "heading_path": [
+                "7  系统架构与供电设计",
+                "供电网络"
+            ]
+        },
+        {
+            "type": "table",
+            "block_index": 37,
+            "rows": [
+                {
+                    "row_index": 0,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "负载"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "设计预算"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "说明"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 1,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "水泵"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "≤5W，12V约0.42A"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "启动电流单独测量，瞬态暂按约1A预留"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 2,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "灯条"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "≤6W，12V约0.50A"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "限长0.5m，禁止擅自增加长度"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 3,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "风扇"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "≤1.8W，12V≤0.15A"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "仅两线开关控制"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 4,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "5V支路"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "预留5V×1A=5W"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "含ESP32发射、OLED、传感器；是设计预算而非实测"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 5,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "总计"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "约18.7W，计降压损耗后按≤21W估算"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "12V/3A=36W适配器留余量；实际联合启动验证"
+                        }
+                    ]
+                }
+            ],
+            "block_id": "B0038",
+            "heading_path": [
+                "7  系统架构与供电设计",
+                "供电网络"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 38,
+            "style": "Normal",
+            "text": "D4串联压降使12V_BUS略低于适配器输出，接受条件为三路负载工作正常。接入主控前将降压模块带载调至5.00V，允许范围4.85~5.15V。3V3在负载运行时测为3.2~3.4V。若跌压或重启，先查电源与回流，不先放大电容掩盖问题。",
+            "block_id": "B0039",
+            "heading_path": [
+                "7  系统架构与供电设计",
+                "供电网络"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 39,
+            "style": "Heading 2",
+            "text": "USB下载与外部供电互斥",
+            "block_id": "B0040",
+            "heading_path": [
+                "7  系统架构与供电设计",
+                "USB下载与外部供电互斥"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 40,
+            "style": "Normal",
+            "text": "USB下载前先断开总电源并拔掉JP_PWR，再接USB；下载后先拔USB，再恢复JP_PWR和12V。调试时若必须保留12V负载，JP_PWR保持断开，开发板由USB单独供电，GND保持相连。ESP32官方将USB、5V针脚和3V3针脚供电列为互斥选项[S1]。",
+            "block_id": "B0041",
+            "heading_path": [
+                "7  系统架构与供电设计",
+                "USB下载与外部供电互斥"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 41,
+            "style": "Heading 1",
+            "text": "8  电路连接与保护器件",
+            "block_id": "B0042",
+            "heading_path": [
+                "8  电路连接与保护器件"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 42,
+            "style": "Heading 2",
+            "text": "三路驱动使用同一电路",
+            "block_id": "B0043",
+            "heading_path": [
+                "8  电路连接与保护器件",
+                "三路驱动使用同一电路"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 43,
+            "style": "Normal",
+            "text": "以水泵为例：GPIO26经R1=100Ω到Q1栅极；R4=100kΩ从栅极接GND；Q1源极接GND；漏极接PUMP_SW和J_PUMP-2；J_PUMP-1接12V_BUS。D1跨接负载：有色环一端（阴极）接12V_BUS，阳极接PUMP_SW。灯、风扇分别复制到GPIO14/Q2/D2与GPIO27/Q3/D3。AO3400A在2.5V栅压有导通电阻规格，适合本方案3.3V逻辑驱动[S6]。",
+            "block_id": "B0044",
+            "heading_path": [
+                "8  电路连接与保护器件",
+                "三路驱动使用同一电路"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 44,
+            "style": "Normal",
+            "text": "按单路连续0.5A、启动瞬态约1A进行本次布局与验证，不用MOSFET数据手册的极限电流作为整板额定值。0.5A、48mΩ时导通损耗约0.012W；实际温升还受铜皮、焊接、负载启动及器件真伪影响。上电默认GPIO输出LOW；外部下拉保证复位阶段关闭。",
+            "block_id": "B0045",
+            "heading_path": [
+                "8  电路连接与保护器件",
+                "三路驱动使用同一电路"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 45,
+            "style": "Heading 2",
+            "text": "土壤模拟输入",
+            "block_id": "B0046",
+            "heading_path": [
+                "8  电路连接与保护器件",
+                "土壤模拟输入"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 46,
+            "style": "Normal",
+            "text": "J_SOIL-3(AO_SOIL) → R7=22kΩ → ADC_SOIL → GPIO34\nADC_SOIL → R8=100kΩ → GND\nADC_SOIL → C7=100nF → GND\nV_ADC = V_AO × 100/(22+100) ≈ 0.820×V_AO\nSEN0193输出最大3.0V时，ADC约2.46V；在最终电路上重新标定",
+            "block_id": "B0047",
+            "heading_path": [
+                "8  电路连接与保护器件",
+                "土壤模拟输入"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 47,
+            "style": "Normal",
+            "text": "使用12位ADC、11dB衰减档；ADC值不按raw×3.3/4095简单当作精确电压。百分比控制直接使用最终电路实测端点。ADC若连续3次接近0或满量程则判故障；该判断只能识别部分断线/短路，不能识别所有“卡在有效值”的故障，浇水次数限制仍必须保留[S2][S7]。",
+            "block_id": "B0048",
+            "heading_path": [
+                "8  电路连接与保护器件",
+                "土壤模拟输入"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 48,
+            "style": "Heading 2",
+            "text": "水位、按键与I2C",
+            "block_id": "B0049",
+            "heading_path": [
+                "8  电路连接与保护器件",
+                "水位、按键与I2C"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 49,
+            "style": "Normal",
+            "text": "LEVEL经10kΩ上拉到3.3V，浮球接LEVEL与GND：有水LOW、缺水/断线HIGH。缺水边沿立即禁止启动并停泵；恢复有水需稳定2s后才视为可用。按键使用内部上拉与30ms消抖；四脚按键先用通断档识别同侧内部短接脚。I2C扫描应找到0x23、0x3C；需要上拉时装R11/R12到3.3V，不能拉到5V。",
+            "block_id": "B0050",
+            "heading_path": [
+                "8  电路连接与保护器件",
+                "水位、按键与I2C"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 50,
+            "style": "Heading 1",
+            "text": "9  PCB设计与下单要求",
+            "block_id": "B0051",
+            "heading_path": [
+                "9  PCB设计与下单要求"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 51,
+            "style": "Heading 2",
+            "text": "必须实际设计并制板的内容",
+            "block_id": "B0052",
+            "heading_path": [
+                "9  PCB设计与下单要求",
+                "必须实际设计并制板的内容"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 52,
+            "style": "Normal",
+            "text": "底板集成ESP32双排插座、三路MOSFET与钳位二极管、电源入口与保护、5V跳线、ADC分压滤波、水位/按键和所有端子。LM2596和传感器作为外接模块；底板焊盘/端子连接真实电路。此报告给出网络定义，不是可直接交厂的Gerber文件，需在嘉立创EDA或KiCad中完成原理图和PCB工程。",
+            "block_id": "B0053",
+            "heading_path": [
+                "9  PCB设计与下单要求",
+                "必须实际设计并制板的内容"
+            ]
+        },
+        {
+            "type": "table",
+            "block_index": 53,
+            "rows": [
+                {
+                    "row_index": 0,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "区域"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "布局布线要求"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 1,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "开发板安装"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "按到货DevKitC V4测量两排间距、总长、USB伸出位置；1:1纸样试插；不能将30针板封装套在38针板上"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 2,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "无线天线"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "开发板天线端尽量伸出底板边缘；天线下方不放铜、不走线、不放器件；避开金属、水箱和密集线束，具体留空按模块指南核对[S12]"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 3,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "功率区"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "电源入口、Q1~Q3、二极管和负载端子靠近；负载回流直接回电源地，避免经过ADC/ESP32支路"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 4,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "信号区"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "土壤ADC滤波靠GPIO34；DHT和I2C靠接口；模拟线远离泵SW节点和降压电感"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 5,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "线宽起点"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "1oz双层板：12V主干/公共功率地≥1.5mm，支路≥1.0mm，信号≥0.25mm；不跨细颈；按实测电流和板厂规则复核"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 6,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "间距与地"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "初始电气间距≥0.25mm，遵循板厂能力；两面铺地并加回流过孔；保持ADC地完整"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 7,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "标记"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "接口写电压、信号、正负极和1脚；二极管阴极、电解正极、MOSFET脚号清晰；JP_PWR标“USB时断开”"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 8,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "结构"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "4个约3.2mm安装孔，孔周留禁布区；USB、开关、端子可插拔；金属螺钉不接触走线"
+                        }
+                    ]
+                }
+            ],
+            "block_id": "B0054",
+            "heading_path": [
+                "9  PCB设计与下单要求",
+                "必须实际设计并制板的内容"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 54,
+            "style": "Heading 2",
+            "text": "下单前逐项检查",
+            "block_id": "B0055",
+            "heading_path": [
+                "9  PCB设计与下单要求",
+                "下单前逐项检查"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 55,
+            "style": "Normal",
+            "text": "① 原理图ERC无未解释错误；② PCB DRC无未解释错误和未连线；③ 逐个核对Q、D、电解、按键及开发板封装；④ 导出1:1纸样验证；⑤ Gerber预览确认孔、丝印和铜层；⑥ 保留原理图PDF、EDA源文件、Gerber、钻孔文件、BOM和坐标文件（如需贴片）。下单规格：双层FR-4、1.6mm、1oz、常规阻焊，先打样5片。",
+            "block_id": "B0056",
+            "heading_path": [
+                "9  PCB设计与下单要求",
+                "下单前逐项检查"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 56,
+            "style": "Heading 2",
+            "text": "应优先实测的量",
+            "block_id": "B0057",
+            "heading_path": [
+                "9  PCB设计与下单要求",
+                "应优先实测的量"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 57,
+            "style": "Normal",
+            "text": "降压模块外形与固定孔；开发板排针跨距；端子脚距；电解直径；灯条与风扇电流；水泵启动电流。没有这些量，不冻结PCB布局和电源验收结论。",
+            "block_id": "B0058",
+            "heading_path": [
+                "9  PCB设计与下单要求",
+                "应优先实测的量"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 58,
+            "style": "Heading 1",
+            "text": "10  浇水控制状态机",
+            "block_id": "B0059",
+            "heading_path": [
+                "10  浇水控制状态机"
+            ]
+        },
+        {
+            "type": "table",
+            "block_index": 59,
+            "rows": [
+                {
+                    "row_index": 0,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "参数"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "初值"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "意义"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 1,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "SOIL_START / SOIL_STOP"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "30 / 45"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "相对湿度指数低于30触发，高于等于45结束本轮"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 2,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "PUMP_PULSE_MS"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "2000ms"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "每次正常浇水脉冲；现场量杯测流后可缩短"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 3,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "PUMP_HARD_MS"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "10000ms"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "任何模式下连续开泵硬上限；超时停泵并锁定"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 4,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "SOAK_MS"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "60000ms"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "停泵后等待渗透；所有模式均不得绕过"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 5,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "MAX_PULSES"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "3次"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "一次干燥事件最多浇水3次，仍干则锁定"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 6,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "BOOT_GUARD_MS"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "10000ms"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "重启后启动保护；期间采集但不开泵"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 7,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "校准和使能"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "默认未使能"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "两点校准有效后，人工ARM；重启后仍需重新ARM"
+                        }
+                    ]
+                }
+            ],
+            "block_id": "B0060",
+            "heading_path": [
+                "10  浇水控制状态机"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 60,
+            "style": "Normal",
+            "text": "IDLE：自动模式、已校准并使能、传感器有效、有水且无锁定，连续3个样本低于30后启动。WATERING：满2s或湿度≥45立即停泵；任何缺水/土壤故障/STOP优先停泵。SOAK：等待60s后再次判断，湿度≥45则清零次数回IDLE；仍干可进入下一脉冲。第三次后仍干进入LOCKOUT，需检查水管、探头和土壤，再人工ACK。",
+            "block_id": "B0061",
+            "heading_path": [
+                "10  浇水控制状态机"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 61,
+            "style": "Normal",
+            "text": "湿度落在30~45之间时不追加脉冲，退出本轮并清零计数。手动浇水也只允许2s脉冲，仍经过校准、水位、故障、间隔与次数检查；手动不是绕过保护。正常短脉冲可减少传感器响应滞后造成的过浇。停泵后继续滴水属于水路虹吸问题，不是延长程序延时能解决的。",
+            "block_id": "B0062",
+            "heading_path": [
+                "10  浇水控制状态机"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 62,
+            "style": "Normal",
+            "text": "STOP会关闭三路负载、取消自动使能并进入停机状态；重新使能前必须人工确认。ACK仅清故障锁定，不自动启动水泵，且应重置浇水间隔。软件限时要求主循环持续运行，不能等同于独立硬件断电；正式无人值守需额外独立保护，本基础版按有人值守课设演示使用。",
+            "block_id": "B0063",
+            "heading_path": [
+                "10  浇水控制状态机"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 63,
+            "style": "Heading 1",
+            "text": "11  补光、通风与故障策略",
+            "block_id": "B0064",
+            "heading_path": [
+                "11  补光、通风与故障策略"
+            ]
+        },
+        {
+            "type": "table",
+            "block_index": 64,
+            "rows": [
+                {
+                    "row_index": 0,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "项目"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "规则"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "故障与边界"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 1,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "补光"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "连续3样本<50lx开；连续3样本>150lx关；切换间隔≥30s"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "光照无效立即关灯；阈值和布置需实测，避免灯照传感器后形成周期振荡"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 2,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "风扇"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "连续3样本温度≥30℃开；≤28℃关；切换间隔≥10s"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "温度读取失败立即关闭，OLED/网页显示故障"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 3,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "按键S1"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "短按切换AUTO/MANUAL；长按≥2s请求ARM切换"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "锁定时长按只做ACK，不使能；再长按才能ARM；先检查校准/水位/故障"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 4,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "按键S2"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "MANUAL短按申请一次浇水；任何模式长按≥2s执行STOP"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "AUTO短按不启动手动泵，防误操作"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 5,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "有水判定"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "浮球闭合且稳定2s"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "断开立即禁止泵；显示“缺水/水位线断开”"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 6,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "土壤故障"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "连续3次raw<30或>4050；采样超时"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "停泵、撤销浇水使能；修复后人工重启使能"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 7,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "采样时效"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "正常2.5s一组，超过8s无有效新数据视为过期"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "对应执行器停止，不以旧数据继续自动动作"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 8,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "无线断开"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "本地采样与控制继续，热点保持可连接"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "网页标记离线/数据过期，不显示伪造零值"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 9,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "重启/掉电"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "全部输出LOW，ARM=false"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "校准保留；自动使能、执行器ON状态和计时不恢复"
+                        }
+                    ]
+                }
+            ],
+            "block_id": "B0065",
+            "heading_path": [
+                "11  补光、通风与故障策略"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 65,
+            "style": "Heading 2",
+            "text": "光照传感器安装",
+            "block_id": "B0066",
+            "heading_path": [
+                "11  补光、通风与故障策略",
+                "光照传感器安装"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 66,
+            "style": "Normal",
+            "text": "BH1750用于感知外界明暗，避免直视灯条；可放在植株上方侧边并加遮光小挡板。先分别测灯关闭和开启时的传感器读数。如果开灯使其从50lx以下升到150lx以上，单靠回差仍可能循环开关，应调整位置或扩大阈值，经实测再定。最短切换间隔只是减缓抖动。",
+            "block_id": "B0067",
+            "heading_path": [
+                "11  补光、通风与故障策略",
+                "光照传感器安装"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 67,
+            "style": "Heading 2",
+            "text": "基础版简化说明",
+            "block_id": "B0068",
+            "heading_path": [
+                "11  补光、通风与故障策略",
+                "基础版简化说明"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 68,
+            "style": "Normal",
+            "text": "无RTC/NTP，不做“真实夜间自动关闭”；自动补光仅按环境明暗控制。长时间种植可后续增加日照时长与时钟策略。网页只读，人工控制走本地按键和串口，避免额外远程指令冲突。报警用OLED和网页文字即可，蜂鸣器不列入必购。",
+            "block_id": "B0069",
+            "heading_path": [
+                "11  补光、通风与故障策略",
+                "基础版简化说明"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 69,
+            "style": "Normal",
+            "text": "无需每次连接电脑：标定一次后参数保留，重启等待10s，通过S1长按2s重新使能；有效的使能请求同时清除STOP停机标志。长按已触发后，松手不再产生短按事件。OLED必须明确显示ARM/STOP/LOCKOUT，不能只显示AUTO。",
+            "block_id": "B0070",
+            "heading_path": [
+                "11  补光、通风与故障策略",
+                "基础版简化说明"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 70,
+            "style": "Heading 1",
+            "text": "12  软件工程与任务调度",
+            "block_id": "B0071",
+            "heading_path": [
+                "12  软件工程与任务调度"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 71,
+            "style": "Normal",
+            "text": "建议以Arduino框架重新组织工程，降低外围驱动集成难度。ESP32底层仍使用厂商支持库。原Word代码中的ESP-IDF API和不明ssd1306库不直接混入新工程。下列版本是明确的开发起点，不声称已完成编译或硬件联调。",
+            "block_id": "B0072",
+            "heading_path": [
+                "12  软件工程与任务调度"
+            ]
+        },
+        {
+            "type": "table",
+            "block_index": 72,
+            "rows": [
+                {
+                    "row_index": 0,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "项目"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "建议起始版本/配置"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "用途"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 1,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "IDE与板包"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "Arduino IDE 2.x；Espressif esp32板包3.0.7"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "开发板选ESP32 Dev Module；4MB Flash；默认分区[S8]"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 2,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "DHT sensor library"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "Adafruit 1.4.6；安装依赖Unified Sensor"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "DHT22；使用库的超时读取替代原手写忙等[S9]"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 3,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "BH1750"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "Christopher Laws 1.3.0"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "Wire.begin(21,22)后初始化0x23[S10]"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 4,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "Adafruit SSD1306"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "2.5.13＋Adafruit GFX依赖"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "128×64、0x3C、reset=-1；统一使用同一个Wire对象[S11]"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 5,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "WiFi/WebServer/Preferences"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "随ESP32板包提供"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "热点、HTTP只读API、NVS保存校准"
+                        }
+                    ]
+                }
+            ],
+            "block_id": "B0073",
+            "heading_path": [
+                "12  软件工程与任务调度"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 73,
+            "style": "Heading 2",
+            "text": "推荐文件结构",
+            "block_id": "B0074",
+            "heading_path": [
+                "12  软件工程与任务调度",
+                "推荐文件结构"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 74,
+            "style": "Normal",
+            "text": "SmartPlant/SmartPlant.ino   启动与循环调度\nconfig.h                  引脚、阈值、时序、版本号\nsensors.cpp/.h            ADC滤波、DHT、BH1750、有效性\ncontrol.cpp/.h            浇水状态机、回差和保护仲裁\ndisplay.cpp/.h            OLED刷新\nweb.cpp/.h                页面常量、GET /api/status\nstorage.cpp/.h            校准参数NVS读写\nREADME                    板包/库版本、接线与烧录步骤",
+            "block_id": "B0075",
+            "heading_path": [
+                "12  软件工程与任务调度",
+                "推荐文件结构"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 75,
+            "style": "Heading 2",
+            "text": "调度顺序",
+            "block_id": "B0076",
+            "heading_path": [
+                "12  软件工程与任务调度",
+                "调度顺序"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 76,
+            "style": "Normal",
+            "text": "setup: 先置三路LOW → 读NVS → 初始化I2C/传感器/OLED\n       → 启动Wi-Fi热点和HTTP → ARM=false\nloop:  读水位/按键 → 最高优先级STOP和保护 → 执行器限时\n       → 到期采样(2.5s) → 更新控制状态机 → OLED(1s)\n       → HTTP处理 → 串口命令 → 让出CPU\n所有计时使用uint32_t(now - started) >= interval，兼容millis回绕",
+            "block_id": "B0077",
+            "heading_path": [
+                "12  软件工程与任务调度",
+                "调度顺序"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 77,
+            "style": "Normal",
+            "text": "不用delay(60000)等待渗透，也不忙等传感器。控制循环目标间隔≤20ms，I2C事务设置约50ms超时；DHT库可能有短时间阻塞，应将采样后再次执行限时检查。OLED故障不阻断采集，BH1750故障只停止补光，土壤故障停止浇水。",
+            "block_id": "B0078",
+            "heading_path": [
+                "12  软件工程与任务调度",
+                "调度顺序"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 78,
+            "style": "Heading 1",
+            "text": "13  Wi-Fi网页与数据接口",
+            "block_id": "B0079",
+            "heading_path": [
+                "13  Wi-Fi网页与数据接口"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 79,
+            "style": "Normal",
+            "text": "基础版固定为ESP32 SoftAP，不依赖校园网、路由器、云账户和互联网。热点名PlantLab-XXXX，XXXX取芯片MAC后四位；演示初始密码PlantLab2026（可在config.h修改，至少8位）。固定热点地址192.168.4.1，HTTP端口80[S4]。",
+            "block_id": "B0080",
+            "heading_path": [
+                "13  Wi-Fi网页与数据接口"
+            ]
+        },
+        {
+            "type": "table",
+            "block_index": 80,
+            "rows": [
+                {
+                    "row_index": 0,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "接口"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "返回/行为"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 1,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "GET /"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "返回内嵌HTML/CSS/JavaScript；所有资源存固件，无CDN依赖"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 2,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "GET /api/status"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "JSON；当前数据、有效性、模式、三路输出、缺水/锁定、校准与使能状态"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 3,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "其他路径"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "返回404；不提供公网入口、远程开泵、文件上传和远程固件更新"
+                        }
+                    ]
+                }
+            ],
+            "block_id": "B0081",
+            "heading_path": [
+                "13  Wi-Fi网页与数据接口"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 81,
+            "style": "Normal",
+            "text": "{ \"fw\":\"1.0\", \"uptime_s\":128, \"seq\":46,\n  \"soil_raw\":2100, \"soil_index\":38,\n  \"temperature_c\":26.4, \"humidity_rh\":58.0, \"lux\":126,\n  \"valid\":{\"soil\":true,\"dht\":true,\"lux\":true},\n  \"age_ms\":{\"soil\":400,\"dht\":400,\"lux\":400},\n  \"mode\":\"AUTO\", \"armed\":true, \"calibrated\":true,\n  \"water_ok\":true, \"pump\":false,\"light\":false,\"fan\":false,\n  \"pump_state\":\"SOAK\", \"pulse_count\":1, \"faults\":[] }",
+            "block_id": "B0082",
+            "heading_path": [
+                "13  Wi-Fi网页与数据接口"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 82,
+            "style": "Normal",
+            "text": "以上是接口示例，不是实测数据。无效测量值用null，valid=false；不可把NaN直接写入JSON，不可用0冒充正常值。各传感器成功采样时才更新时间戳。",
+            "block_id": "B0083",
+            "heading_path": [
+                "13  Wi-Fi网页与数据接口"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 83,
+            "style": "Heading 2",
+            "text": "页面内容与刷新",
+            "block_id": "B0084",
+            "heading_path": [
+                "13  Wi-Fi网页与数据接口",
+                "页面内容与刷新"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 84,
+            "style": "Normal",
+            "text": "显示土壤指数、温湿度、光照、泵/灯/风扇、自动/手动、已使能/未使能、水位、故障。每2s fetch一次/api/status；请求超时3s；前一次未结束不叠加新请求。8s未获得新数据时将卡片标为“数据过期”，保留最后值并灰显。HTTP响应加Cache-Control: no-store。界面写明“土壤相对湿度指数”，不能只写“含水率”。",
+            "block_id": "B0085",
+            "heading_path": [
+                "13  Wi-Fi网页与数据接口",
+                "页面内容与刷新"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 85,
+            "style": "Heading 2",
+            "text": "手机访问步骤",
+            "block_id": "B0086",
+            "heading_path": [
+                "13  Wi-Fi网页与数据接口",
+                "手机访问步骤"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 86,
+            "style": "Normal",
+            "text": "① 整机上电并确认OLED显示热点名；② 手机连接PlantLab-XXXX，输入密码；③ 遇到“无互联网”选择保持连接，必要时临时关闭自动切网；④ 浏览器直接输入http://192.168.4.1；⑤ 遮挡/加热测试时核对页面seq递增且状态与OLED一致。离开热点覆盖范围后不能继续监控；这是近距离Wi-Fi监控，不是互联网远程监控。",
+            "block_id": "B0087",
+            "heading_path": [
+                "13  Wi-Fi网页与数据接口",
+                "手机访问步骤"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 87,
+            "style": "Heading 1",
+            "text": "14  传感器标定与参数设置",
+            "block_id": "B0088",
+            "heading_path": [
+                "14  传感器标定与参数设置"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 88,
+            "style": "Heading 2",
+            "text": "土壤两点标定必须在最终电路上做",
+            "block_id": "B0089",
+            "heading_path": [
+                "14  传感器标定与参数设置",
+                "土壤两点标定必须在最终电路上做"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 89,
+            "style": "Normal",
+            "text": "固定插入深度和朝向，避开花盆边缘、出水口和石块。仅探测区插土，顶部元件与接头不沾水。准备同种干土与充分浇透后排水的湿土，采用相同压实程度；每个点稳定至少30s，取20次读数的中位数。记干端D、湿端W；常见情况为D>W，但以实测为准[S2]。",
+            "block_id": "B0090",
+            "heading_path": [
+                "14  传感器标定与参数设置",
+                "土壤两点标定必须在最终电路上做"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 90,
+            "style": "Normal",
+            "text": "soil_index = clamp((D - raw) × 100.0 / (D - W), 0, 100)\n校准有效条件：D/W在50~4000之间，且D-W≥200 ADC计数\n本方案若测得方向相反，先检查型号/电路，不静默套用原公式\nD=3186、W=1123来自旧资料，本报告不作为新装置默认值",
+            "block_id": "B0091",
+            "heading_path": [
+                "14  传感器标定与参数设置",
+                "土壤两点标定必须在最终电路上做"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 91,
+            "style": "Normal",
+            "text": "NVS存cal_version、dry_raw、wet_raw；只在人工保存时写入。校准缺失或无效时继续显示raw，但指数标“未标定”，禁止水泵。DRY/WET应由软件对稳定样本批次计算，不能只抓一次读数。断电再开后端点应保留，ARM仍为false。",
+            "block_id": "B0092",
+            "heading_path": [
+                "14  传感器标定与参数设置",
+                "土壤两点标定必须在最终电路上做"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 92,
+            "style": "Heading 2",
+            "text": "串口调试命令约定（115200波特，换行结束）",
+            "block_id": "B0093",
+            "heading_path": [
+                "14  传感器标定与参数设置",
+                "串口调试命令约定（115200波特，换行结束）"
+            ]
+        },
+        {
+            "type": "table",
+            "block_index": 93,
+            "rows": [
+                {
+                    "row_index": 0,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "命令"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "行为"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 1,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "STATUS"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "打印数据、raw、有效性、状态机和故障"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 2,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "CAL DRY / CAL WET"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "仅在负载关闭时采集并保存对应端点；过程中泵禁止启动"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 3,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "ARM 1 / ARM 0"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "有效校准、水位正常、无锁定且保护时间结束才允许ARM 1；ARM 0立即停泵"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 4,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "MODE AUTO / MODE MANUAL"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "停三路后切模式；手动仍执行所有保护"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 5,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "WATER"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "MANUAL下申请2s脉冲，不绕过间隔/水位/校准"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 6,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "LIGHT 0/1 / FAN 0/1"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "MANUAL下测试开关；对应传感器无效时拒绝开启"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 7,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "STOP / ACK"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "STOP关闭全部并撤销使能；ACK仅解除可恢复锁定并开始等待间隔"
+                        }
+                    ]
+                }
+            ],
+            "block_id": "B0094",
+            "heading_path": [
+                "14  传感器标定与参数设置",
+                "串口调试命令约定（115200波特，换行结束）"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 94,
+            "style": "Heading 2",
+            "text": "水量与其他传感器检查",
+            "block_id": "B0095",
+            "heading_path": [
+                "14  传感器标定与参数设置",
+                "水量与其他传感器检查"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 95,
+            "style": "Normal",
+            "text": "水泵入水，出水口放量杯，在实际高度下开2s，重复5次测平均水量V。需要目标水量Vt时，初步时间t≈2×Vt/V秒，再经土壤渗透试验修正；不超10s硬上限。短时目标可先取10~30mL验证，不直接认为适合所有植物。DHT22与参考温湿度计同处静置比较；BH1750记录遮挡、环境光和开灯三种读数，以此调整阈值。",
+            "block_id": "B0096",
+            "heading_path": [
+                "14  传感器标定与参数设置",
+                "水量与其他传感器检查"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 96,
+            "style": "Heading 1",
+            "text": "15  分阶段制作流程与通电检查",
+            "block_id": "B0097",
+            "heading_path": [
+                "15  分阶段制作流程与通电检查"
+            ]
+        },
+        {
+            "type": "table",
+            "block_index": 97,
+            "rows": [
+                {
+                    "row_index": 0,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "阶段"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "操作"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "通过条件"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 1,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "1 核对采购"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "拍摄开发板两面、模块丝印；量尺寸、核线序；核对泵灯风扇铭牌"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "BOM修订完成，替换项有记录"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 2,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "2 调电源"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "只接适配器和LM2596，调5.00V；电阻负载验证约0.5A输出"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "输出4.85~5.15V，无异常发热"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 3,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "3 单模块"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "USB单供电，逐个接OLED、BH1750、DHT、土壤；扫描I2C"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "数据稳定，地址0x23/0x3C，ADC不超范围"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 4,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "4 单路驱动"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "先用12V小负载验证Q1，再带水测泵，最后测试灯和风扇"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "HIGH开启、LOW关闭，浮球断开可停泵"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 5,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "5 控制验证"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "实现状态机、STOP、水位、超时和三次锁定；保存校准"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "第16章关键保护用例通过"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 6,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "6 无线验证"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "热点连接，网页只读刷新，断开手机后本地仍工作"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "OLED和网页状态一致，无外网也能用"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 7,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "7 PCB设计"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "根据已验证电路绘图、布局、ERC/DRC、1:1试装、导出生产文件"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "第9章检查通过后才下单"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 8,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "8 焊接上电"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "先电源保护和阻容，再驱动和端子，最后插开发板"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "无短路；三电源轨正常；再逐个接模块与负载"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 9,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "9 总装"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "固定探头、灯、风扇、浮球和水管，线束做应力固定"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "无漏水/虹吸、电子板干燥、接口可维护"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 10,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "10 验收"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "记录电流、温升、连续运行、异常测试和照片"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "数据填入验收表，不以推测代替实测"
+                        }
+                    ]
+                }
+            ],
+            "block_id": "B0098",
+            "heading_path": [
+                "15  分阶段制作流程与通电检查"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 98,
+            "style": "Heading 2",
+            "text": "首次上电的固定顺序",
+            "block_id": "B0099",
+            "heading_path": [
+                "15  分阶段制作流程与通电检查",
+                "首次上电的固定顺序"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 99,
+            "style": "Normal",
+            "text": "断电检查电源对地电阻、D4/D1方向、电解极性和MOSFET脚号。先不插ESP32、不接负载，限流上电测12V/5V。断电插ESP32，先测3V3再加传感器，确认三栅极低电平。最后逐个接入带水水泵、灯、风扇。未验证保护前不自动开泵。",
+            "block_id": "B0100",
+            "heading_path": [
+                "15  分阶段制作流程与通电检查",
+                "首次上电的固定顺序"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 100,
+            "style": "Heading 2",
+            "text": "水路与结构",
+            "block_id": "B0101",
+            "heading_path": [
+                "15  分阶段制作流程与通电检查",
+                "水路与结构"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 101,
+            "style": "Normal",
+            "text": "水箱低于出水口，泵保持浸没；出水端固定在土壤上方，不浸入积水。断电后观察至少5分钟，若仍连续出水，调整水位与走管以消除虹吸。探头离滴水点至少数厘米，通过试验确定能代表盆内湿度的位置。板子装在高于水箱且不受滴水的位置，灯条和风扇固定牢靠。",
+            "block_id": "B0102",
+            "heading_path": [
+                "15  分阶段制作流程与通电检查",
+                "水路与结构"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 102,
+            "style": "Heading 1",
+            "text": "16  实物验收与记录表",
+            "block_id": "B0103",
+            "heading_path": [
+                "16  实物验收与记录表"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 103,
+            "style": "Caption",
+            "text": "设计目标，不是已完成测试；结果栏需后续实测填写",
+            "block_id": "B0104",
+            "heading_path": [
+                "16  实物验收与记录表"
+            ]
+        },
+        {
+            "type": "table",
+            "block_index": 104,
+            "rows": [
+                {
+                    "row_index": 0,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "编号"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "操作"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "通过条件"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "结果"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 1,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "T01"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "三路负载断开测电源，逐个增加负载"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "5V=4.85~5.15V；3V3=3.2~3.4V；无复位"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "未测试"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 2,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "T02"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "重复上电、复位、USB下载各5次"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "三路不上电误动作；ARM默认false"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "未测试"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 3,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "T03"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "扫描I2C并运行30min"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "0x23/0x3C可读，DHT/ADC无持续故障"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "未测试"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 4,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "T04"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "完成干湿标定后断电再开"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "端点保留，指数方向正确；泵仍未使能"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "未测试"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 5,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "T05"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "AUTO使能后连续3样本低于30"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "开泵2s后停；60s等待期间不重启"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "未测试"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 6,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "T06"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "保持有效低湿输入且有水"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "最多3脉冲，仍干锁定；ACK不立即开泵"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "未测试"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 7,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "T07"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "开泵时断开浮球/模拟缺水"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "目标≤200ms停泵；恢复有水稳定2s"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "未测试"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 8,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "T08"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "拔掉土壤传感器信号线"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "3次极端样本后停泵/撤销使能；不可无限浇水"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "未测试"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 9,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "T09"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "MANUAL短按与S2长按≥2s"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "短按受保护；长按全部关闭并撤销使能"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "未测试"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 10,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "T10"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "遮光后恢复光照，反复5次"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "按回差切换，间隔≥30s，无持续周期振荡"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "未测试"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 11,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "T11"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "调整DHT温度跨越30℃/28℃"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "连续3样本后风扇动作；故障时关闭"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "未测试"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 12,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "T12"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "手机访问网页并断连/重连"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "2s刷新；过期有提示；本地控制不中断"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "未测试"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 13,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "T13"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "模拟任务延迟/硬限时条件"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "≥10s强制停泵并锁定；记录实际响应延迟"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "未测试"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 14,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "T14"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "三负载运行并采集电流和温升"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "无重启、异常温升/异味；测量值写记录"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "未测试"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 15,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "T15"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "通水运行2h，持续观察漏水和断电"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "无漏水/虹吸；浇水次数符合规则"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "未测试"
+                        }
+                    ]
+                }
+            ],
+            "block_id": "B0105",
+            "heading_path": [
+                "16  实物验收与记录表"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 105,
+            "style": "Normal",
+            "text": "T07需在示波器或录像/日志辅助下记录实际停泵时间；若短时阻塞导致达不到目标，应优化调度或增加硬件联锁。T13仅通过测试构建注入时间/状态，不通过故意堵泵或长时间干转验证。模拟输入的结果标“仿真”，不能填成实物实测。",
+            "block_id": "B0106",
+            "heading_path": [
+                "16  实物验收与记录表"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 106,
+            "style": "Heading 1",
+            "text": "17  仿真方案与调试排查",
+            "block_id": "B0107",
+            "heading_path": [
+                "17  仿真方案与调试排查"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 107,
+            "style": "Heading 2",
+            "text": "仿真分为逻辑验证和电路验证",
+            "block_id": "B0108",
+            "heading_path": [
+                "17  仿真方案与调试排查",
+                "仿真分为逻辑验证和电路验证"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 108,
+            "style": "Normal",
+            "text": "Wokwi可用于ESP32、DHT22、SSD1306和电位器的逻辑仿真[S13]。若没有BH1750模型，用电位器或程序注入的lux值代替；土壤AO也用电位器模拟，开关模拟浮球，三只LED代表泵/灯/风扇。此替代只验证阈值、状态机和GPIO输出，不证明真实传感器精度、驱动带载和电源可靠性。",
+            "block_id": "B0109",
+            "heading_path": [
+                "17  仿真方案与调试排查",
+                "仿真分为逻辑验证和电路验证"
+            ]
+        },
+        {
+            "type": "table",
+            "block_index": 109,
+            "rows": [
+                {
+                    "row_index": 0,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "测试输入序列"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "期望输出"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 1,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "未标定＋低湿＋有水"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "泵始终关闭，页面提示未标定"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 2,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "已标定并ARM；25%连续3样本"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "2s泵脉冲→60s等待→复测"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 3,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "保持25%，三次浇水后仍25%"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "进入LOCKOUT；禁止第四次"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 4,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "开泵时水位从LOW改HIGH"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "立即停泵；恢复后不绕过间隔"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 5,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "光照40→200lx，各稳定3样本"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "满足最短间隔后开→关"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 6,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "温度31→27℃，各稳定3样本"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "满足最短间隔后风扇开→关"
+                        }
+                    ]
+                }
+            ],
+            "block_id": "B0110",
+            "heading_path": [
+                "17  仿真方案与调试排查",
+                "仿真分为逻辑验证和电路验证"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 110,
+            "style": "Normal",
+            "text": "电路仿真可用LTspice等工具验证N-MOS低端开关与二极管方向：控制端0/3.3V，负载用24Ω电阻表示12V/0.5A；水泵可用R-L等效观察关断钳位。器件模型不足时注明等效模型；不能据此替代实际启动电流和PCB温升测量。保存工程、输入条件、波形截图及结论。",
+            "block_id": "B0111",
+            "heading_path": [
+                "17  仿真方案与调试排查",
+                "仿真分为逻辑验证和电路验证"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 111,
+            "style": "Heading 2",
+            "text": "常见故障排查",
+            "block_id": "B0112",
+            "heading_path": [
+                "17  仿真方案与调试排查",
+                "常见故障排查"
+            ]
+        },
+        {
+            "type": "table",
+            "block_index": 112,
+            "rows": [
+                {
+                    "row_index": 0,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "现象"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "优先检查"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 1,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "泵启动导致ESP32重启"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "电源容量、负载回流、降压电压跌落、钳位二极管和线径"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 2,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "OLED/BH1750读不到"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "3.3V、共地、模块实际针序、SDA/SCL、地址、上拉"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 3,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "DHT总是失败"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "型号选择、4针朝向、上拉、线长、采样间隔≥2s"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 4,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "泵一直不启动"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "未校准/未ARM、水位、锁定、等待间隔、ADC有效性"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 5,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "泵停后仍有水流"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "水箱高度、出水口浸水、虹吸；先改水路"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 6,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "Wi-Fi连上但页面打不开"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "保持无互联网连接、地址用http://192.168.4.1、关闭自动切网"
+                        }
+                    ]
+                }
+            ],
+            "block_id": "B0113",
+            "heading_path": [
+                "17  仿真方案与调试排查",
+                "常见故障排查"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 113,
+            "style": "Heading 1",
+            "text": "18  后续工作、交付物与参考资料",
+            "block_id": "B0114",
+            "heading_path": [
+                "18  后续工作、交付物与参考资料"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 114,
+            "style": "Heading 2",
+            "text": "后续制作工作清单",
+            "block_id": "B0115",
+            "heading_path": [
+                "18  后续工作、交付物与参考资料",
+                "后续制作工作清单"
+            ]
+        },
+        {
+            "type": "table",
+            "block_index": 115,
+            "rows": [
+                {
+                    "row_index": 0,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "阶段"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "需要实际完成的成果"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 1,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "采购前"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "核对已有实物；冻结BOM与负载规格；确认底板插接形式符合验收"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 2,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "先行验证"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "取得或重建完整固件；单模块接线验证；测电流、尺寸、流量"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 3,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "PCB阶段"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "EDA原理图、PCB布局、ERC/DRC、Gerber预览、1:1试装与下单"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 4,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "软件阶段"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "采集/校准、保护状态机、OLED、热点网页、按键与串口命令"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 5,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "装配阶段"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "焊接、电源与驱动检查、固定线束、水路、标定"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 6,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "验收阶段"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "第16章实测表、仿真记录、照片/视频、源码和设计文件归档"
+                        }
+                    ]
+                }
+            ],
+            "block_id": "B0116",
+            "heading_path": [
+                "18  后续工作、交付物与参考资料",
+                "后续制作工作清单"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 116,
+            "style": "Normal",
+            "text": "建议先用面包板/洞洞板完成低功率传感器与软件验证，驱动负载使用可靠连接；验证完成再冻结PCB。PCB制作期间完善网页与报告。最终交付应包含：整机、EDA源文件及生产文件、完整可编译源码和依赖版本、固件bin与烧录说明、校准值、验收记录和答辩材料。",
+            "block_id": "B0117",
+            "heading_path": [
+                "18  后续工作、交付物与参考资料",
+                "后续制作工作清单"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 117,
+            "style": "Heading 2",
+            "text": "交付包中的配套文件",
+            "block_id": "B0118",
+            "heading_path": [
+                "18  后续工作、交付物与参考资料",
+                "交付包中的配套文件"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 118,
+            "style": "Normal",
+            "text": "硬件清单.csv：模块、板上元件和结构件统一清单，便于按数量采购。接口接线表.csv：GPIO、接口针序和电气要求。设计报告.html：可搜索、复制和继续修改的排版源；设计报告.pdf：固定版式阅读和打印。本次不把尚未生成的固件或PCB文件列为已完成交付。",
+            "block_id": "B0119",
+            "heading_path": [
+                "18  后续工作、交付物与参考资料",
+                "交付包中的配套文件"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 119,
+            "style": "Heading 2",
+            "text": "参考资料与核对日期",
+            "block_id": "B0120",
+            "heading_path": [
+                "18  后续工作、交付物与参考资料",
+                "参考资料与核对日期"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 120,
+            "style": "Normal",
+            "text": "以下资料于2026-12-10核对。官方/原厂文档优先；通用模块的针序、外形和实际电流仍以到货实物为准。文中[S编号]对应下一页链接。原始本地文档仅作为方案来源，不作为器件电气额定值的证明。",
+            "block_id": "B0121",
+            "heading_path": [
+                "18  后续工作、交付物与参考资料",
+                "参考资料与核对日期"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 121,
+            "style": "Heading 1",
+            "text": "19  参考链接与制作记录",
+            "block_id": "B0122",
+            "heading_path": [
+                "19  参考链接与制作记录"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 122,
+            "style": "Normal",
+            "text": "[S1] Espressif：ESP32-DevKitC V4用户指南（引脚与供电互斥）\nhttps://documentation.espressif.com/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html",
+            "block_id": "B0123",
+            "heading_path": [
+                "19  参考链接与制作记录"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 123,
+            "style": "Normal",
+            "text": "[S2] DFRobot：SEN0193资料（供电、输出与校准）\nhttps://wiki.dfrobot.com/sen0193",
+            "block_id": "B0124",
+            "heading_path": [
+                "19  参考链接与制作记录"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 124,
+            "style": "Normal",
+            "text": "[S3] Aosong：AM2302原厂手册镜像（供电、针脚与采样周期）\nhttps://xonstorage.blob.core.windows.net/pdf/aosong_am2302_apr22_xonlink.pdf",
+            "block_id": "B0125",
+            "heading_path": [
+                "19  参考链接与制作记录"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 125,
+            "style": "Normal",
+            "text": "[S4] Espressif：Arduino-ESP32 Wi-Fi API（SoftAP）\nhttps://docs.espressif.com/projects/arduino-esp32/en/latest/api/wifi.html",
+            "block_id": "B0126",
+            "heading_path": [
+                "19  参考链接与制作记录"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 126,
+            "style": "Normal",
+            "text": "[S5] DFRobot：FIT0200产品页；规格以到货铭牌再次核对\nhttps://www.dfrobot.com/product-667.html/",
+            "block_id": "B0127",
+            "heading_path": [
+                "19  参考链接与制作记录"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 127,
+            "style": "Normal",
+            "text": "[S6] AOS：AO3400A数据手册（2.5V导通参数与脚号）\nhttps://www.aosmd.com/sites/default/files/res/datasheets/AO3400A.pdf",
+            "block_id": "B0128",
+            "heading_path": [
+                "19  参考链接与制作记录"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 128,
+            "style": "Normal",
+            "text": "[S7] Espressif：Arduino ADC API与ESP32 ADC校准\nhttps://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/adc/adc_calibration.html",
+            "block_id": "B0129",
+            "heading_path": [
+                "19  参考链接与制作记录"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 129,
+            "style": "Normal",
+            "text": "[S8] Espressif：Arduino-ESP32 3.0.7发布页\nhttps://github.com/espressif/arduino-esp32/releases/tag/3.0.7",
+            "block_id": "B0130",
+            "heading_path": [
+                "19  参考链接与制作记录"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 130,
+            "style": "Normal",
+            "text": "[S9] Adafruit：DHT sensor library\nhttps://github.com/adafruit/DHT-sensor-library",
+            "block_id": "B0131",
+            "heading_path": [
+                "19  参考链接与制作记录"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 131,
+            "style": "Normal",
+            "text": "[S10] Christopher Laws：BH1750库\nhttps://github.com/claws/BH1750",
+            "block_id": "B0132",
+            "heading_path": [
+                "19  参考链接与制作记录"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 132,
+            "style": "Normal",
+            "text": "[S11] Adafruit：SSD1306库\nhttps://github.com/adafruit/Adafruit_SSD1306",
+            "block_id": "B0133",
+            "heading_path": [
+                "19  参考链接与制作记录"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 133,
+            "style": "Normal",
+            "text": "[S12] Espressif：ESP32硬件设计指南（模块天线布局）\nhttps://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/pcb-layout-design.html",
+            "block_id": "B0134",
+            "heading_path": [
+                "19  参考链接与制作记录"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 134,
+            "style": "Normal",
+            "text": "[S13] Wokwi：支持的硬件列表\nhttps://docs.wokwi.com/getting-started/supported-hardware",
+            "block_id": "B0135",
+            "heading_path": [
+                "19  参考链接与制作记录"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 135,
+            "style": "Normal",
+            "text": "[S14] ROHM：BH1750FVI原厂数据手册镜像\nhttps://www.mouser.com/datasheet/2/348/bh1750fvi-e-186247.pdf",
+            "block_id": "B0136",
+            "heading_path": [
+                "19  参考链接与制作记录"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 136,
+            "style": "Normal",
+            "text": "[S15] Espressif：3.0.7板包的默认4MB分区表\nhttps://raw.githubusercontent.com/espressif/arduino-esp32/3.0.7/tools/partitions/default.csv",
+            "block_id": "B0137",
+            "heading_path": [
+                "19  参考链接与制作记录"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 137,
+            "style": "Normal",
+            "text": "本地方案来源：工作目录1.docx、2.docx；《智能制造技术综合训练（2）》任务书模板。需求缩减以本次聊天中用户确认范围为准。",
+            "block_id": "B0138",
+            "heading_path": [
+                "19  参考链接与制作记录"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 138,
+            "style": "Heading 1",
+            "text": "附录A  存储分配与烧录操作",
+            "block_id": "B0139",
+            "heading_path": [
+                "附录A  存储分配与烧录操作"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 139,
+            "style": "Normal",
+            "text": "采用4MB Flash开发板，选择板包3.0.7的默认分区。地址由构建系统和分区表管理，不自行按8051方式分配程序地址。下表引用该版本default.csv；更换板包或分区后必须以实际构建输出复核[S15]。",
+            "block_id": "B0140",
+            "heading_path": [
+                "附录A  存储分配与烧录操作"
+            ]
+        },
+        {
+            "type": "table",
+            "block_index": 140,
+            "rows": [
+                {
+                    "row_index": 0,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "分区"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "起始地址"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "长度"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "本项目用途"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 1,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "nvs"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "0x9000"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "0x5000 = 20KiB"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "Preferences命名空间plantcal，存校准端点及版本"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 2,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "otadata"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "0xE000"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "0x2000 = 8KiB"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "保留板包默认用途，不由应用直接写"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 3,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "app0"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "0x10000"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "0x140000 = 1280KiB"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "主应用；网页常量随应用编译进Flash"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 4,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "app1"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "0x150000"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "0x140000 = 1280KiB"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "默认保留，本版不实现OTA功能"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 5,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "spiffs"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "0x290000"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "0x160000 = 1408KiB"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "本版不挂载，不保存历史数据"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 6,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "coredump"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "0x3F0000"
+                        },
+                        {
+                            "cell_index": 2,
+                            "text": "0x10000 = 64KiB"
+                        },
+                        {
+                            "cell_index": 3,
+                            "text": "保留默认分区；是否启用由SDK配置决定"
+                        }
+                    ]
+                }
+            ],
+            "block_id": "B0141",
+            "heading_path": [
+                "附录A  存储分配与烧录操作"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 141,
+            "style": "Normal",
+            "text": "RAM中使用固定结构保存最新传感器值和状态，不积累无限历史数组。OLED帧缓冲约128×64/8=1024字节；JSON响应建议控制在2KB以内，网页静态文本放PROGMEM。运行时记录剩余堆和最小剩余堆，连续2h不应出现持续下降；不据理论RAM总量虚构可用空间。",
+            "block_id": "B0142",
+            "heading_path": [
+                "附录A  存储分配与烧录操作"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 142,
+            "style": "Heading 2",
+            "text": "开发环境与烧录步骤",
+            "block_id": "B0143",
+            "heading_path": [
+                "附录A  存储分配与烧录操作",
+                "开发环境与烧录步骤"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 143,
+            "style": "Normal",
+            "text": "1. 安装Arduino IDE 2.x。在开发板管理器附加URL填写：https://espressif.github.io/arduino-esp32/package_esp32_index.json；安装“esp32 by Espressif Systems”3.0.7。",
+            "block_id": "B0144",
+            "heading_path": [
+                "附录A  存储分配与烧录操作",
+                "开发环境与烧录步骤"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 144,
+            "style": "Normal",
+            "text": "2. 用库管理器安装第12章指定库和依赖；首次编译通过后记录所有库的实际版本。开发板选择ESP32 Dev Module，Flash Size选4MB，Partition Scheme选Default 4MB，Upload Speed先用115200。",
+            "block_id": "B0145",
+            "heading_path": [
+                "附录A  存储分配与烧录操作",
+                "开发环境与烧录步骤"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 145,
+            "style": "Normal",
+            "text": "3. 按第7章断开JP_PWR和外部电源，连接Micro-USB数据线并选实际COM口。系统若没有串口，先安装对应USB转串口驱动并检查数据线。",
+            "block_id": "B0146",
+            "heading_path": [
+                "附录A  存储分配与烧录操作",
+                "开发环境与烧录步骤"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 146,
+            "style": "Normal",
+            "text": "4. 先验证最小串口程序，再编译完整工程。上传失败可按住BOOT开始上传，进入连接/下载后松开；完成后按EN复位。串口监视器115200，换行结束。",
+            "block_id": "B0147",
+            "heading_path": [
+                "附录A  存储分配与烧录操作",
+                "开发环境与烧录步骤"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 147,
+            "style": "Normal",
+            "text": "5. USB供电时仅验证传感器、页面和GPIO；接负载前按供电互斥步骤切回外部供电。执行STATUS、CAL DRY、CAL WET；确认水位与校准有效后才ARM 1。",
+            "block_id": "B0148",
+            "heading_path": [
+                "附录A  存储分配与烧录操作",
+                "开发环境与烧录步骤"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 148,
+            "style": "Normal",
+            "text": "6. 验证后保存源码目录、板包/依赖清单、编译日志与导出固件bin。导出单应用bin不等于可直接从0x0烧写的整片固件；另附实际上传命令或合并固件及正确地址，不靠猜测写入。",
+            "block_id": "B0149",
+            "heading_path": [
+                "附录A  存储分配与烧录操作",
+                "开发环境与烧录步骤"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 149,
+            "style": "Heading 1",
+            "text": "附录B  控制逻辑实现参考",
+            "block_id": "B0150",
+            "heading_path": [
+                "附录B  控制逻辑实现参考"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 150,
+            "style": "Normal",
+            "text": "以下是实现约束明确的伪代码，供后续编程使用，不是可直接编译的固件。保护优先级高于自动请求和手动请求；按钮、串口只提出请求，由同一个控制模块决定是否执行，避免多处直接写GPIO。",
+            "block_id": "B0151",
+            "heading_path": [
+                "附录B  控制逻辑实现参考"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 151,
+            "style": "Normal",
+            "text": "every loop:\n  now = millis()\n  read_water_and_debounced_buttons()\n  if STOP_requested:\n    all_outputs_off(); armed=false; stopped=true\n  if water_raw_is_open: stop_pump(); water_ok=false\n  if water_closed_stable_for_2s: water_ok=true\n  if pump_on and elapsed(pump_started)>=10000:\n    stop_pump(); lockout=true; armed=false\n  if soil_invalid_or_stale: stop_pump(); armed=false\n  if dht_invalid_or_stale: fan_off()\n  if lux_invalid_or_stale: light_off()\n  if pump_on and (elapsed(pump_started)>=2000 or soil>=45):\n    stop_pump(); last_stop=now; pump_state=SOAK\n\n  every 2500ms:\n    soil_raw = median(16 ADC samples)\n    validate_raw_and_calibration(); read_DHT22(); read_BH1750()\n    update_each_success_timestamp(); seq++\n    if AUTO and armed and not stopped:\n      update_dark_bright_and_temperature_counters()\n      request_light_and_fan_with_hysteresis()\n      if pump_state==IDLE and soil<30 for 3 samples:\n        request_pulse()\n      if pump_state==SOAK and elapsed(last_stop)>=60000:\n        if soil>=30: pulse_count=0; pump_state=IDLE\n        else if pulse_count>=3: lockout=true; armed=false\n        else: request_pulse()\n\n  request_pulse():\n    require calibrated and armed and water_ok and valid_soil\n    require not stopped and not lockout and pulse_count<3\n    require elapsed(boot)>=10000 and not pump_on\n    require no_previous_pulse or elapsed(last_stop)>=60000\n    GPIO26=HIGH; pump_started=now; pulse_count++\n    pump_state=WATERING\n\n  enforce_all_inhibits_again(); service_HTTP_and_serial()",
+            "block_id": "B0152",
+            "heading_path": [
+                "附录B  控制逻辑实现参考"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 152,
+            "style": "Normal",
+            "text": "计数和等待规则在AUTO/MANUAL间保持，不能通过切模式绕过。ACK需在水位、传感器正常后执行，保持泵关闭、清锁定和次数，并设置新的60s等待；重新ARM后才接收请求。SOAK期间可以提前检查湿度≥45并结束本轮，但不能提前重启。手动LIGHT/FAN同样先检查stopped和对应传感器有效性。",
+            "block_id": "B0153",
+            "heading_path": [
+                "附录B  控制逻辑实现参考"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 153,
+            "style": "Normal",
+            "text": "ADC取16点建议在约20~40ms内分批完成；如采用简单一次性采样，应将这一阻塞计入停泵响应时间。保护、采样、显示和HTTP均需测实际耗时；T07/T13不达标时先缩短阻塞并重新验证。",
+            "block_id": "B0154",
+            "heading_path": [
+                "附录B  控制逻辑实现参考"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 154,
+            "style": "Heading 1",
+            "text": "附录C  完整网络核对与设计冻结",
+            "block_id": "B0155",
+            "heading_path": [
+                "附录C  完整网络核对与设计冻结"
+            ]
+        },
+        {
+            "type": "table",
+            "block_index": 155,
+            "rows": [
+                {
+                    "row_index": 0,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "元件/节点"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "必须连接的网络"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 1,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "F1 / D4 / SW0"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "J_PWR-1→F1→D4-A；D4-K→J_SWITCH-1；J_SWITCH-2→12V_BUS；SW0跨接J_SWITCH两脚"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 2,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "地网络"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "J_PWR-2、开发板GND、LM2596 IN-/OUT-、各传感器GND、Q1~Q3-S全部为GND"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 3,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "12V负载网络"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "J_PUMP/LIGHT/FAN-1和D1~D3-K接12V_BUS；各接口2脚接对应Q-D和D-A"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 4,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "Q1 / Q2 / Q3"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "Q1-G←R1←GPIO26；Q2-G←R2←GPIO14；Q3-G←R3←GPIO27；R4~R6分别从G到GND"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 5,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "LM2596接口"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "J_BUCK-1→IN+；2→IN-；3→OUT+；4→OUT-；输出调好前不插ESP32"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 6,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "5V与JP_PWR"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "5V_BUS接J_BUCK-3、J_SOIL-1、C2+、C4一端、LED限流R13；经JP_PWR接开发板5V"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 7,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "电源指示"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "5V_BUS→R13(1k)→LED1-A；LED1-K→GND"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 8,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "C1 / C2"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "C1+→12V_BUS，C1-→GND；C2+→5V_BUS，C2-→GND"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 9,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "C3 / C4"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "C3 100nF：12V_BUS与GND；C4 100nF：5V_BUS与GND"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 10,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "C5 / C6 / C8"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "C5 100nF靠DHT接口，C6 100nF靠OLED接口，C8 10uF靠3V3分支；均跨3V3与GND"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 11,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "ADC网络"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "J_SOIL-3→R7→ADC_SOIL→GPIO34；R8及C7从ADC_SOIL接GND"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 12,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "DHT网络"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "J_DHT-1→3V3，2→GND，3→GPIO17；R9从GPIO17到3V3；裸DHT第3脚NC"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 13,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "I2C网络"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "J_OLED/J_BH的1→3V3，2→GND，3→GPIO21，4→GPIO22；BH模块ADDR接GND"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 14,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "I2C备用上拉"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "R11从GPIO21到3V3；R12从GPIO22到3V3；默认不装，按模块上拉实测决定"
+                        }
+                    ]
+                },
+                {
+                    "row_index": 15,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "水位与按键"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "J_LEVEL-1→GND，2→GPIO32；R10从GPIO32到3V3；S1跨GPIO33与GND，S2跨GPIO25与GND"
+                        }
+                    ]
+                }
+            ],
+            "block_id": "B0156",
+            "heading_path": [
+                "附录C  完整网络核对与设计冻结"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 156,
+            "style": "Normal",
+            "text": "原理图网络名与上述一致后逐个做通断检查。PCB文件必须说明JP_PWR接通与断开两种供电路径，不能将跳线两端在其他位置短接。模块端子映射记录在实物照片上，装配人员按信号名核对后再通电。",
+            "block_id": "B0157",
+            "heading_path": [
+                "附录C  完整网络核对与设计冻结"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 157,
+            "style": "Heading 2",
+            "text": "冻结记录",
+            "block_id": "B0158",
+            "heading_path": [
+                "附录C  完整网络核对与设计冻结",
+                "冻结记录"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 158,
+            "style": "Normal",
+            "text": "下单前在工程记录中填入：实际开发板版本、排针跨距、降压模块尺寸、水泵/灯/风扇实测电流、适配器型号、原理图版本、PCB版本和依赖库版本。后续任何改变涉及电源、封装或引脚，都同步修订BOM、接口表与报告；不只修改其中一份。",
+            "block_id": "B0159",
+            "heading_path": [
+                "附录C  完整网络核对与设计冻结",
+                "冻结记录"
+            ]
+        }
+    ]
+}

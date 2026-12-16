@@ -1,0 +1,122 @@
+
+{
+  "standard_id": "EMBEDDED_AI",
+  "standard_version": "0.1",
+  "description": "单片机与人工智能协同研发审查标准",
+  "requirements": [
+    {
+      "requirement_id": "INT-001",
+      "category": "system_architecture",
+      "name": "系统架构协同性",
+      "description": "检查 MCU、AI 模块及其他组件之间的职责划分和协作关系。",
+      "applicability": "required",
+      "applicable_stages": ["design", "development", "integration_testing", "acceptance"],
+      "condition": null,
+      "review_questions": [
+        "MCU 和 AI 模块分别负责什么？",
+        "模块之间的数据流和控制流是否明确？",
+        "各模块接口是否有明确约定？"
+      ],
+      "evidence_requirements": [
+        "系统架构图",
+        "模块职责说明",
+        "数据流或控制流说明"
+      ]
+    },
+    {
+      "requirement_id": "INT-002",
+      "category": "data_interface",
+      "name": "数据接口一致性",
+      "description": "检查 MCU 与 AI 模块之间的数据结构、编码、单位和数据含义是否一致。",
+      "applicability": "required",
+      "applicable_stages": ["development", "integration_testing", "acceptance"],
+      "condition": null,
+      "review_questions": [
+        "发送端与接收端的数据格式是否一致？",
+        "数据类型、长度和单位是否明确？",
+        "数据边界和异常值如何处理？"
+      ],
+      "evidence_requirements": [
+        "通信接口定义",
+        "数据结构说明",
+        "发送与接收代码"
+      ]
+    },
+    {
+      "requirement_id": "INT-003",
+      "category": "communication",
+      "name": "通信机制可靠性",
+      "description": "检查跨模块通信是否具有必要的数据校验、超时处理和错误恢复机制。",
+      "applicability": "conditional",
+      "applicable_stages": ["development", "integration_testing", "acceptance"],
+      "condition": "MCU 与 AI 模块之间存在通信或数据传输时适用。",
+      "review_questions": [
+        "通信协议是否明确？",
+        "是否存在数据丢失或错误检测机制？",
+        "通信超时或中断时如何恢复？"
+      ],
+      "evidence_requirements": [
+        "通信协议说明",
+        "通信代码",
+        "通信测试记录"
+      ]
+    },
+    {
+      "requirement_id": "INT-004",
+      "category": "system_timing",
+      "name": "端到端时序",
+      "description": "检查数据采集、传输、模型推理及结果执行的整体时间是否满足需求。",
+      "applicability": "conditional",
+      "applicable_stages": ["development", "integration_testing", "acceptance"],
+      "condition": "项目存在实时性、响应时间或处理周期要求时适用。",
+      "review_questions": [
+        "从数据采集到结果返回需要多长时间？",
+        "模型推理延迟是否影响系统运行？",
+        "是否存在阻塞或时序冲突？"
+      ],
+      "evidence_requirements": [
+        "时序设计说明",
+        "延迟测试记录",
+        "系统运行日志"
+      ]
+    },
+    {
+      "requirement_id": "INT-005",
+      "category": "cross_module_fault",
+      "name": "跨模块异常处理",
+      "description": "检查 MCU 和 AI 模块之间出现异常时，系统是否能够采取合理的保护措施。",
+      "applicability": "required",
+      "applicable_stages": ["development", "integration_testing", "acceptance"],
+      "condition": null,
+      "review_questions": [
+        "模型推理失败时 MCU 如何处理？",
+        "通信异常时系统是否进入安全状态？",
+        "错误模型输出是否可能导致错误控制行为？"
+      ],
+      "evidence_requirements": [
+        "异常处理设计",
+        "错误处理代码",
+        "异常场景测试记录"
+      ]
+    },
+    {
+      "requirement_id": "INT-006",
+      "category": "system_validation",
+      "name": "系统联调验证",
+      "description": "检查 MCU 与 AI 模块组合后的整体功能是否得到验证。",
+      "applicability": "required",
+      "applicable_stages": ["development", "integration_testing", "acceptance"],
+      "condition": null,
+      "review_questions": [
+        "是否开展跨模块联调？",
+        "整体数据处理和控制链路是否正常？",
+        "是否记录模块协作过程中发现的问题？"
+      ],
+      "evidence_requirements": [
+        "联调记录",
+        "端到端测试记录",
+        "系统运行结果"
+      ]
+    }
+  ]
+}

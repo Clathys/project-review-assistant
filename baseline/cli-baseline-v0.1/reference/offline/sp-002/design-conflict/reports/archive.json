@@ -1,0 +1,10 @@
+{
+    "archived_at": "2026-12-15T18:16:45.558007+00:00",
+    "project_id": "sp-002",
+    "document_id": "design-conflict",
+    "source_sha256": "3c23e4b78f6eedbc5720d1fea87765e7364118d580bb75b960a6a76ed55304ce",
+    "reports": {
+        "review-report.docx": "a5b23c0482b13b5db082aade563d60765285c0d1f7179a6e45eb581581cfbdeb",
+        "review-report.html": "f1a5db02cfabfcbfd145145889858da9cb8d070585d4f7c064befbc78bc8e7af"
+    }
+}

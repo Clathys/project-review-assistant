@@ -1,0 +1,72 @@
+{
+  "targets": [
+    {
+      "id": "D01",
+      "name": "串口波特率",
+      "target": "115200",
+      "unit": "bit/s",
+      "verification_stage": "样机联调",
+      "evidence": [
+        {
+          "block_id": "B0004"
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "name": "OLED 刷新周期",
+      "target": "不超过 1",
+      "unit": "秒",
+      "verification_stage": "样机联调",
+      "evidence": [
+        {
+          "block_id": "B0005"
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "name": "低水位停泵",
+      "target": "2 秒内停泵",
+      "unit": "",
+      "verification_stage": "样机联调",
+      "evidence": [
+        {
+          "block_id": "B0006"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "D01",
+      "status": "matched",
+      "reason": "按设计波特率正常收发。",
+      "evidence": [
+        {
+          "block_id": "B0004"
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "status": "deviated",
+      "reason": "最长周期 2 秒，超过 1 秒上限。",
+      "evidence": [
+        {
+          "block_id": "B0005"
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "status": "missing",
+      "reason": "测试稿明确尚未实测。",
+      "evidence": [
+        {
+          "block_id": "B0006"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+
+{
+  "standard_id": "EMBEDDED",
+  "standard_version": "0.1",
+  "description": "单片机与嵌入式系统审查标准",
+  "requirements": [
+    {
+      "requirement_id": "EMB-001",
+      "category": "hardware_design",
+      "name": "硬件设计合理性",
+      "description": "检查硬件选型、电源、时钟、复位及外围电路设计是否满足项目需求。",
+      "applicability": "required",
+      "applicable_stages": ["design", "development", "integration_testing", "acceptance"],
+      "condition": null,
+      "review_questions": [
+        "主控芯片是否满足功能与资源需求？",
+        "电源设计是否满足各模块供电要求？",
+        "关键外围电路是否有设计依据？"
+      ],
+      "evidence_requirements": [
+        "硬件原理图",
+        "器件选型说明",
+        "电路设计说明"
+      ]
+    },
+    {
+      "requirement_id": "EMB-002",
+      "category": "peripheral",
+      "name": "引脚与外设配置",
+      "description": "检查 MCU 引脚分配、外设配置与实际硬件连接是否一致。",
+      "applicability": "required",
+      "applicable_stages": ["development", "integration_testing", "acceptance"],
+      "condition": null,
+      "review_questions": [
+        "引脚分配是否与原理图一致？",
+        "外设初始化配置是否合理？",
+        "是否存在引脚冲突或资源重复使用？"
+      ],
+      "evidence_requirements": [
+        "引脚分配表",
+        "原理图",
+        "初始化代码",
+        "外设配置说明"
+      ]
+    },
+    {
+      "requirement_id": "EMB-003",
+      "category": "firmware",
+      "name": "固件程序结构",
+      "description": "检查固件模块划分、程序逻辑和状态管理是否合理。",
+      "applicability": "required",
+      "applicable_stages": ["development", "integration_testing", "acceptance"],
+      "condition": null,
+      "review_questions": [
+        "程序是否具有清晰的模块划分？",
+        "关键功能是否有明确的执行逻辑？",
+        "模块之间的调用关系是否合理？"
+      ],
+      "evidence_requirements": [
+        "程序源代码",
+        "软件架构说明",
+        "程序流程图"
+      ]
+    },
+    {
+      "requirement_id": "EMB-004",
+      "category": "realtime_resource",
+      "name": "实时性与资源管理",
+      "description": "检查中断、定时器、任务执行和存储资源是否满足项目运行要求。",
+      "applicability": "conditional",
+      "applicable_stages": ["development", "integration_testing", "acceptance"],
+      "condition": "项目使用中断、定时任务或存在明确实时性和资源限制时适用。",
+      "review_questions": [
+        "中断处理是否会造成明显阻塞？",
+        "定时任务是否满足时间要求？",
+        "RAM 和 Flash 是否满足程序运行需求？"
+      ],
+      "evidence_requirements": [
+        "中断配置",
+        "定时器配置",
+        "资源使用情况",
+        "时序测试记录"
+      ]
+    },
+    {
+      "requirement_id": "EMB-005",
+      "category": "fault_handling",
+      "name": "异常处理与保护机制",
+      "description": "检查固件是否对关键异常状态进行识别和处理。",
+      "applicability": "conditional",
+      "applicable_stages": ["development", "integration_testing", "acceptance"],
+      "condition": "存在通信异常、传感器异常、控制风险或其他关键故障场景时适用。",
+      "review_questions": [
+        "通信失败时系统如何处理？",
+        "异常输入是否会导致程序失控？",
+        "是否存在必要的复位、超时或保护机制？"
+      ],
+      "evidence_requirements": [
+        "异常处理代码",
+        "故障处理设计",
+        "异常测试记录"
+      ]
+    }
+  ]
+}

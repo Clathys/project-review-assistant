@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>研发文档审查报告</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #172435; background: #f3f6f9; font: 16px/1.7 system-ui, "Microsoft YaHei", sans-serif; }
+main { max-width: 76ch; margin: 2rem auto; padding: clamp(1.2rem, 4vw, 3.2rem); background: #fff; overflow-wrap: anywhere; }
+h1, h2, h3 { line-height: 1.35; }
+h1 { margin: 0 0 .4rem; font-size: clamp(1.65rem, 5vw, 2.35rem); }
+h2 { margin: 2rem 0 .8rem; padding-bottom: .4rem; border-bottom: 1px solid #dbe3ec; }
+h3 { margin: 1.1rem 0 .5rem; }
+p { margin: .4rem 0; }
+p, blockquote { white-space: pre-wrap; }
+.subtitle { color: #274e6a; font-weight: 600; margin-bottom: .8rem; }
+.meta { color: #47576a; font-size: .92rem; }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: .8rem 0; text-align: left; }
+th, td { padding: .45rem .6rem; border-bottom: 1px solid #dbe3ec; }
+th { background: #eaf0f6; }
+blockquote { margin: .35rem 0 .45rem; padding-left: .8rem; border-left: 3px solid #8eabc0; color: #34475c; }
+@media (max-width: 600px) { main { margin: 0; } }
+@media print { body { background: #fff; } main { margin: 0; padding: 0; } h2, h3 { break-after: avoid; } }
+</style>
+</head>
+<body>
+<main>
+<h1 class="title">研发文档审查报告</h1>
+<p class="subtitle">SmartPlant 单盆样机</p>
+<p class="meta">原文  prototype-test.docx</p>
+<p class="meta">审查范围  嵌入式项目，集成与测试，样机测试报告</p>
+<p class="meta">报告门禁  三道门禁通过，覆盖 3 个文档部分</p>
+<h2 class="heading">总体评价</h2>
+<table><thead><tr><th scope="col">已满足</th><th scope="col">发现问题</th><th scope="col">证据不足</th><th scope="col">不适用</th></tr></thead><tbody><tr><td>0</td><td>3</td><td>10</td><td>3</td></tr></tbody></table>
+<p class="body">产品画像  本次审查围绕《SmartPlant 单盆样机》的集成与测试阶段文档展开。</p>
+<p class="body">短板与补证  审查结果记录了 3 条问题、10 条证据不足。</p>
+<p class="body">补充核对  本报告列出 12 条独立候选提示，请结合对应原文章节判断。</p>
+<h2 class="heading">设计方案与样机测试逐项核对</h2>
+<p class="meta">上游设计  design · design.docx</p>
+<p class="meta">样机测试  prototype-test · prototype-test.docx</p>
+<h3 class="entry">D01  串口监视器波特率（一致）</h3>
+<p class="body">设计目标  115200  bit/s</p>
+<p class="body">验证阶段  样机联调</p>
+<p class="body">核对说明  B0004 明确记录样机联调期间串口监视器按 115200 bit/s 正常收发，与目标口径一致并符合设计。</p>
+<blockquote class="evidence">设计原文  样机联调（B0004）「串口监视器的目标波特率为 115200 bit/s，样机联调时验证。」</blockquote>
+<blockquote class="evidence">测试原文  样机联调（B0004）「样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。」</blockquote>
+<h3 class="entry">D02  OLED 状态刷新周期（偏离）</h3>
+<p class="body">设计目标  不超过 1 秒  秒</p>
+<p class="body">验证阶段  样机联调</p>
+<p class="body">核对说明  B0005 记录 OLED 连续观察 10 次，最长刷新周期为 2 秒，超过“不超过 1 秒”的设计上限，结果明确偏离目标。</p>
+<blockquote class="evidence">设计原文  样机联调（B0005）「OLED 的状态刷新周期应不超过 1 秒，样机联调时验证。」</blockquote>
+<blockquote class="evidence">测试原文  样机联调（B0005）「OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。」</blockquote>
+<h3 class="entry">D03  低水位触发后停泵时间（未找到证据）</h3>
+<p class="body">设计目标  在 2 秒内停泵  秒</p>
+<p class="body">验证阶段  样机联调</p>
+<p class="body">核对说明  B0006 明确说明本次样机联调中低水位停泵尚未安排实测，未找到停泵时间测试记录。</p>
+<blockquote class="evidence">设计原文  样机联调（B0006）「低水位触发后应在 2 秒内停泵，样机联调时验证。」</blockquote>
+<blockquote class="evidence">测试原文  样机联调（B0006）「本次为样机联调，低水位停泵尚未安排实测。」</blockquote>
+<h2 class="heading">问题与补证</h2>
+<h3 class="entry">GEN-001  研发目标明确性（证据不足）</h3>
+<p class="body">审查判断  原文只有项目名称和样机联调记录，没有说明需要解决什么问题、预期实现哪些功能以及可验证的预期成果，无法判断项目目标是否明确。</p>
+<p class="body">处理建议  补充项目需求说明或目标描述，明确问题背景、功能清单、性能指标和验收口径，并使其可量化验证。</p>
+<blockquote class="evidence">原文摘录  文档开头（B0001）「SmartPlant 单盆样机」</blockquote>
+<blockquote class="evidence">原文摘录  文档开头（B0002）「样机测试报告 V1.0」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0004）「样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。」</blockquote>
+<h3 class="entry">GEN-002  技术方案合理性（证据不足）</h3>
+<p class="body">审查判断  原文出现串口通信和 OLED 刷新记录，但没有总体设计方案、技术选型说明或系统架构说明，无法判断技术方案是否覆盖主要功能需求及选型是否合理。</p>
+<p class="body">处理建议  补充总体设计方案、关键器件与通信方案选型依据以及系统架构说明，说明其如何支撑项目目标。</p>
+<blockquote class="evidence">原文摘录  样机联调（B0004）「样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0005）「OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。」</blockquote>
+<h3 class="entry">GEN-003  开发过程与设计一致性（证据不足）</h3>
+<p class="body">审查判断  原文未提供已确认的设计方案、源代码或开发记录，无法核对实际实现是否符合设计；OLED 刷新周期超过设计上限也没有偏差原因和影响说明。</p>
+<p class="body">处理建议  补充受控设计文档、与设计对应的实现记录及偏差记录，对 OLED 刷新超限说明原因、影响和处理措施。</p>
+<blockquote class="evidence">原文摘录  样机联调（B0004）「样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0005）「OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。」</blockquote>
+<h3 class="entry">GEN-004  研发过程记录（证据不足）</h3>
+<p class="body">审查判断  原文仅记录串口收发和 OLED 观察结果，没有开发日志、问题记录或版本记录，无法追溯关键研发活动及问题处理过程。</p>
+<p class="body">处理建议  补充样机联调开发日志、问题清单及处理状态、软件或样机版本记录，形成可追溯证据链。</p>
+<blockquote class="evidence">原文摘录  样机联调（B0004）「样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0005）「OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0006）「本次为样机联调，低水位停泵尚未安排实测。」</blockquote>
+<h3 class="entry">GEN-005  功能测试与验证（发现问题）</h3>
+<p class="body">审查判断  原文给出了串口和 OLED 的联调观察，但没有对应的测试方案、测试记录表和结果判定依据；OLED 只写超过设计上限，未给出设计上限数值，串口“符合设计”也未给出对应设计要求，结果证据不足以支撑验证结论。</p>
+<p class="body">处理建议  补充测试方案和逐项测试记录，写明测试条件、方法、设计指标、实测值及判定结果；对 OLED 给出设计上限并说明超限影响。</p>
+<blockquote class="evidence">原文摘录  样机联调（B0004）「样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0005）「OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。」</blockquote>
+<h3 class="entry">GEN-006  阶段成果与目标对应关系（证据不足）</h3>
+<p class="body">审查判断  原文只说明串口正常收发、OLED 刷新超限以及低水位停泵尚未实测，未说明当前集成测试阶段的阶段目标、已完成成果清单和剩余工作安排，无法判断成果与阶段目标的对应关系。</p>
+<p class="body">处理建议  补充阶段目标与成果对照表，列明已完成测试、未完成项目及原因和计划完成时间。</p>
+<blockquote class="evidence">原文摘录  样机联调（B0004）「样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0005）「OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0006）「本次为样机联调，低水位停泵尚未安排实测。」</blockquote>
+<h3 class="entry">EMB-001  硬件设计合理性（证据不足）</h3>
+<p class="body">审查判断  原文未提供硬件原理图、器件选型说明或电源、时钟、复位及外围电路设计资料，无法判断硬件设计是否满足项目需求。</p>
+<p class="body">处理建议  补充硬件原理图、主控及关键器件选型依据、电源/时钟/复位和外围电路设计说明，并注明与功能需求的对应关系。</p>
+<blockquote class="evidence">原文摘录  文档开头（B0001）「SmartPlant 单盆样机」</blockquote>
+<blockquote class="evidence">原文摘录  文档开头（B0002）「样机测试报告 V1.0」</blockquote>
+<h3 class="entry">EMB-002  引脚与外设配置（证据不足）</h3>
+<p class="body">审查判断  原文未给出引脚分配表、原理图连接信息、外设初始化代码或配置说明，无法核对 MCU 引脚分配、外设配置与实际硬件连接是否一致。</p>
+<p class="body">处理建议  补充引脚分配表、原理图相关页、外设初始化代码与配置说明，并检查引脚冲突和资源重复使用情况。</p>
+<blockquote class="evidence">原文摘录  文档开头（B0001）「SmartPlant 单盆样机」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0004）「样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。」</blockquote>
+<h3 class="entry">EMB-003  固件程序结构（证据不足）</h3>
+<p class="body">审查判断  原文未提供固件源代码、软件架构说明或程序流程图，无法判断固件模块划分、执行逻辑和模块调用关系是否合理。</p>
+<p class="body">处理建议  补充固件源代码、软件架构说明和关键功能流程图，说明模块职责、调用关系及状态管理。</p>
+<blockquote class="evidence">原文摘录  样机联调（B0004）「样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0005）「OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0006）「本次为样机联调，低水位停泵尚未安排实测。」</blockquote>
+<h3 class="entry">EMB-004  实时性与资源管理（证据不足）</h3>
+<p class="body">审查判断  原文只记录了串口与 OLED 的行为，未说明项目是否使用中断、定时任务或存在明确实时性与资源限制，无法判断适用条件是否触发，也未提供中断、定时器、存储资源或时序测试资料。</p>
+<p class="body">处理建议  补充系统是否使用中断和定时任务的说明，以及定时器配置、RAM/Flash 使用量和时序测试记录，以判断条件是否成立及其满足情况。</p>
+<blockquote class="evidence">原文摘录  样机联调（B0004）「样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0005）「OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。」</blockquote>
+<h3 class="entry">EMB-005  异常处理与保护机制（证据不足）</h3>
+<p class="body">审查判断  原文提及低水位停泵尚未实测，但未说明该场景是否涉及控制风险或其他关键故障场景，也未给出通信异常、传感器异常处理设计，无法判断适用条件是否触发。</p>
+<p class="body">处理建议  补充关键故障场景清单及通信失败、传感器异常、低水位等保护需求说明；如确认存在此类场景，再补充异常处理代码、故障处理设计及异常测试记录。</p>
+<blockquote class="evidence">原文摘录  样机联调（B0006）「本次为样机联调，低水位停泵尚未安排实测。」</blockquote>
+<h3 class="entry">CON-002  实测与结论的可比性和证据支撑（发现问题）</h3>
+<p class="body">审查判断  原文已给出串口“符合设计”和 OLED“超过设计上限”的达成判断，但没有列出对应设计指标、目标口径或可追溯的结果记录。OLED 仅给出实测最长刷新周期 2 秒，未给出设计上限，无法据此判断超出多少；串口也未给出设计要求和测试记录，结论证据支撑不足。</p>
+<p class="body">处理建议  补充串口和 OLED 的设计指标、测试条件及原始记录，逐一对照实测值与判据作出明确结论；对 OLED 超限说明判定依据和整改安排。</p>
+<blockquote class="evidence">原文摘录  样机联调（B0004）「样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0005）「OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。」</blockquote>
+<h3 class="entry">FMT-07  样机测试记录定位（发现问题）</h3>
+<p class="body">审查判断  文档名称为样机测试报告，正文有样机联调记录，可定位到 SmartPlant 单盆样机及 V1.0 报告版本，并看到串口和 OLED 的结果；但没有测试记录或结果表，也未列出各项测试的记录位置，低水位停泵仅说明尚未实测，方法、条件和完整测试清单不可定位。</p>
+<p class="body">处理建议  在报告中增加测试对象与版本说明、测试项目清单及对应记录位置，并使用测试记录/结果表列明测试方法、条件、实测结果和状态。</p>
+<blockquote class="evidence">原文摘录  文档开头（B0002）「样机测试报告 V1.0」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0004）「样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0005）「OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0006）「本次为样机联调，低水位停泵尚未安排实测。」</blockquote>
+<h2 class="heading">其他条款结论</h2>
+<h3 class="entry">CON-001  同一指标与参数的口径一致性（不适用）</h3>
+<p class="body">审查判断  原文仅在各自位置陈述串口收发和 OLED 刷新周期，没有同一对象的同一指标在两个位置分别给出数值或规格，适用条件不成立。</p>
+<blockquote class="evidence">原文摘录  样机联调（B0004）「样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0005）「OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。」</blockquote>
+<h3 class="entry">CON-003  同一事项的时间线一致性（不适用）</h3>
+<p class="body">审查判断  原文未列出同一活动或版本中具有先后关系的日期或时间，无法触发时间线一致性核对。</p>
+<blockquote class="evidence">原文摘录  文档开头（B0002）「样机测试报告 V1.0」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0006）「本次为样机联调，低水位停泵尚未安排实测。」</blockquote>
+<h3 class="entry">CON-004  标题中的事实判断与正文一致（不适用）</h3>
+<p class="body">审查判断  原文标题为“SmartPlant 单盆样机”“样机测试报告 V1.0”“样机联调”和“范围说明”，均为普通名称或章节名，没有“已通过验证”“无故障运行”等明确事实判断，不构成标题与正文的事实矛盾核对条件。</p>
+<blockquote class="evidence">原文摘录  文档开头（B0001）「SmartPlant 单盆样机」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0003）「样机联调」</blockquote>
+<blockquote class="evidence">原文摘录  范围说明（B0007）「范围说明」</blockquote>
+<h2 class="heading">候选提示（待人工判断）</h2>
+<h3 class="entry">项目特质  项目目标、使用场景和需求边界</h3>
+<p class="body">追问  项目要解决什么问题、预期实现哪些功能，以及当前阶段的范围边界能否从原文定位？</p>
+<p class="body">候选建议  建议补充当前集成测试阶段的样机目标、必须实现的功能清单、本轮联调范围和暂不覆盖的场景。</p>
+<blockquote class="evidence">原文摘录  文档开头（B0001）「SmartPlant 单盆样机」</blockquote>
+<blockquote class="evidence">原文摘录  文档开头（B0002）「样机测试报告 V1.0」</blockquote>
+<blockquote class="evidence">原文摘录  范围说明（B0007）「范围说明」</blockquote>
+<blockquote class="evidence">原文摘录  范围说明（B0008）「本文件记录当前样机联调范围。」</blockquote>
+<h3 class="entry">项目特质  模块、数据和外部依赖的接口</h3>
+<p class="body">追问  串口和 OLED 分别连接哪些模块，接口参数、数据内容及模块边界是否可定位？</p>
+<p class="body">候选建议  建议补充联调接口表，列明串口与 OLED 的连接对象、引脚或链路、协议或数据格式、刷新/收发内容及外部依赖。</p>
+<blockquote class="evidence">原文摘录  样机联调（B0004）「样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0005）「OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。」</blockquote>
+<h3 class="entry">项目特质  使用环境、资源和实际运行条件</h3>
+<p class="body">追问  当前联调是在什么供电、负载、环境及运行条件下进行的，是否存在尚未覆盖的关键运行条件？</p>
+<p class="body">候选建议  建议补充本轮联调的供电条件、泵和传感器状态、环境条件、持续时间，以及低水位停泵等未覆盖运行条件的安排。</p>
+<blockquote class="evidence">原文摘录  样机联调（B0004）「样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0005）「OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0006）「本次为样机联调，低水位停泵尚未安排实测。」</blockquote>
+<h3 class="entry">项目特质  异常、降级和恢复</h3>
+<p class="body">追问  出现低水位、通信异常或传感器异常时，样机如何识别、保护、降级或恢复，是否有相应验证安排？</p>
+<p class="body">候选建议  建议补充低水位停泵及通信、传感器异常的触发条件、保护动作、恢复方式和后续异常测试安排。</p>
+<blockquote class="evidence">原文摘录  样机联调（B0004）「样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0006）「本次为样机联调，低水位停泵尚未安排实测。」</blockquote>
+<h3 class="entry">项目特质  可验证性和证据缺口</h3>
+<p class="body">追问  现有联调观察能否对应到明确的测试方法、判据和记录，并支撑“符合设计”及“超过设计上限”的结论？</p>
+<p class="body">候选建议  建议为每项联调结果补充测试步骤、设计判据、原始记录位置和通过条件，并明确 OLED 设计上限及低水位停泵后续验证计划。</p>
+<blockquote class="evidence">原文摘录  样机联调（B0004）「样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0005）「OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0006）「本次为样机联调，低水位停泵尚未安排实测。」</blockquote>
+<h3 class="entry">干系人  项目负责人</h3>
+<p class="body">追问  当前范围、阶段目标和交接责任是否能在文档中定位？</p>
+<p class="body">候选建议  建议补充当前集成测试阶段的目标、已完成与未完成事项、下一阶段门禁及责任人。</p>
+<blockquote class="evidence">原文摘录  文档开头（B0001）「SmartPlant 单盆样机」</blockquote>
+<blockquote class="evidence">原文摘录  文档开头（B0002）「样机测试报告 V1.0」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0006）「本次为样机联调，低水位停泵尚未安排实测。」</blockquote>
+<blockquote class="evidence">原文摘录  范围说明（B0008）「本文件记录当前样机联调范围。」</blockquote>
+<h3 class="entry">干系人  系统设计人员</h3>
+<p class="body">追问  能否定位模块边界、各模块之间的接口和关键依赖？</p>
+<p class="body">候选建议  建议补充样机系统框图、模块边界、串口和 OLED 的连接关系及关键依赖清单。</p>
+<blockquote class="evidence">原文摘录  样机联调（B0004）「样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0005）「OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。」</blockquote>
+<h3 class="entry">干系人  硬件开发人员</h3>
+<p class="body">追问  能否定位硬件选型、接口、供电和装配约束？</p>
+<p class="body">候选建议  建议补充样机硬件清单、串口与 OLED 接口连接、供电条件和装配或接线核对项。</p>
+<blockquote class="evidence">原文摘录  样机联调（B0004）「样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0005）「OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。」</blockquote>
+<h3 class="entry">干系人  软件开发人员</h3>
+<p class="body">追问  能否定位软件接口、状态转换和异常处理路径？</p>
+<p class="body">候选建议  建议补充串口收发处理、OLED 刷新状态或任务，以及低水位停泵和通信异常相关软件路径。</p>
+<blockquote class="evidence">原文摘录  样机联调（B0004）「样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0005）「OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0006）「本次为样机联调，低水位停泵尚未安排实测。」</blockquote>
+<h3 class="entry">干系人  测试人员</h3>
+<p class="body">追问  能否把关键需求转成可复现的验证步骤和可观察的通过条件？</p>
+<p class="body">候选建议  建议为串口、OLED 和低水位停泵分别补充测试步骤、输入条件、设计判据、观察点、记录位置和通过条件。</p>
+<blockquote class="evidence">原文摘录  样机联调（B0004）「样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0005）「OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0006）「本次为样机联调，低水位停泵尚未安排实测。」</blockquote>
+<h3 class="entry">干系人  维护人员</h3>
+<p class="body">追问  能否定位故障诊断、调整和恢复所需的信息？</p>
+<p class="body">候选建议  建议补充低水位、刷新异常等状态的诊断观察点、处置步骤、恢复条件和需保留的日志或记录。</p>
+<blockquote class="evidence">原文摘录  样机联调（B0005）「OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0006）「本次为样机联调，低水位停泵尚未安排实测。」</blockquote>
+<h3 class="entry">干系人  质量复核人员</h3>
+<p class="body">追问  能否从文档追溯版本、验证记录以及尚待确认的事项？</p>
+<p class="body">候选建议  建议补充版本与修订记录、测试记录索引、未完成验证事项及待确认问题清单。</p>
+<blockquote class="evidence">原文摘录  文档开头（B0002）「样机测试报告 V1.0」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0004）「样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。」</blockquote>
+<blockquote class="evidence">原文摘录  样机联调（B0006）「本次为样机联调，低水位停泵尚未安排实测。」</blockquote>
+<h2 class="heading">格式检查与人工核实</h2>
+<p class="body">当前自动规则没有命中。</p>
+<p class="body">待人工核实  页眉页脚、文本框、图内文字和公式的内容及排版请对照原文件核实。</p>
+<h2 class="heading">外部参考（待人工判断）</h2>
+<p class="body">本轮没有登记外部资料快照。</p>
+</main>
+</body>
+</html>

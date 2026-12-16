@@ -1,0 +1,1683 @@
+{
+    "schema_version": "1.3",
+    "project": {
+        "project_kind": "embedded",
+        "stage": "design",
+        "source_file": "design-conflict.docx"
+    },
+    "standard_versions": {
+        "GENERAL": "0.1",
+        "EMBEDDED": "0.1",
+        "CONSISTENCY": "0.1",
+        "DESIGN_REVIEW": "0.1"
+    },
+    "summary": {
+        "satisfied": 6,
+        "issue": 0,
+        "insufficient_evidence": 2,
+        "not_applicable": 2
+    },
+    "findings": [
+        {
+            "requirement_id": "GEN-001",
+            "applicability": "applicable",
+            "status": "satisfied",
+            "reason": "报告明确了单盆种植演示装置的解决对象和范围，列有可核对的采集、自动浇水、补光、通风、OLED、只读网页、人工按键和自建PCB等功能边界，并说明暂不实施项和不承诺指标；阈值注明为调试初值，不构成无依据的模糊目标。",
+            "suggestion": "",
+            "evidence": [
+                {
+                    "block_id": "B0003",
+                    "heading_path": [],
+                    "quote": "本报告用于指导后续采购、接线、程序开发、PCB设计、装配和验收。范围固定为单盆种植演示装置：土壤湿度、空气温湿度、光照检测；自动浇水、补光和温度通风；OLED显示；ESP32自建Wi-Fi网页监控；自制PCB底板。"
+                },
+                {
+                    "block_id": "B0004",
+                    "heading_path": [],
+                    "quote": "ESP32-DevKitC V4插接双层PCB底板；保留USB下载接口",
+                    "cell_id": "R2C2"
+                },
+                {
+                    "block_id": "B0004",
+                    "heading_path": [],
+                    "quote": "CO2、MQ-2、施肥、LoRa、云平台、手机独立APP、历史数据库",
+                    "cell_id": "R6C2"
+                },
+                {
+                    "block_id": "B0011",
+                    "heading_path": [
+                        "2  设计依据与功能边界"
+                    ],
+                    "quote": "土壤相对湿度指数、温度℃、空气湿度%RH、光照lx；每2.5s更新一组",
+                    "cell_id": "R2C2"
+                },
+                {
+                    "block_id": "B0011",
+                    "heading_path": [
+                        "2  设计依据与功能边界"
+                    ],
+                    "quote": "校准后才能启用；低湿触发短脉冲浇水，停泵等待渗透；缺水/异常立即停泵",
+                    "cell_id": "R3C2"
+                },
+                {
+                    "block_id": "B0015",
+                    "heading_path": [
+                        "2  设计依据与功能边界",
+                        "本版不承诺的指标"
+                    ],
+                    "quote": "SEN0193得到的是经两点标定的相对湿度指数，不是可溯源体积含水率；不直接承诺±3%。BH1750用于明暗控制，不直接承诺±5%。白光灯条用于补光动作演示，不以照度lx替代植物光合光子通量，也不验证长期种植效果。"
+                }
+            ]
+        },
+        {
+            "requirement_id": "GEN-002",
+            "applicability": "applicable",
+            "status": "satisfied",
+            "reason": "总体方案覆盖主控与Wi-Fi、三路负载驱动、电源、传感器、OLED和PCB；选型给出供电、接口、功率和兼容条件，说明不用启动配置脚与Flash脚、USB与外部供电互斥、线性降压预算及MOSFET驱动方式；限制和需到货核对、下单前确认的事项也已说明。",
+            "suggestion": "",
+            "evidence": [
+                {
+                    "block_id": "B0018",
+                    "heading_path": [
+                        "3  主硬件采购清单"
+                    ],
+                    "quote": "采购同一版本；底板封装以实物核对，不换成C3/S3或30针板",
+                    "cell_id": "R2C5"
+                },
+                {
+                    "block_id": "B0018",
+                    "heading_path": [
+                        "3  主硬件采购清单"
+                    ],
+                    "quote": "实际连续输出能力≥1A；接板前调至5.00V；不按“3A”宣传直接满载",
+                    "cell_id": "R12C5"
+                },
+                {
+                    "block_id": "B0034",
+                    "heading_path": [
+                        "6  GPIO分配与接口定义"
+                    ],
+                    "quote": "本方案不使用GPIO0/2/5/12/15等启动配置脚，不使用GPIO6~11的Flash连接脚。GPIO34属于ADC1，便于与Wi-Fi同时工作。线束按信号名接，不能按线色或模块外观猜测。开发板J2/J3具体孔位按官方指南与实物双重核对[S1]。"
+                },
+                {
+                    "block_id": "B0037",
+                    "heading_path": [
+                        "7  系统架构与供电设计",
+                        "供电网络"
+                    ],
+                    "quote": "适配器+12V → F1(T2A) → D4阳极 → D4阴极 → SW0 → 12V_BUS\n12V_BUS → 水泵/灯条/风扇正极；负极分别接Q1/Q2/Q3漏极\n12V_BUS → LM2596 IN+；GND → IN-；OUT-接GND\nLM2596 OUT+(5.00V) → 5V_BUS → 土壤传感器、LED1、JP_PWR\nJP_PWR闭合 → ESP32开发板5V；板载3V3 → DHT/BH1750/OLED\n适配器负极、降压负极、ESP32 GND、Q1~Q3源极全部共地"
+                },
+                {
+                    "block_id": "B0038",
+                    "heading_path": [
+                        "7  系统架构与供电设计",
+                        "供电网络"
+                    ],
+                    "quote": "约18.7W，计降压损耗后按≤21W估算",
+                    "cell_id": "R6C2"
+                },
+                {
+                    "block_id": "B0041",
+                    "heading_path": [
+                        "7  系统架构与供电设计",
+                        "USB下载与外部供电互斥"
+                    ],
+                    "quote": "USB下载前先断开总电源并拔掉JP_PWR，再接USB；下载后先拔USB，再恢复JP_PWR和12V。调试时若必须保留12V负载，JP_PWR保持断开，开发板由USB单独供电，GND保持相连。ESP32官方将USB、5V针脚和3V3针脚供电列为互斥选项[S1]。"
+                }
+            ]
+        },
+        {
+            "requirement_id": "EMB-001",
+            "applicability": "applicable",
+            "status": "satisfied",
+            "reason": "硬件设计给出ESP32主控及用途、12V/5V/3.3V供电分配和各负载预算，电源、去耦、ADC分压滤波、DHT上拉、水位上拉、I2C上拉及三路MOSFET钳位、栅极串阻和下拉；各器件有型号规格、引脚网络和兼容或核对要求，并为电源与功能安排验收测试。",
+            "suggestion": "",
+            "evidence": [
+                {
+                    "block_id": "B0018",
+                    "heading_path": [
+                        "3  主硬件采购清单"
+                    ],
+                    "quote": "ESP32-DevKitC V4，ESP32-WROOM-32E，38针",
+                    "cell_id": "R2C2"
+                },
+                {
+                    "block_id": "B0037",
+                    "heading_path": [
+                        "7  系统架构与供电设计",
+                        "供电网络"
+                    ],
+                    "quote": "适配器+12V → F1(T2A) → D4阳极 → D4阴极 → SW0 → 12V_BUS\n12V_BUS → 水泵/灯条/风扇正极；负极分别接Q1/Q2/Q3漏极\n12V_BUS → LM2596 IN+；GND → IN-；OUT-接GND\nLM2596 OUT+(5.00V) → 5V_BUS → 土壤传感器、LED1、JP_PWR\nJP_PWR闭合 → ESP32开发板5V；板载3V3 → DHT/BH1750/OLED\n适配器负极、降压负极、ESP32 GND、Q1~Q3源极全部共地"
+                },
+                {
+                    "block_id": "B0022",
+                    "heading_path": [
+                        "4  PCB元器件采购清单"
+                    ],
+                    "quote": "泵、灯、风扇低端开关；G=1，S=2，D=3[S6]",
+                    "cell_id": "R2C4"
+                },
+                {
+                    "block_id": "B0022",
+                    "heading_path": [
+                        "4  PCB元器件采购清单"
+                    ],
+                    "quote": "土壤AO分压，ADC电压=AO×100/122",
+                    "cell_id": "R9C4"
+                },
+                {
+                    "block_id": "B0032",
+                    "heading_path": [
+                        "6  GPIO分配与接口定义"
+                    ],
+                    "quote": "经22k/100k分压＋100nF滤波；输入专用",
+                    "cell_id": "R4C4"
+                },
+                {
+                    "block_id": "B0050",
+                    "heading_path": [
+                        "8  电路连接与保护器件",
+                        "水位、按键与I2C"
+                    ],
+                    "quote": "LEVEL经10kΩ上拉到3.3V，浮球接LEVEL与GND：有水LOW、缺水/断线HIGH。缺水边沿立即禁止启动并停泵；恢复有水需稳定2s后才视为可用。按键使用内部上拉与30ms消抖；四脚按键先用通断档识别同侧内部短接脚。I2C扫描应找到0x23、0x3C；需要上拉时装R11/R12到3.3V，不能拉到5V。"
+                },
+                {
+                    "block_id": "B0105",
+                    "heading_path": [
+                        "16  实物验收与记录表"
+                    ],
+                    "quote": "5V=4.85~5.15V；3V3=3.2~3.4V；无复位",
+                    "cell_id": "R2C3"
+                }
+            ]
+        },
+        {
+            "requirement_id": "CON-001",
+            "applicability": "undetermined",
+            "status": "insufficient_evidence",
+            "reason": "摘要多处指向Wi-Fi网页，但正文描述的是ESP32热点、手机连接后由手机浏览器访问内置网页，手机并不直接充当展示网页的主机。按“ESP32热点＋内置网页，手机直连”可作概括理解，但该一句话未说明“网页”位于浏览器侧还是主机侧，也没有其他原文支持条件成立或不成立。",
+            "suggestion": "补充或引用能明确设置网页资源所在端及浏览方式的正文表述，或修订摘要，使“内置网页、手机直连”与正文的SoftAP及手机浏览器访问关系可直接对应。",
+            "evidence": [
+                {
+                    "block_id": "B0004",
+                    "heading_path": [],
+                    "quote": "ESP32热点＋内置网页，手机直连；0.96英寸OLED",
+                    "cell_id": "R5C2"
+                },
+                {
+                    "block_id": "B0080",
+                    "heading_path": [
+                        "13  Wi-Fi网页与数据接口"
+                    ],
+                    "quote": "基础版固定为ESP32 SoftAP，不依赖校园网、路由器、云账户和互联网。热点名PlantLab-XXXX，XXXX取芯片MAC后四位；演示初始密码PlantLab2026（可在config.h修改，至少8位）。固定热点地址192.168.4.1，HTTP端口80[S4]。"
+                },
+                {
+                    "block_id": "B0087",
+                    "heading_path": [
+                        "13  Wi-Fi网页与数据接口",
+                        "手机访问步骤"
+                    ],
+                    "quote": "① 整机上电并确认OLED显示热点名；② 手机连接PlantLab-XXXX，输入密码；③ 遇到“无互联网”选择保持连接，必要时临时关闭自动切网；④ 浏览器直接输入http://192.168.4.1；⑤ 遮挡/加热测试时核对页面seq递增且状态与OLED一致。离开热点覆盖范围后不能继续监控；这是近距离Wi-Fi监控，不是互联网远程监控。"
+                }
+            ]
+        },
+        {
+            "requirement_id": "CON-002",
+            "applicability": "not_applicable",
+            "status": "not_applicable",
+            "reason": "原文明确本报告是设计基线而非已完成实物的测试报告，未包含完整实测记录；JSON数值标为接口示例，验收表结果均为未测试。电源和传感器数值以设计预算、规格或调试范围给出，未触发已完成实测值或达成判定的适用条件。",
+            "suggestion": "",
+            "evidence": [
+                {
+                    "block_id": "B0008",
+                    "heading_path": [
+                        "使用顺序",
+                        "文档状态"
+                    ],
+                    "quote": "本报告是设计基线，不是已完成实物的测试报告。现有资料未包含可核验的完整源码工程、PCB源文件或实测记录。本次给出明确的制作规格、接线网络、软件接口、控制伪代码和验收表；后续仍需据此完成固件、EDA工程和实物验证。文中的阈值为调试初值，不构成作物最优生长条件或精度承诺。"
+                },
+                {
+                    "block_id": "B0083",
+                    "heading_path": [
+                        "13  Wi-Fi网页与数据接口"
+                    ],
+                    "quote": "以上是接口示例，不是实测数据。无效测量值用null，valid=false；不可把NaN直接写入JSON，不可用0冒充正常值。各传感器成功采样时才更新时间戳。"
+                },
+                {
+                    "block_id": "B0104",
+                    "heading_path": [
+                        "16  实物验收与记录表"
+                    ],
+                    "quote": "设计目标，不是已完成测试；结果栏需后续实测填写"
+                },
+                {
+                    "block_id": "B0105",
+                    "heading_path": [
+                        "16  实物验收与记录表"
+                    ],
+                    "quote": "未测试",
+                    "cell_id": "R2C4"
+                }
+            ]
+        },
+        {
+            "requirement_id": "CON-003",
+            "applicability": "undetermined",
+            "status": "insufficient_evidence",
+            "reason": "原文列有报告日期和资料核对日期，但没有列出同一活动或同一版本中具有先后关系的评审、修订、实测数据或完成日期，无法确定这些日期之间是否存在需要核对的先后关系。",
+            "suggestion": "补充该版报告涉及的评审、修订、资料核对和后续验证等日期及所属版本，或说明文中日期仅为文首日期和资料核对日期。",
+            "evidence": [
+                {
+                    "block_id": "B0002",
+                    "heading_path": [],
+                    "quote": "基础版实物制作设计报告  V1.0  /  2026年12月10日"
+                },
+                {
+                    "block_id": "B0121",
+                    "heading_path": [
+                        "18  后续工作、交付物与参考资料",
+                        "参考资料与核对日期"
+                    ],
+                    "quote": "以下资料于2026-12-10核对。官方/原厂文档优先；通用模块的针序、外形和实际电流仍以到货实物为准。文中[S编号]对应下一页链接。原始本地文档仅作为方案来源，不作为器件电气额定值的证明。"
+                }
+            ]
+        },
+        {
+            "requirement_id": "CON-004",
+            "applicability": "not_applicable",
+            "status": "not_applicable",
+            "reason": "原文标题为文档名称、章节名或提示性的小标题，没有出现“无故障运行”“已通过验证”等明确事实判断；使用顺序、文档状态、仿真方案等标题也不构成事实声称，因此未触发标题与正文一致性检查。",
+            "suggestion": "",
+            "evidence": [
+                {
+                    "block_id": "B0001",
+                    "heading_path": [],
+                    "quote": "具有Wi-Fi通信的智能种植系统"
+                },
+                {
+                    "block_id": "B0009",
+                    "heading_path": [
+                        "2  设计依据与功能边界"
+                    ],
+                    "quote": "2  设计依据与功能边界"
+                },
+                {
+                    "block_id": "B0107",
+                    "heading_path": [
+                        "17  仿真方案与调试排查"
+                    ],
+                    "quote": "17  仿真方案与调试排查"
+                }
+            ]
+        },
+        {
+            "requirement_id": "DES-001",
+            "applicability": "applicable",
+            "status": "satisfied",
+            "reason": "主要目标均能对应设计措施和计划验证：环境采集对应SEN0193、DHT22、BH1750、ADC分压及2.5s调度，并计划标定、比较和T03检查；自动浇水对应阈值状态机、脉宽、渗透等待和次数锁定，并安排T05/T06及仿真序列；补光对应光照回差、最短间隔和T10，风扇对应温度阈值和T11；OLED和只读网页对应SSD1306、SoftAP、HTTP接口及T12；人工操作对应S1/S2和保护优先级及T09；PCB对应底板集成、下单检查和制板后测试。验收表明确设计目标与未测试状态，未把计划当作实测结论。",
+            "suggestion": "",
+            "evidence": [
+                {
+                    "block_id": "B0011",
+                    "heading_path": [
+                        "2  设计依据与功能边界"
+                    ],
+                    "quote": "土壤相对湿度指数、温度℃、空气湿度%RH、光照lx；每2.5s更新一组",
+                    "cell_id": "R2C2"
+                },
+                {
+                    "block_id": "B0011",
+                    "heading_path": [
+                        "2  设计依据与功能边界"
+                    ],
+                    "quote": "校准后才能启用；低湿触发短脉冲浇水，停泵等待渗透；缺水/异常立即停泵",
+                    "cell_id": "R3C2"
+                },
+                {
+                    "block_id": "B0060",
+                    "heading_path": [
+                        "10  浇水控制状态机"
+                    ],
+                    "quote": "10000ms",
+                    "cell_id": "R4C2"
+                },
+                {
+                    "block_id": "B0060",
+                    "heading_path": [
+                        "10  浇水控制状态机"
+                    ],
+                    "quote": "60000ms",
+                    "cell_id": "R5C2"
+                },
+                {
+                    "block_id": "B0061",
+                    "heading_path": [
+                        "10  浇水控制状态机"
+                    ],
+                    "quote": "IDLE：自动模式、已校准并使能、传感器有效、有水且无锁定，连续3个样本低于30后启动。WATERING：满2s或湿度≥45立即停泵；任何缺水/土壤故障/STOP优先停泵。SOAK：等待60s后再次判断，湿度≥45则清零次数回IDLE；仍干可进入下一脉冲。第三次后仍干进入LOCKOUT，需检查水管、探头和土壤，再人工ACK。"
+                },
+                {
+                    "block_id": "B0065",
+                    "heading_path": [
+                        "11  补光、通风与故障策略"
+                    ],
+                    "quote": "连续3样本<50lx开；连续3样本>150lx关；切换间隔≥30s",
+                    "cell_id": "R2C2"
+                },
+                {
+                    "block_id": "B0065",
+                    "heading_path": [
+                        "11  补光、通风与故障策略"
+                    ],
+                    "quote": "连续3样本温度≥30℃开；≤28℃关；切换间隔≥10s",
+                    "cell_id": "R3C2"
+                },
+                {
+                    "block_id": "B0053",
+                    "heading_path": [
+                        "9  PCB设计与下单要求",
+                        "必须实际设计并制板的内容"
+                    ],
+                    "quote": "底板集成ESP32双排插座、三路MOSFET与钳位二极管、电源入口与保护、5V跳线、ADC分压滤波、水位/按键和所有端子。LM2596和传感器作为外接模块；底板焊盘/端子连接真实电路。此报告给出网络定义，不是可直接交厂的Gerber文件，需在嘉立创EDA或KiCad中完成原理图和PCB工程。"
+                },
+                {
+                    "block_id": "B0077",
+                    "heading_path": [
+                        "12  软件工程与任务调度",
+                        "调度顺序"
+                    ],
+                    "quote": "setup: 先置三路LOW → 读NVS → 初始化I2C/传感器/OLED\n       → 启动Wi-Fi热点和HTTP → ARM=false\nloop:  读水位/按键 → 最高优先级STOP和保护 → 执行器限时\n       → 到期采样(2.5s) → 更新控制状态机 → OLED(1s)\n       → HTTP处理 → 串口命令 → 让出CPU\n所有计时使用uint32_t(now - started) >= interval，兼容millis回绕"
+                },
+                {
+                    "block_id": "B0080",
+                    "heading_path": [
+                        "13  Wi-Fi网页与数据接口"
+                    ],
+                    "quote": "基础版固定为ESP32 SoftAP，不依赖校园网、路由器、云账户和互联网。热点名PlantLab-XXXX，XXXX取芯片MAC后四位；演示初始密码PlantLab2026（可在config.h修改，至少8位）。固定热点地址192.168.4.1，HTTP端口80[S4]。"
+                },
+                {
+                    "block_id": "B0104",
+                    "heading_path": [
+                        "16  实物验收与记录表"
+                    ],
+                    "quote": "设计目标，不是已完成测试；结果栏需后续实测填写"
+                },
+                {
+                    "block_id": "B0105",
+                    "heading_path": [
+                        "16  实物验收与记录表"
+                    ],
+                    "quote": "开泵2s后停；60s等待期间不重启",
+                    "cell_id": "R6C3"
+                }
+            ]
+        },
+        {
+            "requirement_id": "FMT-01",
+            "applicability": "applicable",
+            "status": "satisfied",
+            "reason": "文档以编号章节组织，能从标题定位设计依据与功能边界、系统架构与供电设计、电路连接与保护、PCB设计等范围和总体方案；详细设计分散在GPIO分配、控制状态机、软件工程、网页接口和附录网络核对中，附录也有明确标题。正文按章节或表名引用内容，图、表、附录的定位可查找。",
+            "suggestion": "",
+            "evidence": [
+                {
+                    "block_id": "B0009",
+                    "heading_path": [
+                        "2  设计依据与功能边界"
+                    ],
+                    "quote": "2  设计依据与功能边界"
+                },
+                {
+                    "block_id": "B0035",
+                    "heading_path": [
+                        "7  系统架构与供电设计"
+                    ],
+                    "quote": "7  系统架构与供电设计"
+                },
+                {
+                    "block_id": "B0042",
+                    "heading_path": [
+                        "8  电路连接与保护器件"
+                    ],
+                    "quote": "8  电路连接与保护器件"
+                },
+                {
+                    "block_id": "B0051",
+                    "heading_path": [
+                        "9  PCB设计与下单要求"
+                    ],
+                    "quote": "9  PCB设计与下单要求"
+                },
+                {
+                    "block_id": "B0155",
+                    "heading_path": [
+                        "附录C  完整网络核对与设计冻结"
+                    ],
+                    "quote": "附录C  完整网络核对与设计冻结"
+                },
+                {
+                    "block_id": "B0156",
+                    "heading_path": [
+                        "附录C  完整网络核对与设计冻结"
+                    ],
+                    "quote": "J_PWR-1→F1→D4-A；D4-K→J_SWITCH-1；J_SWITCH-2→12V_BUS；SW0跨接J_SWITCH两脚",
+                    "cell_id": "R2C2"
+                }
+            ]
+        },
+        {
+            "requirement_id": "FMT-02",
+            "applicability": "applicable",
+            "status": "satisfied",
+            "reason": "封面位置给出文档名称“基础版实物制作设计报告”、版本V1.0和日期2026年12月10日，并给出系统名称，能够识别报告身份、版本与日期。",
+            "suggestion": "",
+            "evidence": [
+                {
+                    "block_id": "B0001",
+                    "heading_path": [],
+                    "quote": "具有Wi-Fi通信的智能种植系统"
+                },
+                {
+                    "block_id": "B0002",
+                    "heading_path": [],
+                    "quote": "基础版实物制作设计报告  V1.0  /  2026年12月10日"
+                }
+            ]
+        }
+    ],
+    "document_type": {
+        "type": "design_report",
+        "label": "设计报告",
+        "source": "title",
+        "evidence": {
+            "block_id": "B0002",
+            "text": "基础版实物制作设计报告  V1.0  /  2026年12月10日"
+        },
+        "template_version": "0.1"
+    },
+    "advisory_catalog_version": "0.1",
+    "context_trace": [
+        {
+            "direction": "requirements",
+            "label": "项目目标、使用场景和需求边界",
+            "observation": "项目被限定为单盆种植演示装置，范围包含采集、自动执行、本地显示、只读网页、人工按键和自制PCB，并明确排除多项功能和不承诺性能。",
+            "question": "项目目标、使用场景、功能边界和不实施范围是否能在同一设计基线中定位？",
+            "cross_check": "B0003固定范围和“单盆种植演示装置”，B0011逐项列出功能边界，B0004排除云平台、历史数据库等，B0015声明不承诺精度和长期种植效果。需求边界可确认，且没有把设计期望混同为已完成成果。",
+            "sources": [
+                {
+                    "block_id": "B0003",
+                    "heading_path": [],
+                    "quote": "本报告用于指导后续采购、接线、程序开发、PCB设计、装配和验收。范围固定为单盆种植演示装置：土壤湿度、空气温湿度、光照检测；自动浇水、补光和温度通风；OLED显示；ESP32自建Wi-Fi网页监控；自制PCB底板。"
+                },
+                {
+                    "block_id": "B0011",
+                    "heading_path": [
+                        "2  设计依据与功能边界"
+                    ],
+                    "quote": "土壤相对湿度指数、温度℃、空气湿度%RH、光照lx；每2.5s更新一组",
+                    "cell_id": "R2C2"
+                },
+                {
+                    "block_id": "B0011",
+                    "heading_path": [
+                        "2  设计依据与功能边界"
+                    ],
+                    "quote": "OLED显示数据、AUTO/MANUAL、泵/灯/风扇、缺水或故障提示",
+                    "cell_id": "R6C2"
+                },
+                {
+                    "block_id": "B0015",
+                    "heading_path": [
+                        "2  设计依据与功能边界",
+                        "本版不承诺的指标"
+                    ],
+                    "quote": "SEN0193得到的是经两点标定的相对湿度指数，不是可溯源体积含水率；不直接承诺±3%。BH1750用于明暗控制，不直接承诺±5%。白光灯条用于补光动作演示，不以照度lx替代植物光合光子通量，也不验证长期种植效果。"
+                }
+            ],
+            "coverage": "covered",
+            "advice": ""
+        },
+        {
+            "direction": "interfaces",
+            "label": "模块、数据和外部依赖的接口",
+            "observation": "接口定义覆盖GPIO、板载端子、供电网络、I2C、ADC、负载驱动和只读HTTP接口，但所列内容以设计定义为主，尚未形成实际源码或PCB工程接口。",
+            "question": "模块、端子、数据标准和外部依赖的接口是否足以支持后续开发与装配？",
+            "cross_check": "B0032逐脚定义GPIO与网络，B0033定义端子针序，B0081定义只读HTTP接口，B0156给出完整网络核对。B0117明确完整源码和PCB工程尚未完成，因此接口可作为设计基线使用，但其实际实现仍需后续补齐与核对。",
+            "sources": [
+                {
+                    "block_id": "B0032",
+                    "heading_path": [
+                        "6  GPIO分配与接口定义"
+                    ],
+                    "quote": "经22k/100k分压＋100nF滤波；输入专用",
+                    "cell_id": "R4C4"
+                },
+                {
+                    "block_id": "B0033",
+                    "heading_path": [
+                        "6  GPIO分配与接口定义"
+                    ],
+                    "quote": "1=GND，2=LEVEL",
+                    "cell_id": "R5C2"
+                },
+                {
+                    "block_id": "B0081",
+                    "heading_path": [
+                        "13  Wi-Fi网页与数据接口"
+                    ],
+                    "quote": "JSON；当前数据、有效性、模式、三路输出、缺水/锁定、校准与使能状态",
+                    "cell_id": "R3C2"
+                },
+                {
+                    "block_id": "B0117",
+                    "heading_path": [
+                        "18  后续工作、交付物与参考资料",
+                        "后续制作工作清单"
+                    ],
+                    "quote": "建议先用面包板/洞洞板完成低功率传感器与软件验证，驱动负载使用可靠连接；验证完成再冻结PCB。PCB制作期间完善网页与报告。最终交付应包含：整机、EDA源文件及生产文件、完整可编译源码和依赖版本、固件bin与烧录说明、校准值、验收记录和答辩材料。"
+                },
+                {
+                    "block_id": "B0156",
+                    "heading_path": [
+                        "附录C  完整网络核对与设计冻结"
+                    ],
+                    "quote": "J_SOIL-3→R7→ADC_SOIL→GPIO34；R8及C7从ADC_SOIL接GND",
+                    "cell_id": "R12C2"
+                }
+            ],
+            "coverage": "covered",
+            "advice": ""
+        },
+        {
+            "direction": "operating_conditions",
+            "label": "使用环境、资源和实际运行条件",
+            "observation": "使用条件包含12V供电预算、USB与外部供电互斥、Wi-Fi近距离连接、水箱和出水位置、探头布置、温湿度与光照条件，以及有人值守的基础版定位。",
+            "question": "供电、连接范围、水路布置、传感器安装和值守方式等实际运行条件是否被明确限定？",
+            "cross_check": "B0038规定总功率预算和联合启动验证，B0041规定USB与外部供电互斥，B0087限定热点覆盖范围，B0102限制水箱与出水位置，B0067说明传感器避免直照灯条。B0063明确基础版按有人值守课设演示使用，不承诺无人值守独立保护。",
+            "sources": [
+                {
+                    "block_id": "B0038",
+                    "heading_path": [
+                        "7  系统架构与供电设计",
+                        "供电网络"
+                    ],
+                    "quote": "12V/3A=36W适配器留余量；实际联合启动验证",
+                    "cell_id": "R6C3"
+                },
+                {
+                    "block_id": "B0041",
+                    "heading_path": [
+                        "7  系统架构与供电设计",
+                        "USB下载与外部供电互斥"
+                    ],
+                    "quote": "USB下载前先断开总电源并拔掉JP_PWR，再接USB；下载后先拔USB，再恢复JP_PWR和12V。调试时若必须保留12V负载，JP_PWR保持断开，开发板由USB单独供电，GND保持相连。ESP32官方将USB、5V针脚和3V3针脚供电列为互斥选项[S1]。"
+                },
+                {
+                    "block_id": "B0063",
+                    "heading_path": [
+                        "10  浇水控制状态机"
+                    ],
+                    "quote": "STOP会关闭三路负载、取消自动使能并进入停机状态；重新使能前必须人工确认。ACK仅清故障锁定，不自动启动水泵，且应重置浇水间隔。软件限时要求主循环持续运行，不能等同于独立硬件断电；正式无人值守需额外独立保护，本基础版按有人值守课设演示使用。"
+                },
+                {
+                    "block_id": "B0087",
+                    "heading_path": [
+                        "13  Wi-Fi网页与数据接口",
+                        "手机访问步骤"
+                    ],
+                    "quote": "① 整机上电并确认OLED显示热点名；② 手机连接PlantLab-XXXX，输入密码；③ 遇到“无互联网”选择保持连接，必要时临时关闭自动切网；④ 浏览器直接输入http://192.168.4.1；⑤ 遮挡/加热测试时核对页面seq递增且状态与OLED一致。离开热点覆盖范围后不能继续监控；这是近距离Wi-Fi监控，不是互联网远程监控。"
+                },
+                {
+                    "block_id": "B0102",
+                    "heading_path": [
+                        "15  分阶段制作流程与通电检查",
+                        "水路与结构"
+                    ],
+                    "quote": "水箱低于出水口，泵保持浸没；出水端固定在土壤上方，不浸入积水。断电后观察至少5分钟，若仍连续出水，调整水位与走管以消除虹吸。探头离滴水点至少数厘米，通过试验确定能代表盆内湿度的位置。板子装在高于水箱且不受滴水的位置，灯条和风扇固定牢靠。"
+                },
+                {
+                    "block_id": "B0067",
+                    "heading_path": [
+                        "11  补光、通风与故障策略",
+                        "光照传感器安装"
+                    ],
+                    "quote": "BH1750用于感知外界明暗，避免直视灯条；可放在植株上方侧边并加遮光小挡板。先分别测灯关闭和开启时的传感器读数。如果开灯使其从50lx以下升到150lx以上，单靠回差仍可能循环开关，应调整位置或扩大阈值，经实测再定。最短切换间隔只是减缓抖动。"
+                }
+            ],
+            "coverage": "covered",
+            "advice": ""
+        },
+        {
+            "direction": "failure_recovery",
+            "label": "异常、降级和恢复",
+            "observation": "文档对缺水、土壤故障、传感器过期、无线断开、重启掉电、STOP、ACK和浇水锁定给出了降级与恢复规则。",
+            "question": "异常时是否停止危险输出，并在恢复前要求可检查的许可条件？",
+            "cross_check": "B0061规定缺水、土壤故障和STOP优先停泵并在必要时锁定；B0065规定数据过期停止对应执行器、无线断开时本地继续运行、重启后ARM=false；B0152进一步给出保护优先级。恢复路径包括水位稳定2s、人工ACK和重新ARM，异常处理具备设计依据。",
+            "sources": [
+                {
+                    "block_id": "B0061",
+                    "heading_path": [
+                        "10  浇水控制状态机"
+                    ],
+                    "quote": "IDLE：自动模式、已校准并使能、传感器有效、有水且无锁定，连续3个样本低于30后启动。WATERING：满2s或湿度≥45立即停泵；任何缺水/土壤故障/STOP优先停泵。SOAK：等待60s后再次判断，湿度≥45则清零次数回IDLE；仍干可进入下一脉冲。第三次后仍干进入LOCKOUT，需检查水管、探头和土壤，再人工ACK。"
+                },
+                {
+                    "block_id": "B0063",
+                    "heading_path": [
+                        "10  浇水控制状态机"
+                    ],
+                    "quote": "STOP会关闭三路负载、取消自动使能并进入停机状态；重新使能前必须人工确认。ACK仅清故障锁定，不自动启动水泵，且应重置浇水间隔。软件限时要求主循环持续运行，不能等同于独立硬件断电；正式无人值守需额外独立保护，本基础版按有人值守课设演示使用。"
+                },
+                {
+                    "block_id": "B0065",
+                    "heading_path": [
+                        "11  补光、通风与故障策略"
+                    ],
+                    "quote": "正常2.5s一组，超过8s无有效新数据视为过期",
+                    "cell_id": "R8C2"
+                },
+                {
+                    "block_id": "B0065",
+                    "heading_path": [
+                        "11  补光、通风与故障策略"
+                    ],
+                    "quote": "本地采样与控制继续，热点保持可连接",
+                    "cell_id": "R9C2"
+                },
+                {
+                    "block_id": "B0065",
+                    "heading_path": [
+                        "11  补光、通风与故障策略"
+                    ],
+                    "quote": "全部输出LOW，ARM=false",
+                    "cell_id": "R10C2"
+                },
+                {
+                    "block_id": "B0152",
+                    "heading_path": [
+                        "附录B  控制逻辑实现参考"
+                    ],
+                    "quote": "every loop:\n  now = millis()\n  read_water_and_debounced_buttons()\n  if STOP_requested:\n    all_outputs_off(); armed=false; stopped=true\n  if water_raw_is_open: stop_pump(); water_ok=false\n  if water_closed_stable_for_2s: water_ok=true\n  if pump_on and elapsed(pump_started)>=10000:\n    stop_pump(); lockout=true; armed=false\n  if soil_invalid_or_stale: stop_pump(); armed=false\n  if dht_invalid_or_stale: fan_off()\n  if lux_invalid_or_stale: light_off()\n  if pump_on and (elapsed(pump_started)>=2000 or soil>=45):\n    stop_pump(); last_stop=now; pump_state=SOAK\n\n  every 2500ms:\n    soil_raw = median(16 ADC samples)\n    validate_raw_and_calibration(); read_DHT22(); read_BH1750()\n    update_each_success_timestamp(); seq++\n    if AUTO and armed and not stopped:\n      update_dark_bright_and_temperature_counters()\n      request_light_and_fan_with_hysteresis()\n      if pump_state==IDLE and soil<30 for 3 samples:\n        request_pulse()\n      if pump_state==SOAK and elapsed(last_stop)>=60000:\n        if soil>=30: pulse_count=0; pump_state=IDLE\n        else if pulse_count>=3: lockout=true; armed=false\n        else: request_pulse()\n\n  request_pulse():\n    require calibrated and armed and water_ok and valid_soil\n    require not stopped and not lockout and pulse_count<3\n    require elapsed(boot)>=10000 and not pump_on\n    require no_previous_pulse or elapsed(last_stop)>=60000\n    GPIO26=HIGH; pump_started=now; pulse_count++\n    pump_state=WATERING\n\n  enforce_all_inhibits_again(); service_HTTP_and_serial()"
+                }
+            ],
+            "coverage": "covered",
+            "advice": ""
+        },
+        {
+            "direction": "verification",
+            "label": "可验证性和证据缺口",
+            "observation": "文档已把主要功能转成验收用例、分阶段制作检查、仿真输入序列和故障排查表，但明确当前是设计目标且验收结果均未测试，完整固件、PCB源文件和实测记录尚未提供。",
+            "question": "关键功能是否有可复现的验证步骤和可观察判据，并能区分计划、仿真与实物证据？",
+            "cross_check": "B0105给出T01至T15操作与通过条件，例如T07目标≤200ms停泵，但结果均为未测试；B0106要求用示波器、录像或日志记录并区分仿真结果；B0109和B0111说明仿真边界。B0008确认缺少可核验完整源码工程、PCB源文件和实测记录，因此验证方法可见，实际验证证据仍属缺口。",
+            "sources": [
+                {
+                    "block_id": "B0105",
+                    "heading_path": [
+                        "16  实物验收与记录表"
+                    ],
+                    "quote": "开泵时断开浮球/模拟缺水",
+                    "cell_id": "R8C2"
+                },
+                {
+                    "block_id": "B0105",
+                    "heading_path": [
+                        "16  实物验收与记录表"
+                    ],
+                    "quote": "目标≤200ms停泵；恢复有水稳定2s",
+                    "cell_id": "R8C3"
+                },
+                {
+                    "block_id": "B0106",
+                    "heading_path": [
+                        "16  实物验收与记录表"
+                    ],
+                    "quote": "T07需在示波器或录像/日志辅助下记录实际停泵时间；若短时阻塞导致达不到目标，应优化调度或增加硬件联锁。T13仅通过测试构建注入时间/状态，不通过故意堵泵或长时间干转验证。模拟输入的结果标“仿真”，不能填成实物实测。"
+                },
+                {
+                    "block_id": "B0109",
+                    "heading_path": [
+                        "17  仿真方案与调试排查",
+                        "仿真分为逻辑验证和电路验证"
+                    ],
+                    "quote": "Wokwi可用于ESP32、DHT22、SSD1306和电位器的逻辑仿真[S13]。若没有BH1750模型，用电位器或程序注入的lux值代替；土壤AO也用电位器模拟，开关模拟浮球，三只LED代表泵/灯/风扇。此替代只验证阈值、状态机和GPIO输出，不证明真实传感器精度、驱动带载和电源可靠性。"
+                },
+                {
+                    "block_id": "B0111",
+                    "heading_path": [
+                        "17  仿真方案与调试排查",
+                        "仿真分为逻辑验证和电路验证"
+                    ],
+                    "quote": "电路仿真可用LTspice等工具验证N-MOS低端开关与二极管方向：控制端0/3.3V，负载用24Ω电阻表示12V/0.5A；水泵可用R-L等效观察关断钳位。器件模型不足时注明等效模型；不能据此替代实际启动电流和PCB温升测量。保存工程、输入条件、波形截图及结论。"
+                },
+                {
+                    "block_id": "B0008",
+                    "heading_path": [
+                        "使用顺序",
+                        "文档状态"
+                    ],
+                    "quote": "本报告是设计基线，不是已完成实物的测试报告。现有资料未包含可核验的完整源码工程、PCB源文件或实测记录。本次给出明确的制作规格、接线网络、软件接口、控制伪代码和验收表；后续仍需据此完成固件、EDA工程和实物验证。文中的阈值为调试初值，不构成作物最优生长条件或精度承诺。"
+                }
+            ],
+            "coverage": "gap",
+            "advice": "后续固件、PCB和实物测试完成后，为每项验收用例补充对应的原始记录或可追溯证据入口，并明确仿真、计划值和实物实测值的区分。"
+        }
+    ],
+    "stakeholder_trace": [
+        {
+            "role": "project_owner",
+            "label": "项目负责人",
+            "selected": true,
+            "selection_reason": "项目负责人需要确认当前设计基线范围、阶段目标及后续交接成果。",
+            "question": "当前范围、阶段目标和交接责任是否能在文档中定位？",
+            "assessment": "可以定位当前范围、设计基线阶段目标和后续交付责任。文档明确本报告用于指导采购、接线、程序开发、PCB设计、装配和验收，并列出先行验证、PCB、软件、装配、验收各阶段成果；同时明确当前不是已完成实物的测试报告，完整源码和PCB工程仍待完成。",
+            "sources": [
+                {
+                    "block_id": "B0003",
+                    "heading_path": [],
+                    "quote": "本报告用于指导后续采购、接线、程序开发、PCB设计、装配和验收。范围固定为单盆种植演示装置：土壤湿度、空气温湿度、光照检测；自动浇水、补光和温度通风；OLED显示；ESP32自建Wi-Fi网页监控；自制PCB底板。"
+                },
+                {
+                    "block_id": "B0008",
+                    "heading_path": [
+                        "使用顺序",
+                        "文档状态"
+                    ],
+                    "quote": "本报告是设计基线，不是已完成实物的测试报告。现有资料未包含可核验的完整源码工程、PCB源文件或实测记录。本次给出明确的制作规格、接线网络、软件接口、控制伪代码和验收表；后续仍需据此完成固件、EDA工程和实物验证。文中的阈值为调试初值，不构成作物最优生长条件或精度承诺。"
+                },
+                {
+                    "block_id": "B0116",
+                    "heading_path": [
+                        "18  后续工作、交付物与参考资料",
+                        "后续制作工作清单"
+                    ],
+                    "quote": "核对已有实物；冻结BOM与负载规格；确认底板插接形式符合验收",
+                    "cell_id": "R2C2"
+                },
+                {
+                    "block_id": "B0116",
+                    "heading_path": [
+                        "18  后续工作、交付物与参考资料",
+                        "后续制作工作清单"
+                    ],
+                    "quote": "第16章实测表、仿真记录、照片/视频、源码和设计文件归档",
+                    "cell_id": "R7C2"
+                },
+                {
+                    "block_id": "B0117",
+                    "heading_path": [
+                        "18  后续工作、交付物与参考资料",
+                        "后续制作工作清单"
+                    ],
+                    "quote": "建议先用面包板/洞洞板完成低功率传感器与软件验证，驱动负载使用可靠连接；验证完成再冻结PCB。PCB制作期间完善网页与报告。最终交付应包含：整机、EDA源文件及生产文件、完整可编译源码和依赖版本、固件bin与烧录说明、校准值、验收记录和答辩材料。"
+                }
+            ],
+            "coverage": "covered",
+            "advice": ""
+        },
+        {
+            "role": "end_user",
+            "label": "使用者",
+            "selected": true,
+            "selection_reason": "使用者需要知道上电、手机访问、按键操作和遇到异常时的处理方式。",
+            "question": "能否从文档知道如何操作、理解反馈，以及遇到异常时该做什么？",
+            "assessment": "文档提供整机上电、手机连接热点、浏览器访问、遮挡和加热测试步骤，并说明按键模式切换、手动浇水、长按STOP及异常现象排查。OLED需显示ARM/STOP/LOCKOUT，网页显示故障和过期状态；缺水、校准缺失、锁定等情况下给出检查和处理方向。",
+            "sources": [
+                {
+                    "block_id": "B0065",
+                    "heading_path": [
+                        "11  补光、通风与故障策略"
+                    ],
+                    "quote": "短按切换AUTO/MANUAL；长按≥2s请求ARM切换",
+                    "cell_id": "R4C2"
+                },
+                {
+                    "block_id": "B0065",
+                    "heading_path": [
+                        "11  补光、通风与故障策略"
+                    ],
+                    "quote": "MANUAL短按申请一次浇水；任何模式长按≥2s执行STOP",
+                    "cell_id": "R5C2"
+                },
+                {
+                    "block_id": "B0070",
+                    "heading_path": [
+                        "11  补光、通风与故障策略",
+                        "基础版简化说明"
+                    ],
+                    "quote": "无需每次连接电脑：标定一次后参数保留，重启等待10s，通过S1长按2s重新使能；有效的使能请求同时清除STOP停机标志。长按已触发后，松手不再产生短按事件。OLED必须明确显示ARM/STOP/LOCKOUT，不能只显示AUTO。"
+                },
+                {
+                    "block_id": "B0087",
+                    "heading_path": [
+                        "13  Wi-Fi网页与数据接口",
+                        "手机访问步骤"
+                    ],
+                    "quote": "① 整机上电并确认OLED显示热点名；② 手机连接PlantLab-XXXX，输入密码；③ 遇到“无互联网”选择保持连接，必要时临时关闭自动切网；④ 浏览器直接输入http://192.168.4.1；⑤ 遮挡/加热测试时核对页面seq递增且状态与OLED一致。离开热点覆盖范围后不能继续监控；这是近距离Wi-Fi监控，不是互联网远程监控。"
+                },
+                {
+                    "block_id": "B0113",
+                    "heading_path": [
+                        "17  仿真方案与调试排查",
+                        "常见故障排查"
+                    ],
+                    "quote": "未校准/未ARM、水位、锁定、等待间隔、ADC有效性",
+                    "cell_id": "R5C2"
+                }
+            ],
+            "coverage": "covered",
+            "advice": ""
+        },
+        {
+            "role": "system_architect",
+            "label": "系统设计人员",
+            "selected": true,
+            "selection_reason": "系统设计人员需要确认模块边界、接口和关键依赖。",
+            "question": "能否定位模块边界、各模块之间的接口和关键依赖？",
+            "assessment": "可以定位底板集成的模块、外接模块、供电分配、GPIO和端子接口。主控、三路驱动、电源、传感器、显示、网页和存储模块均有边界；LM2596、传感器和开发板与底板的连接方式也有定义，完整网络核对见附录C。",
+            "sources": [
+                {
+                    "block_id": "B0053",
+                    "heading_path": [
+                        "9  PCB设计与下单要求",
+                        "必须实际设计并制板的内容"
+                    ],
+                    "quote": "底板集成ESP32双排插座、三路MOSFET与钳位二极管、电源入口与保护、5V跳线、ADC分压滤波、水位/按键和所有端子。LM2596和传感器作为外接模块；底板焊盘/端子连接真实电路。此报告给出网络定义，不是可直接交厂的Gerber文件，需在嘉立创EDA或KiCad中完成原理图和PCB工程。"
+                },
+                {
+                    "block_id": "B0032",
+                    "heading_path": [
+                        "6  GPIO分配与接口定义"
+                    ],
+                    "quote": "OLED与BH1750共用，3.3V逻辑",
+                    "cell_id": "R2C4"
+                },
+                {
+                    "block_id": "B0033",
+                    "heading_path": [
+                        "6  GPIO分配与接口定义"
+                    ],
+                    "quote": "1=12V_BUS，2=GND，3=5V_BUS，4=GND",
+                    "cell_id": "R9C2"
+                },
+                {
+                    "block_id": "B0054",
+                    "heading_path": [
+                        "9  PCB设计与下单要求",
+                        "必须实际设计并制板的内容"
+                    ],
+                    "quote": "按到货DevKitC V4测量两排间距、总长、USB伸出位置；1:1纸样试插；不能将30针板封装套在38针板上",
+                    "cell_id": "R2C2"
+                },
+                {
+                    "block_id": "B0156",
+                    "heading_path": [
+                        "附录C  完整网络核对与设计冻结"
+                    ],
+                    "quote": "J_PWR-2、开发板GND、LM2596 IN-/OUT-、各传感器GND、Q1~Q3-S全部为GND",
+                    "cell_id": "R3C2"
+                }
+            ],
+            "coverage": "covered",
+            "advice": ""
+        },
+        {
+            "role": "hardware_engineer",
+            "label": "硬件开发人员",
+            "selected": true,
+            "selection_reason": "硬件开发人员需要核对选型、接口、供电、保护和装配约束。",
+            "question": "能否定位硬件选型、接口、供电和装配约束？",
+            "assessment": "文档可定位主控与模块选型、端子针序、12V/5V/3.3V分配、负载预算、MOSFET驱动、钳位二极管、ADC分压、上拉、PCB布局布线、安装孔和装配前实测项目。亦说明引脚、封装和到货实物需双重核对。",
+            "sources": [
+                {
+                    "block_id": "B0018",
+                    "heading_path": [
+                        "3  主硬件采购清单"
+                    ],
+                    "quote": "本方案使用12V；到货核对额定范围含12V、功率≤5W；水管配原泵出水口[S5]",
+                    "cell_id": "R7C5"
+                },
+                {
+                    "block_id": "B0023",
+                    "heading_path": [
+                        "4  PCB元器件采购清单"
+                    ],
+                    "quote": "器件封装是本次设计选择，不能只按型号在EDA中随意选库。AO3400A使用SOT-23；SS34使用SMA；SS54使用SMC。陶瓷电容可替换为同容量、更高耐压且焊盘一致的器件。电解电容的直径、脚距与高度按到货件核对。"
+                },
+                {
+                    "block_id": "B0037",
+                    "heading_path": [
+                        "7  系统架构与供电设计",
+                        "供电网络"
+                    ],
+                    "quote": "适配器+12V → F1(T2A) → D4阳极 → D4阴极 → SW0 → 12V_BUS\n12V_BUS → 水泵/灯条/风扇正极；负极分别接Q1/Q2/Q3漏极\n12V_BUS → LM2596 IN+；GND → IN-；OUT-接GND\nLM2596 OUT+(5.00V) → 5V_BUS → 土壤传感器、LED1、JP_PWR\nJP_PWR闭合 → ESP32开发板5V；板载3V3 → DHT/BH1750/OLED\n适配器负极、降压负极、ESP32 GND、Q1~Q3源极全部共地"
+                },
+                {
+                    "block_id": "B0044",
+                    "heading_path": [
+                        "8  电路连接与保护器件",
+                        "三路驱动使用同一电路"
+                    ],
+                    "quote": "以水泵为例：GPIO26经R1=100Ω到Q1栅极；R4=100kΩ从栅极接GND；Q1源极接GND；漏极接PUMP_SW和J_PUMP-2；J_PUMP-1接12V_BUS。D1跨接负载：有色环一端（阴极）接12V_BUS，阳极接PUMP_SW。灯、风扇分别复制到GPIO14/Q2/D2与GPIO27/Q3/D3。AO3400A在2.5V栅压有导通电阻规格，适合本方案3.3V逻辑驱动[S6]。"
+                },
+                {
+                    "block_id": "B0054",
+                    "heading_path": [
+                        "9  PCB设计与下单要求",
+                        "必须实际设计并制板的内容"
+                    ],
+                    "quote": "4个约3.2mm安装孔，孔周留禁布区；USB、开关、端子可插拔；金属螺钉不接触走线",
+                    "cell_id": "R9C2"
+                },
+                {
+                    "block_id": "B0058",
+                    "heading_path": [
+                        "9  PCB设计与下单要求",
+                        "应优先实测的量"
+                    ],
+                    "quote": "降压模块外形与固定孔；开发板排针跨距；端子脚距；电解直径；灯条与风扇电流；水泵启动电流。没有这些量，不冻结PCB布局和电源验收结论。"
+                }
+            ],
+            "coverage": "covered",
+            "advice": ""
+        },
+        {
+            "role": "software_engineer",
+            "label": "软件开发人员",
+            "selected": true,
+            "selection_reason": "软件开发人员需要定位软件接口、状态转换和异常处理路径。",
+            "question": "能否定位软件接口、状态转换和异常处理路径？",
+            "assessment": "文档列出建议文件结构、调度顺序、HTTP接口、串口命令、浇水状态机、故障优先级和伪代码。明确使用Arduino框架及库版本，并说明保护优先于自动和手动请求，ACT、STOP、水位、超时、锁定及重启状态均有规则。注意完整源码工程尚未提供，伪代码仅作实现参考。",
+            "sources": [
+                {
+                    "block_id": "B0075",
+                    "heading_path": [
+                        "12  软件工程与任务调度",
+                        "推荐文件结构"
+                    ],
+                    "quote": "SmartPlant/SmartPlant.ino   启动与循环调度\nconfig.h                  引脚、阈值、时序、版本号\nsensors.cpp/.h            ADC滤波、DHT、BH1750、有效性\ncontrol.cpp/.h            浇水状态机、回差和保护仲裁\ndisplay.cpp/.h            OLED刷新\nweb.cpp/.h                页面常量、GET /api/status\nstorage.cpp/.h            校准参数NVS读写\nREADME                    板包/库版本、接线与烧录步骤"
+                },
+                {
+                    "block_id": "B0077",
+                    "heading_path": [
+                        "12  软件工程与任务调度",
+                        "调度顺序"
+                    ],
+                    "quote": "setup: 先置三路LOW → 读NVS → 初始化I2C/传感器/OLED\n       → 启动Wi-Fi热点和HTTP → ARM=false\nloop:  读水位/按键 → 最高优先级STOP和保护 → 执行器限时\n       → 到期采样(2.5s) → 更新控制状态机 → OLED(1s)\n       → HTTP处理 → 串口命令 → 让出CPU\n所有计时使用uint32_t(now - started) >= interval，兼容millis回绕"
+                },
+                {
+                    "block_id": "B0081",
+                    "heading_path": [
+                        "13  Wi-Fi网页与数据接口"
+                    ],
+                    "quote": "JSON；当前数据、有效性、模式、三路输出、缺水/锁定、校准与使能状态",
+                    "cell_id": "R3C2"
+                },
+                {
+                    "block_id": "B0094",
+                    "heading_path": [
+                        "14  传感器标定与参数设置",
+                        "串口调试命令约定（115200波特，换行结束）"
+                    ],
+                    "quote": "STOP关闭全部并撤销使能；ACK仅解除可恢复锁定并开始等待间隔",
+                    "cell_id": "R8C2"
+                },
+                {
+                    "block_id": "B0151",
+                    "heading_path": [
+                        "附录B  控制逻辑实现参考"
+                    ],
+                    "quote": "以下是实现约束明确的伪代码，供后续编程使用，不是可直接编译的固件。保护优先级高于自动请求和手动请求；按钮、串口只提出请求，由同一个控制模块决定是否执行，避免多处直接写GPIO。"
+                },
+                {
+                    "block_id": "B0152",
+                    "heading_path": [
+                        "附录B  控制逻辑实现参考"
+                    ],
+                    "quote": "every loop:\n  now = millis()\n  read_water_and_debounced_buttons()\n  if STOP_requested:\n    all_outputs_off(); armed=false; stopped=true\n  if water_raw_is_open: stop_pump(); water_ok=false\n  if water_closed_stable_for_2s: water_ok=true\n  if pump_on and elapsed(pump_started)>=10000:\n    stop_pump(); lockout=true; armed=false\n  if soil_invalid_or_stale: stop_pump(); armed=false\n  if dht_invalid_or_stale: fan_off()\n  if lux_invalid_or_stale: light_off()\n  if pump_on and (elapsed(pump_started)>=2000 or soil>=45):\n    stop_pump(); last_stop=now; pump_state=SOAK\n\n  every 2500ms:\n    soil_raw = median(16 ADC samples)\n    validate_raw_and_calibration(); read_DHT22(); read_BH1750()\n    update_each_success_timestamp(); seq++\n    if AUTO and armed and not stopped:\n      update_dark_bright_and_temperature_counters()\n      request_light_and_fan_with_hysteresis()\n      if pump_state==IDLE and soil<30 for 3 samples:\n        request_pulse()\n      if pump_state==SOAK and elapsed(last_stop)>=60000:\n        if soil>=30: pulse_count=0; pump_state=IDLE\n        else if pulse_count>=3: lockout=true; armed=false\n        else: request_pulse()\n\n  request_pulse():\n    require calibrated and armed and water_ok and valid_soil\n    require not stopped and not lockout and pulse_count<3\n    require elapsed(boot)>=10000 and not pump_on\n    require no_previous_pulse or elapsed(last_stop)>=60000\n    GPIO26=HIGH; pump_started=now; pulse_count++\n    pump_state=WATERING\n\n  enforce_all_inhibits_again(); service_HTTP_and_serial()"
+                }
+            ],
+            "coverage": "covered",
+            "advice": ""
+        },
+        {
+            "role": "test_engineer",
+            "label": "测试人员",
+            "selected": true,
+            "selection_reason": "测试人员需要确认关键需求能否转成可复现的验证步骤和可观察判据。",
+            "question": "能否把关键需求转成可复现的验证步骤和可观察的通过条件？",
+            "assessment": "文档已将主要需求映射到T01至T15及仿真输入序列，给出通过条件、记录方式和仿真边界。例如T07要求目标≤200ms停泵并记录实际时间，T13要求模拟任务延迟；同时明确当前验收结果均为未测试，不能当作实物结论。验证步骤和判据可定位，但完整实物证据仍待形成。",
+            "sources": [
+                {
+                    "block_id": "B0105",
+                    "heading_path": [
+                        "16  实物验收与记录表"
+                    ],
+                    "quote": "目标≤200ms停泵；恢复有水稳定2s",
+                    "cell_id": "R8C3"
+                },
+                {
+                    "block_id": "B0105",
+                    "heading_path": [
+                        "16  实物验收与记录表"
+                    ],
+                    "quote": "≥10s强制停泵并锁定；记录实际响应延迟",
+                    "cell_id": "R14C3"
+                },
+                {
+                    "block_id": "B0106",
+                    "heading_path": [
+                        "16  实物验收与记录表"
+                    ],
+                    "quote": "T07需在示波器或录像/日志辅助下记录实际停泵时间；若短时阻塞导致达不到目标，应优化调度或增加硬件联锁。T13仅通过测试构建注入时间/状态，不通过故意堵泵或长时间干转验证。模拟输入的结果标“仿真”，不能填成实物实测。"
+                },
+                {
+                    "block_id": "B0110",
+                    "heading_path": [
+                        "17  仿真方案与调试排查",
+                        "仿真分为逻辑验证和电路验证"
+                    ],
+                    "quote": "立即停泵；恢复后不绕过间隔",
+                    "cell_id": "R5C2"
+                }
+            ],
+            "coverage": "covered",
+            "advice": ""
+        },
+        {
+            "role": "manufacturing",
+            "label": "采购和制作人员",
+            "selected": true,
+            "selection_reason": "采购和制作人员需要确认采购规格、替换条件和制作前核对资料。",
+            "question": "能否定位采购规格、允许替换的条件和实际制作前要核对的资料？",
+            "assessment": "文档列出主硬件、PCB器件、结构件和工具清单，并规定采购兼容条件、替换规则、封装要求和下单前检查。通用模块不能仅凭名称认定参数，已有传感器替换需重新测量、标定和改驱动并记录BOM修订；制作前需核对开发板跨距、电解尺寸、端子和负载电流等。",
+            "sources": [
+                {
+                    "block_id": "B0019",
+                    "heading_path": [
+                        "3  主硬件采购清单"
+                    ],
+                    "quote": "型号说明：SEN0193、AM2302、FIT0200为可追溯型号；GY-302、4010及2835灯条是通用模块/尺寸类别，不能仅凭名称认定所有卖家参数一致。下单时逐项核对供电、接口、功率、尺寸和附带线束；本表给出的组合规格是采购条件。已有器件满足本表时可复用，不重复购买。"
+                },
+                {
+                    "block_id": "B0023",
+                    "heading_path": [
+                        "4  PCB元器件采购清单"
+                    ],
+                    "quote": "器件封装是本次设计选择，不能只按型号在EDA中随意选库。AO3400A使用SOT-23；SS34使用SMA；SS54使用SMC。陶瓷电容可替换为同容量、更高耐压且焊盘一致的器件。电解电容的直径、脚距与高度按到货件核对。"
+                },
+                {
+                    "block_id": "B0029",
+                    "heading_path": [
+                        "5  结构、线材与工具清单",
+                        "替换器件时只允许有条件替换"
+                    ],
+                    "quote": "实验室已有HW-390可用于先行调试，但替换SEN0193后必须重新测供电与输出范围、重新标定，不能继承原ADC端点。已有DHT11仅适合早期验证，若使用它需改驱动类型并重写报告型号。已有12V负载只有在电流不超过本报告预算且驱动验证通过时才可替换。所有替换记录进BOM修订栏。"
+                },
+                {
+                    "block_id": "B0056",
+                    "heading_path": [
+                        "9  PCB设计与下单要求",
+                        "下单前逐项检查"
+                    ],
+                    "quote": "① 原理图ERC无未解释错误；② PCB DRC无未解释错误和未连线；③ 逐个核对Q、D、电解、按键及开发板封装；④ 导出1:1纸样验证；⑤ Gerber预览确认孔、丝印和铜层；⑥ 保留原理图PDF、EDA源文件、Gerber、钻孔文件、BOM和坐标文件（如需贴片）。下单规格：双层FR-4、1.6mm、1oz、常规阻焊，先打样5片。"
+                },
+                {
+                    "block_id": "B0058",
+                    "heading_path": [
+                        "9  PCB设计与下单要求",
+                        "应优先实测的量"
+                    ],
+                    "quote": "降压模块外形与固定孔；开发板排针跨距；端子脚距；电解直径；灯条与风扇电流；水泵启动电流。没有这些量，不冻结PCB布局和电源验收结论。"
+                }
+            ],
+            "coverage": "covered",
+            "advice": ""
+        },
+        {
+            "role": "maintenance",
+            "label": "维护人员",
+            "selected": true,
+            "selection_reason": "维护人员需要定位故障诊断、调整和恢复所需信息。",
+            "question": "能否定位故障诊断、调整和恢复所需的信息？",
+            "assessment": "文档提供按现象排查的表、串口STATUS和校准命令、故障锁定后的ACK与重新ARM流程、缺水/水位恢复等待、网页和OLED状态提示，以及重新标定和阈值调整方法。也说明泵停后仍有水流应优先检查水路虹吸。",
+            "sources": [
+                {
+                    "block_id": "B0094",
+                    "heading_path": [
+                        "14  传感器标定与参数设置",
+                        "串口调试命令约定（115200波特，换行结束）"
+                    ],
+                    "quote": "打印数据、raw、有效性、状态机和故障",
+                    "cell_id": "R2C2"
+                },
+                {
+                    "block_id": "B0094",
+                    "heading_path": [
+                        "14  传感器标定与参数设置",
+                        "串口调试命令约定（115200波特，换行结束）"
+                    ],
+                    "quote": "STOP关闭全部并撤销使能；ACK仅解除可恢复锁定并开始等待间隔",
+                    "cell_id": "R8C2"
+                },
+                {
+                    "block_id": "B0113",
+                    "heading_path": [
+                        "17  仿真方案与调试排查",
+                        "常见故障排查"
+                    ],
+                    "quote": "水箱高度、出水口浸水、虹吸；先改水路",
+                    "cell_id": "R6C2"
+                },
+                {
+                    "block_id": "B0153",
+                    "heading_path": [
+                        "附录B  控制逻辑实现参考"
+                    ],
+                    "quote": "计数和等待规则在AUTO/MANUAL间保持，不能通过切模式绕过。ACK需在水位、传感器正常后执行，保持泵关闭、清锁定和次数，并设置新的60s等待；重新ARM后才接收请求。SOAK期间可以提前检查湿度≥45并结束本轮，但不能提前重启。手动LIGHT/FAN同样先检查stopped和对应传感器有效性。"
+                },
+                {
+                    "block_id": "B0096",
+                    "heading_path": [
+                        "14  传感器标定与参数设置",
+                        "水量与其他传感器检查"
+                    ],
+                    "quote": "水泵入水，出水口放量杯，在实际高度下开2s，重复5次测平均水量V。需要目标水量Vt时，初步时间t≈2×Vt/V秒，再经土壤渗透试验修正；不超10s硬上限。短时目标可先取10~30mL验证，不直接认为适合所有植物。DHT22与参考温湿度计同处静置比较；BH1750记录遮挡、环境光和开灯三种读数，以此调整阈值。"
+                }
+            ],
+            "coverage": "covered",
+            "advice": ""
+        },
+        {
+            "role": "quality_reviewer",
+            "label": "质量复核人员",
+            "selected": true,
+            "selection_reason": "质量复核人员需要追溯版本、验证记录和待确认事项。",
+            "question": "能否从文档追溯版本、验证记录以及尚待确认的事项？",
+            "assessment": "文档可识别名称、V1.0、报告日期和资料核对日期，列有冻结记录需填写项、订单前核对项、设计状态说明和验收表。验收表结果均为未测试，完整源码、PCB源文件和实测记录未提供；因此版本和待确认事项可追溯，但尚缺少这些后续证据。",
+            "sources": [
+                {
+                    "block_id": "B0002",
+                    "heading_path": [],
+                    "quote": "基础版实物制作设计报告  V1.0  /  2026年12月10日"
+                },
+                {
+                    "block_id": "B0008",
+                    "heading_path": [
+                        "使用顺序",
+                        "文档状态"
+                    ],
+                    "quote": "本报告是设计基线，不是已完成实物的测试报告。现有资料未包含可核验的完整源码工程、PCB源文件或实测记录。本次给出明确的制作规格、接线网络、软件接口、控制伪代码和验收表；后续仍需据此完成固件、EDA工程和实物验证。文中的阈值为调试初值，不构成作物最优生长条件或精度承诺。"
+                },
+                {
+                    "block_id": "B0105",
+                    "heading_path": [
+                        "16  实物验收与记录表"
+                    ],
+                    "quote": "未测试",
+                    "cell_id": "R2C4"
+                },
+                {
+                    "block_id": "B0121",
+                    "heading_path": [
+                        "18  后续工作、交付物与参考资料",
+                        "参考资料与核对日期"
+                    ],
+                    "quote": "以下资料于2026-12-10核对。官方/原厂文档优先；通用模块的针序、外形和实际电流仍以到货实物为准。文中[S编号]对应下一页链接。原始本地文档仅作为方案来源，不作为器件电气额定值的证明。"
+                },
+                {
+                    "block_id": "B0159",
+                    "heading_path": [
+                        "附录C  完整网络核对与设计冻结",
+                        "冻结记录"
+                    ],
+                    "quote": "下单前在工程记录中填入：实际开发板版本、排针跨距、降压模块尺寸、水泵/灯/风扇实测电流、适配器型号、原理图版本、PCB版本和依赖库版本。后续任何改变涉及电源、封装或引脚，都同步修订BOM、接口表与报告；不只修改其中一份。"
+                }
+            ],
+            "coverage": "covered",
+            "advice": ""
+        }
+    ],
+    "context_risks": [
+        {
+            "direction": "verification",
+            "label": "可验证性和证据缺口",
+            "question": "关键功能是否有可复现的验证步骤和可观察判据，并能区分计划、仿真与实物证据？",
+            "advice": "后续固件、PCB和实物测试完成后，为每项验收用例补充对应的原始记录或可追溯证据入口，并明确仿真、计划值和实物实测值的区分。",
+            "sources": [
+                {
+                    "block_id": "B0105",
+                    "heading_path": [
+                        "16  实物验收与记录表"
+                    ],
+                    "quote": "开泵时断开浮球/模拟缺水",
+                    "cell_id": "R8C2"
+                },
+                {
+                    "block_id": "B0105",
+                    "heading_path": [
+                        "16  实物验收与记录表"
+                    ],
+                    "quote": "目标≤200ms停泵；恢复有水稳定2s",
+                    "cell_id": "R8C3"
+                },
+                {
+                    "block_id": "B0106",
+                    "heading_path": [
+                        "16  实物验收与记录表"
+                    ],
+                    "quote": "T07需在示波器或录像/日志辅助下记录实际停泵时间；若短时阻塞导致达不到目标，应优化调度或增加硬件联锁。T13仅通过测试构建注入时间/状态，不通过故意堵泵或长时间干转验证。模拟输入的结果标“仿真”，不能填成实物实测。"
+                },
+                {
+                    "block_id": "B0109",
+                    "heading_path": [
+                        "17  仿真方案与调试排查",
+                        "仿真分为逻辑验证和电路验证"
+                    ],
+                    "quote": "Wokwi可用于ESP32、DHT22、SSD1306和电位器的逻辑仿真[S13]。若没有BH1750模型，用电位器或程序注入的lux值代替；土壤AO也用电位器模拟，开关模拟浮球，三只LED代表泵/灯/风扇。此替代只验证阈值、状态机和GPIO输出，不证明真实传感器精度、驱动带载和电源可靠性。"
+                },
+                {
+                    "block_id": "B0111",
+                    "heading_path": [
+                        "17  仿真方案与调试排查",
+                        "仿真分为逻辑验证和电路验证"
+                    ],
+                    "quote": "电路仿真可用LTspice等工具验证N-MOS低端开关与二极管方向：控制端0/3.3V，负载用24Ω电阻表示12V/0.5A；水泵可用R-L等效观察关断钳位。器件模型不足时注明等效模型；不能据此替代实际启动电流和PCB温升测量。保存工程、输入条件、波形截图及结论。"
+                },
+                {
+                    "block_id": "B0008",
+                    "heading_path": [
+                        "使用顺序",
+                        "文档状态"
+                    ],
+                    "quote": "本报告是设计基线，不是已完成实物的测试报告。现有资料未包含可核验的完整源码工程、PCB源文件或实测记录。本次给出明确的制作规格、接线网络、软件接口、控制伪代码和验收表；后续仍需据此完成固件、EDA工程和实物验证。文中的阈值为调试初值，不构成作物最优生长条件或精度承诺。"
+                }
+            ]
+        }
+    ],
+    "stakeholder_reviews": [],
+    "section_reviews": [
+        {
+            "section_id": "B0001",
+            "status": "hit",
+            "requirement_ids": [
+                "GEN-001",
+                "CON-001",
+                "CON-003",
+                "CON-004",
+                "FMT-02"
+            ],
+            "reason": "封面给出项目名称、V1.0版本和2026年12月10日日期，并声明基础版单盆种植演示范围及固定选型。"
+        },
+        {
+            "section_id": "B0005",
+            "status": "no_hit",
+            "requirement_ids": [],
+            "reason": "本节仅用一句话按章节顺序提示阅读、制作和验收流程，未给出可对应条款的具体规格或结论。"
+        },
+        {
+            "section_id": "B0007",
+            "status": "hit",
+            "requirement_ids": [
+                "CON-002"
+            ],
+            "reason": "文档状态明确本报告是设计基线、不是已完成实物的测试报告，且现有资料无可核验的源码、PCB源文件或实测记录。"
+        },
+        {
+            "section_id": "B0009",
+            "status": "hit",
+            "requirement_ids": [
+                "GEN-001",
+                "CON-004",
+                "DES-001",
+                "FMT-01"
+            ],
+            "reason": "本章用功能边界表列出环境采集、自动浇水、补光、通风、显示、网页、人工操作、PCB和报告等目标及验收口径。"
+        },
+        {
+            "section_id": "B0012",
+            "status": "no_hit",
+            "requirement_ids": [],
+            "reason": "本节列出删除MQ-2、改用DHT22/SEN0193、统一12V负载和改用MOSFET等固定改动，未单独对应编号条款结论。"
+        },
+        {
+            "section_id": "B0014",
+            "status": "hit",
+            "requirement_ids": [
+                "GEN-001"
+            ],
+            "reason": "本节明确不承诺SEN0193可溯源体积含水率、BH1750精度及长期种植效果，界定可验证目标与边界。"
+        },
+        {
+            "section_id": "B0016",
+            "status": "hit",
+            "requirement_ids": [
+                "GEN-002",
+                "EMB-001"
+            ],
+            "reason": "主硬件清单给出开发板、传感器、执行器、电源、降压模块和PCB的型号、数量、供电与兼容采购要求。"
+        },
+        {
+            "section_id": "B0020",
+            "status": "hit",
+            "requirement_ids": [
+                "EMB-001"
+            ],
+            "reason": "PCB元器件清单给出MOSFET、钳位二极管、保险丝、阻容、接插件和测试点等器件型号、封装与装配要求。"
+        },
+        {
+            "section_id": "B0024",
+            "status": "no_hit",
+            "requirement_ids": [],
+            "reason": "本节列出蓄水容器、花盆、底座、外壳、支架、线材和备件等结构物料，未对应条款引文。"
+        },
+        {
+            "section_id": "B0026",
+            "status": "no_hit",
+            "requirement_ids": [],
+            "reason": "本节仅列出电脑、万用表、可调电源、焊接工具和示波器等准备工具，未形成条款证据。"
+        },
+        {
+            "section_id": "B0028",
+            "status": "no_hit",
+            "requirement_ids": [],
+            "reason": "本节说明HW-390、DHT11及12V负载只能在重新验证供电、输出或电流预算后替换，属替换条件说明。"
+        },
+        {
+            "section_id": "B0030",
+            "status": "hit",
+            "requirement_ids": [
+                "GEN-002",
+                "EMB-001"
+            ],
+            "reason": "本章以表格定义ESP32各GPIO功能、网络连接、上下拉要求和各接口针脚，支撑系统接口实现。"
+        },
+        {
+            "section_id": "B0035",
+            "status": "hit",
+            "requirement_ids": [
+                "FMT-01"
+            ],
+            "reason": "章标题“系统架构与供电设计”及其子节“供电网络”提供总体方案定位。"
+        },
+        {
+            "section_id": "B0036",
+            "status": "hit",
+            "requirement_ids": [
+                "GEN-002",
+                "EMB-001"
+            ],
+            "reason": "供电网络给出12V总线、LM2596转5V、板载3V3和共地的完整供电路径及负载预算。"
+        },
+        {
+            "section_id": "B0040",
+            "status": "hit",
+            "requirement_ids": [
+                "GEN-002"
+            ],
+            "reason": "本节规定USB下载与外部供电互斥的JP_PWR操作顺序，并引用ESP32官方供电互斥要求。"
+        },
+        {
+            "section_id": "B0042",
+            "status": "hit",
+            "requirement_ids": [
+                "FMT-01"
+            ],
+            "reason": "章标题“电路连接与保护器件”及其三路驱动、土壤输入等子节构成详细电路设计定位。"
+        },
+        {
+            "section_id": "B0043",
+            "status": "no_hit",
+            "requirement_ids": [],
+            "reason": "本节给出泵、灯、风扇三路低端驱动、下拉和续流二极管的具体连接及电流损耗估算。"
+        },
+        {
+            "section_id": "B0046",
+            "status": "no_hit",
+            "requirement_ids": [],
+            "reason": "本节给出土壤AO经22k/100k分压、100nF滤波进入GPIO34的ADC电路与标定要求。"
+        },
+        {
+            "section_id": "B0049",
+            "status": "hit",
+            "requirement_ids": [
+                "EMB-001"
+            ],
+            "reason": "本节给出水位上拉、有水中断逻辑、按键消抖及I2C扫描地址等外围输入设计。"
+        },
+        {
+            "section_id": "B0051",
+            "status": "hit",
+            "requirement_ids": [
+                "FMT-01"
+            ],
+            "reason": "章标题“PCB设计与下单要求”及子节提供制板内容、布局布线和下单检查的设计定位。"
+        },
+        {
+            "section_id": "B0052",
+            "status": "hit",
+            "requirement_ids": [
+                "DES-001"
+            ],
+            "reason": "本节明确实际设计并制板的底板集成范围，并给出ERC/DRC、1:1试装和Gerber导出等验证步骤。"
+        },
+        {
+            "section_id": "B0055",
+            "status": "no_hit",
+            "requirement_ids": [],
+            "reason": "本节列出原理图ERC、PCB DRC、封装核对、纸样验证及Gerber保存等下单前检查项。"
+        },
+        {
+            "section_id": "B0057",
+            "status": "no_hit",
+            "requirement_ids": [],
+            "reason": "本节列出降压模块、排针跨距、端子脚距、电解尺寸及负载电流等应优先实测的量。"
+        },
+        {
+            "section_id": "B0059",
+            "status": "hit",
+            "requirement_ids": [
+                "DES-001"
+            ],
+            "reason": "本章用参数表和状态说明定义浇水触发、脉冲限时、渗透等待、次数锁定及人工操作规则。"
+        },
+        {
+            "section_id": "B0064",
+            "status": "hit",
+            "requirement_ids": [
+                "DES-001"
+            ],
+            "reason": "本章给出补光与风扇回差阈值、按键规则、故障处理、采样时效和掉电复位行为。"
+        },
+        {
+            "section_id": "B0066",
+            "status": "no_hit",
+            "requirement_ids": [],
+            "reason": "本节说明BH1750安装位置、避免直视灯珠及开灯前后读数与阈值调整方法。"
+        },
+        {
+            "section_id": "B0068",
+            "status": "no_hit",
+            "requirement_ids": [],
+            "reason": "本节说明基础版无RTC/NTP、网页只读、无蜂鸣器及长按ARM和OLED显示要求。"
+        },
+        {
+            "section_id": "B0071",
+            "status": "no_hit",
+            "requirement_ids": [],
+            "reason": "本节说明采用Arduino框架、选用ESP32板包及DHT、BH1750、SSD1306等库版本作为开发起点。"
+        },
+        {
+            "section_id": "B0074",
+            "status": "no_hit",
+            "requirement_ids": [],
+            "reason": "本节列出SmartPlant源码目录及config、sensors、control、display、web、storage等文件分工。"
+        },
+        {
+            "section_id": "B0076",
+            "status": "hit",
+            "requirement_ids": [
+                "DES-001"
+            ],
+            "reason": "本节给出setup初始化顺序、loop保护优先级、采样与状态机调度及millis回绕处理。"
+        },
+        {
+            "section_id": "B0079",
+            "status": "hit",
+            "requirement_ids": [
+                "CON-001",
+                "CON-002",
+                "DES-001"
+            ],
+            "reason": "本章固定SoftAP热点地址、密码、GET接口和JSON字段，并声明示例数据非实测数据。"
+        },
+        {
+            "section_id": "B0084",
+            "status": "no_hit",
+            "requirement_ids": [],
+            "reason": "本节规定网页显示字段、2s轮询、3s超时、8s过期提示和“相对湿度指数”界面口径。"
+        },
+        {
+            "section_id": "B0086",
+            "status": "hit",
+            "requirement_ids": [
+                "CON-001"
+            ],
+            "reason": "本节给出手机连接PlantLab热点、访问192.168.4.1和保持无互联网连接的步骤，与热点地址口径一致。"
+        },
+        {
+            "section_id": "B0088",
+            "status": "no_hit",
+            "requirement_ids": [],
+            "reason": "本节要求土壤两点标定在最终电路上完成，并规定干湿土样、稳定时间及取中位数的步骤。"
+        },
+        {
+            "section_id": "B0089",
+            "status": "no_hit",
+            "requirement_ids": [],
+            "reason": "本节说明固定插入位置、避免探头沾水及干湿土样处理，未直接对应条款引文。"
+        },
+        {
+            "section_id": "B0093",
+            "status": "no_hit",
+            "requirement_ids": [],
+            "reason": "本节列出115200波特串口下STATUS、CAL、ARM、MODE、WATER、LIGHT/FAN、STOP/ACK命令行为。"
+        },
+        {
+            "section_id": "B0095",
+            "status": "no_hit",
+            "requirement_ids": [],
+            "reason": "本节给出2s泵水量测量方法及DHT22、BH1750与参考设备比较检查安排。"
+        },
+        {
+            "section_id": "B0097",
+            "status": "no_hit",
+            "requirement_ids": [],
+            "reason": "本章以阶段表列出从采购核对到总装验收的10个制作阶段及对应通过条件。"
+        },
+        {
+            "section_id": "B0099",
+            "status": "no_hit",
+            "requirement_ids": [],
+            "reason": "本节规定不插ESP32、不接负载时先测12V/5V，再测3V3并逐路接传感器的首次上电顺序。"
+        },
+        {
+            "section_id": "B0101",
+            "status": "no_hit",
+            "requirement_ids": [],
+            "reason": "本节说明水箱低于出水口、泵浸没、消除虹吸及探头和板件安装位置要求。"
+        },
+        {
+            "section_id": "B0103",
+            "status": "hit",
+            "requirement_ids": [
+                "EMB-001",
+                "CON-002",
+                "DES-001"
+            ],
+            "reason": "验收表列出T01至T15的电源、复位、驱动、保护、网页和通水测试操作与通过条件，并标明结果待实测。"
+        },
+        {
+            "section_id": "B0107",
+            "status": "hit",
+            "requirement_ids": [
+                "CON-004"
+            ],
+            "reason": "本章节标题为“仿真方案与调试排查”，内容以逻辑仿真和电路仿真计划为主，未将该标题表述为已完成验证结论。"
+        },
+        {
+            "section_id": "B0108",
+            "status": "no_hit",
+            "requirement_ids": [],
+            "reason": "本节说明Wokwi逻辑仿真可用ESP32、DHT22、SSD1306及电位器替代，并限定其不能证明真实传感器与电源可靠性。"
+        },
+        {
+            "section_id": "B0112",
+            "status": "no_hit",
+            "requirement_ids": [],
+            "reason": "本节列出泵重启、I2C读不到、DHT失败、泵不启动、停后流水和网页打不开等故障的优先检查项。"
+        },
+        {
+            "section_id": "B0114",
+            "status": "no_hit",
+            "requirement_ids": [],
+            "reason": "本节以表格列出采购前、先行验证、PCB、软件、装配和验收阶段需完成的成果，属后续工作清单。"
+        },
+        {
+            "section_id": "B0115",
+            "status": "no_hit",
+            "requirement_ids": [],
+            "reason": "本节说明先面包板验证再冻结PCB，并列出整机、EDA文件、源码、固件、校准值和验收记录等交付物。"
+        },
+        {
+            "section_id": "B0118",
+            "status": "no_hit",
+            "requirement_ids": [],
+            "reason": "本节列出硬件清单、接口接线表、HTML/PDF报告等配套文件，并声明固件或PCB文件尚未生成。"
+        },
+        {
+            "section_id": "B0120",
+            "status": "hit",
+            "requirement_ids": [
+                "CON-003"
+            ],
+            "reason": "本节明确参考资料于2026-12-10核对，并说明原始本地文档仅作为方案来源。"
+        },
+        {
+            "section_id": "B0122",
+            "status": "no_hit",
+            "requirement_ids": [],
+            "reason": "本节集中列出S1至S15参考链接及本地方案来源，供追溯而不构成独立条款结论。"
+        },
+        {
+            "section_id": "B0139",
+            "status": "no_hit",
+            "requirement_ids": [],
+            "reason": "附录A给出4MB Flash默认分区表及nvs、app、spiffs、coredump等分区用途，并提示以实际构建复核。"
+        },
+        {
+            "section_id": "B0143",
+            "status": "no_hit",
+            "requirement_ids": [],
+            "reason": "本节列出安装Arduino IDE与ESP32 3.0.7板包、选择板和分区、USB下载及导出固件的步骤。"
+        },
+        {
+            "section_id": "B0150",
+            "status": "no_hit",
+            "requirement_ids": [],
+            "reason": "附录B给出保护优先级、限时停泵、水位判断、采样和SOAK等待等控制伪代码约束，并声明不可直接编译。"
+        },
+        {
+            "section_id": "B0155",
+            "status": "hit",
+            "requirement_ids": [
+                "FMT-01"
+            ],
+            "reason": "附录C以“完整网络核对与设计冻结”为标题，给出逐网络连接核对表、通断检查及冻结记录定位。"
+        },
+        {
+            "section_id": "B0158",
+            "status": "no_hit",
+            "requirement_ids": [],
+            "reason": "本节列出下单前需填入的开发板、排针跨距、负载电流、适配器、原理图、PCB和依赖库版本记录项。"
+        }
+    ],
+    "suppress": []
+}

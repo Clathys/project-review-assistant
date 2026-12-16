@@ -1,0 +1,19 @@
+{
+  "standard_id": "DESIGN_REVIEW",
+  "standard_version": "0.1",
+  "requirements": [
+    {
+      "requirement_id": "DES-001",
+      "name": "设计目标到验证安排的可追溯性",
+      "description": "逐项追踪文档明确承诺的主要功能或关键指标，核对设计如何实现、计划如何验证。",
+      "applicability": "required",
+      "applicable_stages": ["design", "development", "integration_testing", "acceptance"],
+      "review_questions": [
+        "从正文和表格列出明确承诺的主要目标。每项目标是否有对应的设计措施及验证办法或判据？不要用单个覆盖示例代替整体判断。",
+        "证据可以跨节或集中在同一表格。章节改名、调序或合并时，仍按实际内容追踪。",
+        "设计措施或验证记录明确与目标冲突时说明冲突。只能确认目标或方案、无法核实验证安排时指出缺的环节。设计阶段允许使用计划，不能把计划当作实测结果。"
+      ],
+      "evidence_requirements": ["主要目标或指标", "对应的技术方案", "对应的验证安排、方法或判据"]
+    }
+  ]
+}

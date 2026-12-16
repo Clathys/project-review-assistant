@@ -1,0 +1,10 @@
+{
+    "completed_at": "2026-12-15T18:16:48.209222+00:00",
+    "approved_missing": [],
+    "approval_reason": "",
+    "pending_predecessors": [
+        "design_report"
+    ],
+    "design_document": "design",
+    "chain_sha256": "ad2acebcf6e0f8a8642fd94f89759f95183f77ce04ac1fad7167851db380b43c"
+}

@@ -1,0 +1,20 @@
+{
+    "schema_version": "1.0",
+    "project_id": "sp-004",
+    "document_id": "closure",
+    "source_name": "closure.docx",
+    "source_sha256": "d95407151a02af8703abff174626a5d8aa57f317a4378ea22469c325c6831e7e",
+    "document_sha256": "0ddd42cc00b62874dcd2509af8375d1d02ddefedb4fb6a0a7e2160dde4a213b5",
+    "document_type": {
+        "type": "final_report",
+        "label": "结题报告",
+        "source": "title",
+        "evidence": {
+            "block_id": "B0002",
+            "text": "结题报告 V1.0"
+        },
+        "template_version": "0.1"
+    },
+    "required_predecessors": [],
+    "received_at": "2026-12-15T18:16:47.768544+00:00"
+}

@@ -1,0 +1,324 @@
+{
+    "schema_version": "1.1",
+    "project": {
+        "project_kind": "embedded",
+        "stage": "integration_testing",
+        "source_file": "prototype-test.docx"
+    },
+    "standard_versions": {
+        "GENERAL": "0.1",
+        "EMBEDDED": "0.1",
+        "CONSISTENCY": "0.1"
+    },
+    "summary": {
+        "in_scope": 9,
+        "out_of_scope": 0,
+        "conditional_pending": 6
+    },
+    "requirements": [
+        {
+            "requirement_id": "GEN-001",
+            "source_standard": "GENERAL",
+            "name": "研发目标明确性",
+            "description": "检查项目目标、功能需求和预期成果是否明确。",
+            "applicability": "required",
+            "status": "in_scope",
+            "reason": "该条款适用于当前项目阶段",
+            "review_questions": [
+                "项目需要解决什么问题？",
+                "是否明确规定预期实现的功能？",
+                "是否存在无法验证的模糊目标？"
+            ],
+            "evidence_requirements": [
+                "项目需求说明",
+                "项目目标描述",
+                "功能需求记录"
+            ]
+        },
+        {
+            "requirement_id": "GEN-002",
+            "source_standard": "GENERAL",
+            "name": "技术方案合理性",
+            "description": "检查技术方案是否能够支撑项目目标。",
+            "applicability": "required",
+            "status": "in_scope",
+            "reason": "该条款适用于当前项目阶段",
+            "review_questions": [
+                "技术方案是否覆盖主要功能需求？",
+                "关键技术选型是否有合理依据？",
+                "是否存在明显的技术实现障碍？"
+            ],
+            "evidence_requirements": [
+                "总体设计方案",
+                "技术选型说明",
+                "系统架构说明"
+            ]
+        },
+        {
+            "requirement_id": "GEN-003",
+            "source_standard": "GENERAL",
+            "name": "开发过程与设计一致性",
+            "description": "检查实际开发内容是否与已确认的设计方案保持一致，偏差是否有记录。",
+            "applicability": "required",
+            "status": "in_scope",
+            "reason": "该条款适用于当前项目阶段",
+            "review_questions": [
+                "实际实现是否符合设计方案？",
+                "是否发生重要设计变更？",
+                "变更是否说明原因及影响？"
+            ],
+            "evidence_requirements": [
+                "设计文档",
+                "源代码",
+                "开发记录",
+                "变更记录"
+            ]
+        },
+        {
+            "requirement_id": "GEN-004",
+            "source_standard": "GENERAL",
+            "name": "研发过程记录",
+            "description": "检查关键研发活动是否留下可追溯记录。",
+            "applicability": "required",
+            "status": "in_scope",
+            "reason": "该条款适用于当前项目阶段",
+            "review_questions": [
+                "关键开发活动是否有记录？",
+                "重要问题及解决过程是否可追溯？"
+            ],
+            "evidence_requirements": [
+                "开发日志",
+                "问题记录",
+                "版本记录"
+            ]
+        },
+        {
+            "requirement_id": "GEN-005",
+            "source_standard": "GENERAL",
+            "name": "功能测试与验证",
+            "description": "检查已实现功能是否有对应的测试方法和验证结果。",
+            "applicability": "required",
+            "status": "in_scope",
+            "reason": "该条款适用于当前项目阶段",
+            "review_questions": [
+                "已经实现的功能是否经过测试？",
+                "测试方法是否能够验证对应需求？",
+                "测试结果是否有证据支撑？"
+            ],
+            "evidence_requirements": [
+                "测试方案",
+                "测试记录",
+                "测试结果"
+            ]
+        },
+        {
+            "requirement_id": "GEN-006",
+            "source_standard": "GENERAL",
+            "name": "阶段成果与目标对应关系",
+            "description": "检查当前阶段已完成成果是否与阶段目标相对应。",
+            "applicability": "required",
+            "status": "in_scope",
+            "reason": "该条款适用于当前项目阶段",
+            "review_questions": [
+                "当前阶段已经完成哪些成果？",
+                "成果是否有实际材料或测试结果支撑？",
+                "尚未完成的工作是否有明确说明？"
+            ],
+            "evidence_requirements": [
+                "阶段成果记录",
+                "功能演示或测试结果",
+                "阶段总结"
+            ]
+        },
+        {
+            "requirement_id": "EMB-001",
+            "source_standard": "EMBEDDED",
+            "name": "硬件设计合理性",
+            "description": "检查硬件选型、电源、时钟、复位及外围电路设计是否满足项目需求。",
+            "applicability": "required",
+            "status": "in_scope",
+            "reason": "该条款适用于当前项目阶段",
+            "review_questions": [
+                "主控芯片是否满足功能与资源需求？",
+                "电源设计是否满足各模块供电要求？",
+                "关键外围电路是否有设计依据？"
+            ],
+            "evidence_requirements": [
+                "硬件原理图",
+                "器件选型说明",
+                "电路设计说明"
+            ]
+        },
+        {
+            "requirement_id": "EMB-002",
+            "source_standard": "EMBEDDED",
+            "name": "引脚与外设配置",
+            "description": "检查 MCU 引脚分配、外设配置与实际硬件连接是否一致。",
+            "applicability": "required",
+            "status": "in_scope",
+            "reason": "该条款适用于当前项目阶段",
+            "review_questions": [
+                "引脚分配是否与原理图一致？",
+                "外设初始化配置是否合理？",
+                "是否存在引脚冲突或资源重复使用？"
+            ],
+            "evidence_requirements": [
+                "引脚分配表",
+                "原理图",
+                "初始化代码",
+                "外设配置说明"
+            ]
+        },
+        {
+            "requirement_id": "EMB-003",
+            "source_standard": "EMBEDDED",
+            "name": "固件程序结构",
+            "description": "检查固件模块划分、程序逻辑和状态管理是否合理。",
+            "applicability": "required",
+            "status": "in_scope",
+            "reason": "该条款适用于当前项目阶段",
+            "review_questions": [
+                "程序是否具有清晰的模块划分？",
+                "关键功能是否有明确的执行逻辑？",
+                "模块之间的调用关系是否合理？"
+            ],
+            "evidence_requirements": [
+                "程序源代码",
+                "软件架构说明",
+                "程序流程图"
+            ]
+        },
+        {
+            "requirement_id": "EMB-004",
+            "source_standard": "EMBEDDED",
+            "name": "实时性与资源管理",
+            "description": "检查中断、定时器、任务执行和存储资源是否满足项目运行要求。",
+            "applicability": "conditional",
+            "status": "conditional_pending",
+            "reason": "项目使用中断、定时任务或存在明确实时性和资源限制时适用。",
+            "review_questions": [
+                "中断处理是否会造成明显阻塞？",
+                "定时任务是否满足时间要求？",
+                "RAM 和 Flash 是否满足程序运行需求？"
+            ],
+            "evidence_requirements": [
+                "中断配置",
+                "定时器配置",
+                "资源使用情况",
+                "时序测试记录"
+            ]
+        },
+        {
+            "requirement_id": "EMB-005",
+            "source_standard": "EMBEDDED",
+            "name": "异常处理与保护机制",
+            "description": "检查固件是否对关键异常状态进行识别和处理。",
+            "applicability": "conditional",
+            "status": "conditional_pending",
+            "reason": "存在通信异常、传感器异常、控制风险或其他关键故障场景时适用。",
+            "review_questions": [
+                "通信失败时系统如何处理？",
+                "异常输入是否会导致程序失控？",
+                "是否存在必要的复位、超时或保护机制？"
+            ],
+            "evidence_requirements": [
+                "异常处理代码",
+                "故障处理设计",
+                "异常测试记录"
+            ]
+        },
+        {
+            "requirement_id": "CON-001",
+            "source_standard": "CONSISTENCY",
+            "name": "同一指标与参数的口径一致性",
+            "description": "核对原文多处对同一对象、指标或规格的陈述。",
+            "applicability": "conditional",
+            "status": "conditional_pending",
+            "reason": "同一对象的同一指标或规格在原文两个可引用位置均有陈述。",
+            "review_questions": [
+                "两处描述是否确实指同一对象、版本、工况和用途，例如都是同一接口的额定电压？",
+                "统一单位后，两处的数值、范围或判定口径是否冲突？版本调整或合理差异是否已说明？"
+            ],
+            "evidence_requirements": [
+                "同一指标的两处段落或单元格",
+                "有变更说明时引用说明"
+            ],
+            "min_issue_evidence": 2
+        },
+        {
+            "requirement_id": "CON-002",
+            "source_standard": "CONSISTENCY",
+            "name": "实测与结论的可比性和证据支撑",
+            "description": "核对原文已给出的达成判定、实测比较和验证结论。",
+            "applicability": "conditional",
+            "status": "conditional_pending",
+            "reason": "原文给出实测值、达成判定或已经完成验证的结论。",
+            "review_questions": [
+                "结果的单位、工况、指标定义和目标口径是否可比？是否有足够信息据此判断达成？",
+                "结论能否追到对应的结果或记录？表示计划进行的验证不按已完成验证处理。"
+            ],
+            "evidence_requirements": [
+                "被核查的结果或结论",
+                "相关目标、判据和结果记录（如已给出）"
+            ]
+        },
+        {
+            "requirement_id": "CON-003",
+            "source_standard": "CONSISTENCY",
+            "name": "同一事项的时间线一致性",
+            "description": "核对明确属于同一版本或活动的时间关系。",
+            "applicability": "conditional",
+            "status": "conditional_pending",
+            "reason": "原文列出了同一活动或版本中具有先后关系的日期或时间。",
+            "review_questions": [
+                "同一版文档引用的实测数据、评审、修订或完成时间是否有无法解释的倒挂？"
+            ],
+            "evidence_requirements": [
+                "需比较的时间点或时间区间",
+                "相关的版本或修订说明（如有）"
+            ]
+        },
+        {
+            "requirement_id": "CON-004",
+            "source_standard": "CONSISTENCY",
+            "name": "标题中的事实判断与正文一致",
+            "description": "核对标题中明确声称的事实与所属内容是否矛盾。",
+            "applicability": "conditional",
+            "status": "conditional_pending",
+            "reason": "标题本身给出了明确的事实判断，例如无故障运行或已通过验证。",
+            "review_questions": [
+                "同节正文或表格是否支持这个事实判断？普通章节名、标题换词或编排变化不作为事实矛盾。"
+            ],
+            "evidence_requirements": [
+                "有明确判断的标题",
+                "其下支持或反驳该判断的段落或单元格"
+            ]
+        }
+    ],
+    "ready_for_review": false,
+    "document_type": {
+        "type": "prototype_test_report",
+        "label": "样机测试报告",
+        "source": "title",
+        "evidence": {
+            "block_id": "B0002",
+            "text": "样机测试报告 V1.0"
+        },
+        "template_version": "0.1"
+    },
+    "template_requirements": [
+        {
+            "requirement_id": "FMT-07",
+            "name": "样机测试记录定位",
+            "description": "检查能否定位测试对象、方法与结果。",
+            "review_questions": [
+                "能否找到受测样机或版本，以及各项测试的记录位置？"
+            ],
+            "evidence_requirements": [
+                "测试对象或版本说明",
+                "测试记录或结果表"
+            ],
+            "status": "in_scope"
+        }
+    ]
+}

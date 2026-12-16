@@ -1,0 +1,54 @@
+{
+    "schema_version": "1.0",
+    "source_file": "prototype-test.docx",
+    "project_kind": "embedded",
+    "stage": "integration_testing",
+    "confidence": 0.82,
+    "reasoning": "文档标题与正文明确为“SmartPlant 单盆样机”的样机测试报告/样机联调记录；内容涉及串口通信正常收发、OLED刷新周期观测、低水位停泵尚未实测，符合嵌入式系统在样机上进行软硬件联调与测试的特征，因此项目类型判断为嵌入式（embedded）。当前文档以样机联调活动、测试观察和范围说明为主，属于集成与测试阶段（integration_testing）。但文档明确写明低水位停泵尚未安排实测，且没有验收、结题或最终测试结论，因此不能认定为验收阶段；文档也未显示需求设计或开发实现为重点。",
+    "evidence": [
+        {
+            "block_id": "B0001",
+            "quote": "SmartPlant 单盆样机",
+            "reason": "表明项目对象为 SmartPlant 单盆样机，属于具体硬件样机项目，支持嵌入式项目类型判断。"
+        },
+        {
+            "block_id": "B0002",
+            "quote": "样机测试报告 V1.0",
+            "reason": "文档为样机测试报告，说明当前工作聚焦于测试而非单纯立项或设计。"
+        },
+        {
+            "block_id": "B0003",
+            "quote": "样机联调",
+            "reason": "章节主题为样机联调，直接支持集成测试阶段的判断。"
+        },
+        {
+            "block_id": "B0004",
+            "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。",
+            "reason": "串口通信的联调与验证属于嵌入式系统集成测试内容。"
+        },
+        {
+            "block_id": "B0005",
+            "quote": "OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。",
+            "reason": "对OLED刷新周期的连续测试观察属于样机集成测试活动。"
+        },
+        {
+            "block_id": "B0006",
+            "quote": "本次为样机联调，低水位停泵尚未安排实测。",
+            "reason": "明确本次工作性质为样机联调，且部分测试尚未安排，说明目前处于测试阶段。"
+        },
+        {
+            "block_id": "B0008",
+            "quote": "本文件记录当前样机联调范围。",
+            "reason": "文档范围说明进一步确认当前记录的是样机联调，而非验收或结题。"
+        }
+    ],
+    "uncertainties": [
+        "文档未明确说明系统是否包含人工智能算法或模块，因此无法排除 embedded_ai，但现有证据均指向嵌入式样机联调。",
+        "文档没有出现验收、结题或最终测试结论，不能判断是否已完成全部测试，因此阶段判断为集成与测试而非验收。",
+        "文档未提供项目立项、需求设计或开发实现阶段的完整证据，阶段判断主要依据当前样机联调记录。"
+    ],
+    "review_status": "human_confirmed",
+    "scope_status": "not_configured",
+    "confirmed_project_kind": "embedded",
+    "confirmed_stage": "integration_testing"
+}

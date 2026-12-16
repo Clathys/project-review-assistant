@@ -1,0 +1,106 @@
+Failed to find real location of D:\Python314\python.exe
+已收件：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\sp-001\test
+文件状态：ready
+工作台：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\workbench.md
+审查通过门禁：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\sp-001\test\review
+文件状态：reviewed
+工作台：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\workbench.md
+报告已归档：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\sp-001\test\reports
+文件状态：archived
+工作台：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\workbench.md
+PASS SP-001 historical replay / watering case awaits manual review
+已收件：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\sp-002\design-heading
+文件状态：ready
+工作台：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\workbench.md
+已收件：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\sp-002\design-conflict
+文件状态：ready
+工作台：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\workbench.md
+审查通过门禁：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\sp-002\design-heading\review
+文件状态：reviewed
+工作台：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\workbench.md
+报告已归档：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\sp-002\design-heading\reports
+文件状态：archived
+工作台：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\workbench.md
+审查通过门禁：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\sp-002\design-conflict\review
+文件状态：reviewed
+工作台：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\workbench.md
+报告已归档：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\sp-002\design-conflict\reports
+文件状态：archived
+工作台：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\workbench.md
+PASS SP-002 title change and conflict (two cases)
+已收件：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\sp-003\design
+文件状态：ready
+工作台：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\workbench.md
+已收件：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\sp-003\prototype-test
+文件状态：ready
+已收件待审的前置文件：design_report
+工作台：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\workbench.md
+正在核对上游设计：design
+审查通过门禁：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\sp-003\prototype-test\review
+文件状态：reviewed
+已收件待审的前置文件：design_report
+工作台：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\workbench.md
+报告已归档：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\sp-003\prototype-test\reports
+文件状态：archived
+已收件待审的前置文件：design_report
+工作台：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\workbench.md
+PASS SP-003 design-to-test replay
+已收件：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\sp-004\initiation
+文件状态：ready
+工作台：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\workbench.md
+已收件：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\sp-004\design
+文件状态：ready
+工作台：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\workbench.md
+已收件：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\sp-004\test
+文件状态：ready
+已收件待审的前置文件：design_report
+工作台：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\workbench.md
+已收件：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\sp-004\closure
+文件状态：ready
+工作台：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\workbench.md
+正在核对上游设计：design
+审查通过门禁：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\sp-004\test\review
+文件状态：reviewed
+已收件待审的前置文件：design_report
+工作台：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\workbench.md
+报告已归档：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\sp-004\test\reports
+文件状态：archived
+已收件待审的前置文件：design_report
+工作台：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\workbench.md
+正在核对立项、设计、样机测试和结题的文件链
+审查通过门禁：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\sp-004\closure\review
+文件状态：reviewed
+工作台：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\workbench.md
+报告已归档：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\sp-004\closure\reports
+文件状态：archived
+工作台：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\workbench.md
+PASS SP-004 initiation-to-closure replay
+已收件：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\sp-005\design
+文件状态：ready
+工作台：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\workbench.md
+审查通过门禁：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\sp-005\design\review
+文件状态：reviewed
+工作台：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\workbench.md
+报告已归档：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\sp-005\design\reports
+文件状态：archived
+工作台：D:\0study\Pytest\Python-Project\project-review-assistant\baseline\cli-baseline-v0.1\reference\offline\workbench.md
+PASS SP-005 format, role and reference snapshot
+PASS frozen samples (7 reviewed and archived documents)
+test_archived_review_replays_with_its_original_standard_set (test_project_workflow.ProjectWorkflowTests.test_archived_review_replays_with_its_original_standard_set) ... ok
+test_archives_confirmed_review_and_both_reports (test_project_workflow.ProjectWorkflowTests.test_archives_confirmed_review_and_both_reports)
+阶段确认、条款审查、证据定位和报告归档贯通。 ... ok
+test_design_scope_and_conflict_evidence_follow_document_content (test_project_workflow.ProjectWorkflowTests.test_design_scope_and_conflict_evidence_follow_document_content) ... ok
+test_format_fixed_role_and_external_snapshot (test_project_workflow.ProjectWorkflowTests.test_format_fixed_role_and_external_snapshot) ... ok
+test_fresh_review_does_not_send_previous_results (test_project_workflow.ProjectWorkflowTests.test_fresh_review_does_not_send_previous_results)
+同一原文用新编号复核时，模型请求与旧报告隔离。 ... ok
+test_invalid_evidence_or_coverage_cannot_be_archived (test_project_workflow.ProjectWorkflowTests.test_invalid_evidence_or_coverage_cannot_be_archived)
+错误单元格与漏审章节产生拦截，临时结果不进入项目库。 ... ok
+test_predecessor_is_checked_inside_the_same_project (test_project_workflow.ProjectWorkflowTests.test_predecessor_is_checked_inside_the_same_project)
+缺件先拦截，其他项目的同类型文件不能补件。 ... ok
+test_prototype_test_compares_the_selected_design_and_archives_both_reports (test_project_workflow.ProjectWorkflowTests.test_prototype_test_compares_the_selected_design_and_archives_both_reports) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 6.461s
+
+OK
+PASS SYS-001 (8 tests)

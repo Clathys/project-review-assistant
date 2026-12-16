@@ -1,0 +1,109 @@
+
+{
+  "standard_id": "ARTIFICIAL_INTELLIGENCE",
+  "standard_version": "0.1",
+  "description": "人工智能与机器学习审查标准",
+  "requirements": [
+    {
+      "requirement_id": "AI-001",
+      "category": "data",
+      "name": "数据来源与质量",
+      "description": "检查模型使用的数据来源、采集方式、数据质量和预处理过程。",
+      "applicability": "required",
+      "applicable_stages": ["development", "integration_testing", "acceptance"],
+      "condition": null,
+      "review_questions": [
+        "模型使用的数据从哪里获得？",
+        "数据是否经过必要的清洗和处理？",
+        "数据是否具有代表性？",
+        "数据使用是否符合授权及隐私要求？"
+      ],
+      "evidence_requirements": [
+        "数据来源说明",
+        "数据集描述",
+        "预处理代码",
+        "数据质量分析"
+      ]
+    },
+    {
+      "requirement_id": "AI-002",
+      "category": "model_design",
+      "name": "模型选型与设计",
+      "description": "检查模型结构、选型理由及其与项目任务的匹配程度。",
+      "applicability": "required",
+      "applicable_stages": ["design", "development", "integration_testing", "acceptance"],
+      "condition": null,
+      "review_questions": [
+        "为什么选择当前模型？",
+        "模型是否满足项目功能需求？",
+        "模型复杂度是否与实际设备能力匹配？"
+      ],
+      "evidence_requirements": [
+        "模型结构说明",
+        "模型选型依据",
+        "算法设计文档"
+      ]
+    },
+    {
+      "requirement_id": "AI-003",
+      "category": "training",
+      "name": "模型训练与实验记录",
+      "description": "检查训练过程、关键参数及实验结果是否可追溯。",
+      "applicability": "conditional",
+      "applicable_stages": ["development", "integration_testing", "acceptance"],
+      "condition": "项目涉及模型训练、微调或重新训练时适用。",
+      "review_questions": [
+        "训练数据和验证数据如何划分？",
+        "关键训练参数是否有记录？",
+        "训练过程是否可以复现？"
+      ],
+      "evidence_requirements": [
+        "训练代码",
+        "训练参数",
+        "实验日志",
+        "模型版本记录"
+      ]
+    },
+    {
+      "requirement_id": "AI-004",
+      "category": "evaluation",
+      "name": "模型性能评估",
+      "description": "检查模型是否使用适合具体任务的指标进行评估。",
+      "applicability": "required",
+      "applicable_stages": ["development", "integration_testing", "acceptance"],
+      "condition": null,
+      "review_questions": [
+        "使用了哪些性能指标？",
+        "指标是否适合当前任务？",
+        "测试数据是否独立于训练数据？",
+        "是否分析模型的主要错误情况？"
+      ],
+      "evidence_requirements": [
+        "测试数据说明",
+        "模型评估报告",
+        "测试结果",
+        "错误案例分析"
+      ]
+    },
+    {
+      "requirement_id": "AI-005",
+      "category": "inference_deployment",
+      "name": "推理部署与资源管理",
+      "description": "检查模型运行环境、推理接口及部署资源需求。",
+      "applicability": "conditional",
+      "applicable_stages": ["development", "integration_testing", "acceptance"],
+      "condition": "项目需要部署模型或提供实际推理服务时适用。",
+      "review_questions": [
+        "模型部署在哪种设备或运行环境？",
+        "推理过程是否稳定？",
+        "推理速度和资源占用是否满足需求？"
+      ],
+      "evidence_requirements": [
+        "部署说明",
+        "推理接口",
+        "运行资源测试",
+        "推理性能记录"
+      ]
+    }
+  ]
+}

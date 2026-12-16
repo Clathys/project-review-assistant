@@ -1,0 +1,20 @@
+{
+    "schema_version": "1.0",
+    "project_id": "sp-004",
+    "document_id": "design",
+    "source_name": "design.docx",
+    "source_sha256": "65df46a84ad1fdd28a991885b7fbefbab2b6d3fc9cf34b0f283e61a9d01692cb",
+    "document_sha256": "472142b3dc02852c3ef8761800f890e01d5e75df162d2f81a27646d33d81e3fc",
+    "document_type": {
+        "type": "design_report",
+        "label": "设计报告",
+        "source": "title",
+        "evidence": {
+            "block_id": "B0002",
+            "text": "设计报告 V1.0"
+        },
+        "template_version": "0.1"
+    },
+    "required_predecessors": [],
+    "received_at": "2026-12-15T18:16:47.182132+00:00"
+}

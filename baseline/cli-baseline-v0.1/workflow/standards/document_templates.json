@@ -1,0 +1,91 @@
+{
+  "version": "0.1",
+  "templates": {
+    "initiation_analysis": {
+      "label": "立项分析报告",
+      "title_markers": ["立项分析报告", "立项可行性分析报告"],
+      "requirements": [
+        {
+          "requirement_id": "FMT-08",
+          "name": "立项目标与可行性依据定位",
+          "description": "依据立项基线的目标分析与可行性分析职能，检查相关内容能否定位。",
+          "review_questions": ["能否定位立项范围、预期目标和可行性依据？允许以正文、表格或其他明确位置呈现。"],
+          "evidence_requirements": ["立项目标或范围说明", "可行性分析或相关依据"]
+        }
+      ]
+    },
+    "design_report": {
+      "label": "设计报告",
+      "title_markers": ["设计报告", "方案设计说明书", "设计说明书"],
+      "requirements": [
+        {
+          "requirement_id": "FMT-01",
+          "name": "设计报告分节与定位",
+          "description": "检查读者能否从标题和分节定位设计范围、总体方案和详细设计。",
+          "review_questions": ["设计范围、总体方案和详细设计是否有清楚的章节标题？", "如果正文引用图、表或附录，能否根据编号或名称找到对应位置？"],
+          "evidence_requirements": ["目录或章节标题", "正文中的图表或附录引用（有引用时）"]
+        },
+        {
+          "requirement_id": "FMT-02",
+          "name": "设计版本标识",
+          "description": "检查封面或修订记录是否有可辨认的项目名称、文档版本和日期。",
+          "review_questions": ["能否从封面或修订记录识别这份设计文档的名称、版本和日期？"],
+          "evidence_requirements": ["封面标题或修订记录"]
+        }
+      ]
+    },
+    "progress_report": {
+      "label": "阶段总结",
+      "title_markers": ["阶段总结", "阶段性总结", "阶段报告", "中期报告", "中期总结", "进展报告"],
+      "requirements": [
+        {
+          "requirement_id": "FMT-03",
+          "name": "阶段总结的覆盖范围",
+          "description": "检查文档是否明确标注本次总结覆盖的时间段或项目阶段。",
+          "review_questions": ["封面或导言是否写明总结的时间段或阶段？"],
+          "evidence_requirements": ["封面、导言或范围说明"]
+        },
+        {
+          "requirement_id": "FMT-04",
+          "name": "进展与后续计划的呈现",
+          "description": "检查文档是否用明确的分节、清单或表格区分已完成、进行中和后续工作。",
+          "review_questions": ["能否快速找到当前进展和下一步安排？", "使用进度表时，表头和状态标签是否容易理解？"],
+          "evidence_requirements": ["进展或计划的章节标题、清单或表格"]
+        }
+      ]
+    },
+    "prototype_test_report": {
+      "label": "样机测试报告",
+      "title_markers": ["样机测试报告", "样机验证报告"],
+      "requirements": [
+        {
+          "requirement_id": "FMT-07",
+          "name": "样机测试记录定位",
+          "description": "检查能否定位测试对象、方法与结果。",
+          "review_questions": ["能否找到受测样机或版本，以及各项测试的记录位置？"],
+          "evidence_requirements": ["测试对象或版本说明", "测试记录或结果表"]
+        }
+      ]
+    },
+    "final_report": {
+      "label": "结题报告",
+      "title_markers": ["结题报告", "结题总结", "结项报告", "结项总结", "验收报告", "竣工报告"],
+      "requirements": [
+        {
+          "requirement_id": "FMT-05",
+          "name": "结题报告分节与定位",
+          "description": "检查读者能否定位项目目标、成果总结和结题结论。",
+          "review_questions": ["目录或章节标题是否方便查找目标、成果与结题结论？"],
+          "evidence_requirements": ["目录或与目标、成果、结论对应的章节标题"]
+        },
+        {
+          "requirement_id": "FMT-06",
+          "name": "交付清单与附件索引",
+          "description": "检查交付清单和附件引用写法是否便于读者定位所提到的材料。",
+          "review_questions": ["清单是否列出可辨认的交付件名称？", "若正文引用附件，能否通过编号或名称定位？"],
+          "evidence_requirements": ["交付清单、附件索引或正文引用"]
+        }
+      ]
+    }
+  }
+}

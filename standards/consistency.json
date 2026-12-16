@@ -1,0 +1,53 @@
+{
+  "standard_id": "CONSISTENCY",
+  "standard_version": "0.1",
+  "requirements": [
+    {
+      "requirement_id": "CON-001",
+      "name": "同一指标与参数的口径一致性",
+      "description": "核对原文多处对同一对象、指标或规格的陈述。",
+      "applicability": "conditional",
+      "applicable_stages": ["planning", "design", "development", "integration_testing", "acceptance"],
+      "condition": "同一对象的同一指标或规格在原文两个可引用位置均有陈述。",
+      "min_issue_evidence": 2,
+      "review_questions": [
+        "两处描述是否确实指同一对象、版本、工况和用途，例如都是同一接口的额定电压？",
+        "统一单位后，两处的数值、范围或判定口径是否冲突？版本调整或合理差异是否已说明？"
+      ],
+      "evidence_requirements": ["同一指标的两处段落或单元格", "有变更说明时引用说明"]
+    },
+    {
+      "requirement_id": "CON-002",
+      "name": "实测与结论的可比性和证据支撑",
+      "description": "核对原文已给出的达成判定、实测比较和验证结论。",
+      "applicability": "conditional",
+      "applicable_stages": ["planning", "design", "development", "integration_testing", "acceptance"],
+      "condition": "原文给出实测值、达成判定或已经完成验证的结论。",
+      "review_questions": [
+        "结果的单位、工况、指标定义和目标口径是否可比？是否有足够信息据此判断达成？",
+        "结论能否追到对应的结果或记录？表示计划进行的验证不按已完成验证处理。"
+      ],
+      "evidence_requirements": ["被核查的结果或结论", "相关目标、判据和结果记录（如已给出）"]
+    },
+    {
+      "requirement_id": "CON-003",
+      "name": "同一事项的时间线一致性",
+      "description": "核对明确属于同一版本或活动的时间关系。",
+      "applicability": "conditional",
+      "applicable_stages": ["planning", "design", "development", "integration_testing", "acceptance"],
+      "condition": "原文列出了同一活动或版本中具有先后关系的日期或时间。",
+      "review_questions": ["同一版文档引用的实测数据、评审、修订或完成时间是否有无法解释的倒挂？"],
+      "evidence_requirements": ["需比较的时间点或时间区间", "相关的版本或修订说明（如有）"]
+    },
+    {
+      "requirement_id": "CON-004",
+      "name": "标题中的事实判断与正文一致",
+      "description": "核对标题中明确声称的事实与所属内容是否矛盾。",
+      "applicability": "conditional",
+      "applicable_stages": ["planning", "design", "development", "integration_testing", "acceptance"],
+      "condition": "标题本身给出了明确的事实判断，例如无故障运行或已通过验证。",
+      "review_questions": ["同节正文或表格是否支持这个事实判断？普通章节名、标题换词或编排变化不作为事实矛盾。"],
+      "evidence_requirements": ["有明确判断的标题", "其下支持或反驳该判断的段落或单元格"]
+    }
+  ]
+}

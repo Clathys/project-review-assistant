@@ -1,0 +1,21 @@
+{
+  "version": "0.1",
+  "context_directions": {
+    "requirements": "项目目标、使用场景和需求边界",
+    "interfaces": "模块、数据和外部依赖的接口",
+    "operating_conditions": "使用环境、资源和实际运行条件",
+    "failure_recovery": "异常、降级和恢复",
+    "verification": "可验证性和证据缺口"
+  },
+  "stakeholder_roles": {
+    "project_owner": {"label": "项目负责人", "question": "当前范围、阶段目标和交接责任是否能在文档中定位？"},
+    "end_user": {"label": "使用者", "question": "能否从文档知道如何操作、理解反馈，以及遇到异常时该做什么？"},
+    "system_architect": {"label": "系统设计人员", "question": "能否定位模块边界、各模块之间的接口和关键依赖？"},
+    "hardware_engineer": {"label": "硬件开发人员", "question": "能否定位硬件选型、接口、供电和装配约束？"},
+    "software_engineer": {"label": "软件开发人员", "question": "能否定位软件接口、状态转换和异常处理路径？"},
+    "test_engineer": {"label": "测试人员", "question": "能否把关键需求转成可复现的验证步骤和可观察的通过条件？"},
+    "manufacturing": {"label": "采购和制作人员", "question": "能否定位采购规格、允许替换的条件和实际制作前要核对的资料？"},
+    "maintenance": {"label": "维护人员", "question": "能否定位故障诊断、调整和恢复所需的信息？"},
+    "quality_reviewer": {"label": "质量复核人员", "question": "能否从文档追溯版本、验证记录以及尚待确认的事项？"}
+  }
+}

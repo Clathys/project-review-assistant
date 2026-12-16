@@ -1,0 +1,555 @@
+{
+  "findings": [
+    {
+      "requirement_id": "GEN-001",
+      "status": "insufficient_evidence",
+      "applicability": "applicable",
+      "reason": "该条仅用于演练条款覆盖，未设置人工预期。",
+      "suggestion": "人工审核时逐条补充结论和证据。",
+      "evidence": []
+    },
+    {
+      "requirement_id": "GEN-002",
+      "status": "insufficient_evidence",
+      "applicability": "applicable",
+      "reason": "该条仅用于演练条款覆盖，未设置人工预期。",
+      "suggestion": "人工审核时逐条补充结论和证据。",
+      "evidence": []
+    },
+    {
+      "requirement_id": "EMB-001",
+      "status": "insufficient_evidence",
+      "applicability": "applicable",
+      "reason": "该条仅用于演练条款覆盖，未设置人工预期。",
+      "suggestion": "人工审核时逐条补充结论和证据。",
+      "evidence": []
+    },
+    {
+      "requirement_id": "CON-001",
+      "status": "insufficient_evidence",
+      "applicability": "applicable",
+      "reason": "该条仅用于演练条款覆盖，未设置人工预期。",
+      "suggestion": "人工审核时逐条补充结论和证据。",
+      "evidence": []
+    },
+    {
+      "requirement_id": "CON-002",
+      "status": "insufficient_evidence",
+      "applicability": "applicable",
+      "reason": "该条仅用于演练条款覆盖，未设置人工预期。",
+      "suggestion": "人工审核时逐条补充结论和证据。",
+      "evidence": []
+    },
+    {
+      "requirement_id": "CON-003",
+      "status": "insufficient_evidence",
+      "applicability": "applicable",
+      "reason": "该条仅用于演练条款覆盖，未设置人工预期。",
+      "suggestion": "人工审核时逐条补充结论和证据。",
+      "evidence": []
+    },
+    {
+      "requirement_id": "CON-004",
+      "status": "insufficient_evidence",
+      "applicability": "applicable",
+      "reason": "该条仅用于演练条款覆盖，未设置人工预期。",
+      "suggestion": "人工审核时逐条补充结论和证据。",
+      "evidence": []
+    },
+    {
+      "requirement_id": "DES-001",
+      "status": "satisfied",
+      "applicability": "applicable",
+      "reason": "改标题后仍有未实测说明和停泵验证办法。",
+      "suggestion": "",
+      "evidence": [
+        {
+          "block_id": "B0104"
+        },
+        {
+          "block_id": "B0106"
+        }
+      ]
+    },
+    {
+      "requirement_id": "FMT-01",
+      "status": "insufficient_evidence",
+      "applicability": "applicable",
+      "reason": "该条仅用于演练条款覆盖，未设置人工预期。",
+      "suggestion": "人工审核时逐条补充结论和证据。",
+      "evidence": []
+    },
+    {
+      "requirement_id": "FMT-02",
+      "status": "insufficient_evidence",
+      "applicability": "applicable",
+      "reason": "该条仅用于演练条款覆盖，未设置人工预期。",
+      "suggestion": "人工审核时逐条补充结论和证据。",
+      "evidence": []
+    }
+  ],
+  "context_trace": [
+    {
+      "direction": "requirements",
+      "observation": "项目目标、使用场景和需求边界",
+      "question": "样例是否提供可回查材料？",
+      "cross_check": "这项轨迹仅用于离线演练。",
+      "coverage": "not_applicable",
+      "sources": [],
+      "advice": ""
+    },
+    {
+      "direction": "interfaces",
+      "observation": "模块、数据和外部依赖的接口",
+      "question": "样例是否提供可回查材料？",
+      "cross_check": "这项轨迹仅用于离线演练。",
+      "coverage": "not_applicable",
+      "sources": [],
+      "advice": ""
+    },
+    {
+      "direction": "operating_conditions",
+      "observation": "使用环境、资源和实际运行条件",
+      "question": "样例是否提供可回查材料？",
+      "cross_check": "这项轨迹仅用于离线演练。",
+      "coverage": "not_applicable",
+      "sources": [],
+      "advice": ""
+    },
+    {
+      "direction": "failure_recovery",
+      "observation": "异常、降级和恢复",
+      "question": "样例是否提供可回查材料？",
+      "cross_check": "这项轨迹仅用于离线演练。",
+      "coverage": "not_applicable",
+      "sources": [],
+      "advice": ""
+    },
+    {
+      "direction": "verification",
+      "observation": "可验证性和证据缺口",
+      "question": "样例是否提供可回查材料？",
+      "cross_check": "这项轨迹仅用于离线演练。",
+      "coverage": "not_applicable",
+      "sources": [],
+      "advice": ""
+    }
+  ],
+  "stakeholder_trace": [
+    {
+      "role": "project_owner",
+      "selected": false,
+      "selection_reason": "离线演练只设置必需角色。",
+      "assessment": "",
+      "coverage": "not_selected",
+      "sources": [],
+      "advice": ""
+    },
+    {
+      "role": "end_user",
+      "selected": false,
+      "selection_reason": "离线演练只设置必需角色。",
+      "assessment": "",
+      "coverage": "not_selected",
+      "sources": [],
+      "advice": ""
+    },
+    {
+      "role": "system_architect",
+      "selected": true,
+      "selection_reason": "按阶段选择必需角色。",
+      "assessment": "离线演练核对指定原文位置。",
+      "coverage": "covered",
+      "sources": [
+        {
+          "block_id": "B0106"
+        }
+      ],
+      "advice": ""
+    },
+    {
+      "role": "hardware_engineer",
+      "selected": false,
+      "selection_reason": "离线演练只设置必需角色。",
+      "assessment": "",
+      "coverage": "not_selected",
+      "sources": [],
+      "advice": ""
+    },
+    {
+      "role": "software_engineer",
+      "selected": false,
+      "selection_reason": "离线演练只设置必需角色。",
+      "assessment": "",
+      "coverage": "not_selected",
+      "sources": [],
+      "advice": ""
+    },
+    {
+      "role": "test_engineer",
+      "selected": false,
+      "selection_reason": "离线演练只设置必需角色。",
+      "assessment": "",
+      "coverage": "not_selected",
+      "sources": [],
+      "advice": ""
+    },
+    {
+      "role": "manufacturing",
+      "selected": false,
+      "selection_reason": "离线演练只设置必需角色。",
+      "assessment": "",
+      "coverage": "not_selected",
+      "sources": [],
+      "advice": ""
+    },
+    {
+      "role": "maintenance",
+      "selected": false,
+      "selection_reason": "离线演练只设置必需角色。",
+      "assessment": "",
+      "coverage": "not_selected",
+      "sources": [],
+      "advice": ""
+    },
+    {
+      "role": "quality_reviewer",
+      "selected": false,
+      "selection_reason": "离线演练只设置必需角色。",
+      "assessment": "",
+      "coverage": "not_selected",
+      "sources": [],
+      "advice": ""
+    }
+  ],
+  "required_stakeholder_role": "system_architect",
+  "section_reviews": [
+    {
+      "section_id": "B0001",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0005",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0007",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0009",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0012",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0014",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0016",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0020",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0024",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0026",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0028",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0030",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0035",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0036",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0040",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0042",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0043",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0046",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0049",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0051",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0052",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0055",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0057",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0059",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0064",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0066",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0068",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0071",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0074",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0076",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0079",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0084",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0086",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0088",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0089",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0093",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0095",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0097",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0099",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0101",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0103",
+      "requirement_ids": [
+        "DES-001"
+      ],
+      "status": "hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0107",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0108",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0112",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0114",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0115",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0118",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0120",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0122",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0139",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0143",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0150",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0155",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    },
+    {
+      "section_id": "B0158",
+      "requirement_ids": [],
+      "status": "no_hit",
+      "reason": "按此固定答复中的证据位置记录。"
+    }
+  ],
+  "suppress": []
+}

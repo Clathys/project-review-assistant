@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>研发项目文件审查工作流 · Mermaid 流程图</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<style>
+  :root{
+    --bg:#f5f7fa; --card:#ffffff; --ink:#1f2937; --muted:#6b7280;
+    --line:#e5e7eb; --blue:#2563eb; --amber:#d97706; --green:#059669;
+    --red:#dc2626; --shadow:0 1px 3px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.04);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+       line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px 64px}
+  header{background:linear-gradient(135deg,#1e3a8a,#2563eb 55%,#3b82f6);color:#fff;
+         padding:38px 24px 32px;margin-bottom:26px}
+  header .inner{max-width:1180px;margin:0 auto}
+  header h1{margin:0 0 8px;font-size:27px;letter-spacing:.5px}
+  header p{margin:0;opacity:.9;font-size:14px}
+  header .meta{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+  header .chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+               padding:4px 12px;border-radius:999px;font-size:12px}
+  nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+  nav a{text-decoration:none;color:var(--blue);background:#fff;border:1px solid var(--line);
+        padding:8px 16px;border-radius:8px;font-size:14px;font-weight:600;transition:.15s}
+  nav a:hover{border-color:var(--blue);box-shadow:var(--shadow)}
+  section{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--blue);
+          border-radius:12px;padding:22px 26px 26px;margin-bottom:22px;box-shadow:var(--shadow)}
+  section.s2{border-left-color:var(--amber)}
+  section.s3{border-left-color:var(--green)}
+  section h2{margin:0 0 6px;font-size:20px}
+  section .sub{margin:0 0 18px;color:var(--muted);font-size:13.5px}
+  .chart{background:#fbfcfe;border:1px dashed var(--line);border-radius:10px;padding:16px 8px;
+         overflow-x:auto;text-align:center}
+  .mermaid{font-size:14px}
+  .points{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+  .points li{background:#f8fafc;border:1px solid var(--line);border-radius:8px;
+             padding:9px 13px;font-size:13.5px;color:#374151}
+  .points li b{color:var(--ink)}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:5px;
+       margin-right:7px;vertical-align:1px}
+  .t-blue{background:#dbeafe;color:#1d4ed8}
+  .t-amber{background:#fef3c7;color:#b45309}
+  .t-green{background:#d1fae5;color:#047857}
+  .t-red{background:#fee2e2;color:#b91c1c}
+  details{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+  summary{cursor:pointer;color:var(--muted);font-size:13px;user-select:none}
+  summary:hover{color:var(--blue)}
+  pre{background:#0f172a;color:#e2e8f0;border-radius:8px;padding:16px;overflow-x:auto;
+      font-size:12.5px;line-height:1.55;margin:12px 0 0}
+  footer{color:var(--muted);font-size:12.5px;text-align:center;padding:10px 0 0}
+  .warn{display:none;background:#fef3c7;border:1px solid #fcd34d;color:#92400e;
+        padding:12px 16px;border-radius:8px;font-size:13px;margin-bottom:20px}
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <h1>研发项目文件审查工作流</h1>
+    <p>project-review-assistant · 当前执行流程总览（两遍式 + 两个生成型环节 + 三门禁）</p>
+    <div class="meta">
+      <span class="chip">载体轴 × 义务轴</span>
+      <span class="chip">两遍式审查</span>
+      <span class="chip">P-CONTEXT + 干系人盘查</span>
+      <span class="chip">三门禁</span>
+      <span class="chip">Word + HTML 双载体</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="warn" id="warn">流程图渲染引擎未能加载（需联网加载 Mermaid）。可展开每张图下方的“查看 Mermaid 源码”查看定义，或在联网环境下刷新。</div>
+
+  <nav>
+    <a href="#s1">① 总流程</a>
+    <a href="#s2">② 两遍式审查</a>
+    <a href="#s3">③ 门禁与呈现规则</a>
+  </nav>
+
+  <section id="s1">
+    <h2>① 端到端总流程</h2>
+    <p class="sub">从用户提交文件到项目库归档。老式 .doc 需先经编辑器通道转换；收件阶段的缺件询问是硬性前置。</p>
+    <div class="chart">
+<pre class="mermaid">
+flowchart TD
+    U["用户提交文件路径"] --> FMT{"文件格式"}
+    FMT -->|"老式 .doc"| E1["编辑器 SDK 导出 HTML<br/>html_to_docjson 转 doc.json"]
+    FMT -->|"标准 .docx"| E2["docparse.py 直接解析<br/>产出 doc.json"]
+    E1 --> IN
+    E2 --> IN
+    IN["project_flow.py intake 收件"] --> IN1["classify.py 类型识别<br/>置信度低于 0.8 先询问确认"]
+    IN1 --> IN2["项目匹配或新建<br/>建目录并归档源文件"]
+    IN2 --> IN3{"链路完整性<br/>missing_predecessors 非空?"}
+    IN3 -->|"是"| IN4["停下询问缺件<br/>得到答复后再决定是否开审"]
+    IN3 -->|"否 / 仅 pending"| AX["双轴分类<br/>载体轴:文件类型 × 义务轴:项目类型与阶段"]
+    AX --> P2["两遍式审查 → 见图 2"]
+    P2 --> GEN["通用审查<br/>逻辑链 / 逐项矩阵 / 逐节检查点"]
+    GEN --> PC["P-CONTEXT 特质审查<br/>抽取→构造问题→现场查阅→回查→候选"]
+    GEN --> SH["干系人盘查<br/>选任九职→固定追问→标覆盖→候选"]
+    PC --> FD["findings.json 汇总<br/>问题 / 逐节 / 印象 / 两类提示"]
+    SH --> FD
+    FD --> GATE["三道门禁 → 见图 3"]
+    GATE --> REP["build_report.py<br/>Word + HTML 双载体"]
+    REP --> FIN["project_flow.py finalize<br/>回填状态 / 归档报告 / 重建工作台"]
+</pre>
+    </div>
+    <ul class="points">
+      <li><span class="tag t-blue">铁律</span><b>先判项目类型 × 阶段，再找对照，再找具体审查内容</b>；义务轴决定审什么，载体轴只选模板基准。</li>
+      <li><span class="tag t-red">必停</span>先制文件缺失（missing_predecessors 非空）时必须列出缺件询问用户，不得直接开审；pending 只提示不阻断。</li>
+      <li><span class="tag t-amber">隔离</span>两个生成型环节的提示与问题清单计数隔离，不计缺陷、不换算严重度、待用户判断。</li>
+    </ul>
+    <details><summary>查看 Mermaid 源码</summary>
+<pre>flowchart TD
+    U["用户提交文件路径"] --> FMT{"文件格式"}
+    FMT -->|"老式 .doc"| E1["编辑器 SDK 导出 HTML<br/>html_to_docjson 转 doc.json"]
+    FMT -->|"标准 .docx"| E2["docparse.py 直接解析<br/>产出 doc.json"]
+    E1 --> IN
+    E2 --> IN
+    IN["project_flow.py intake 收件"] --> IN1["classify.py 类型识别<br/>置信度低于 0.8 先询问确认"]
+    IN1 --> IN2["项目匹配或新建<br/>建目录并归档源文件"]
+    IN2 --> IN3{"链路完整性<br/>missing_predecessors 非空?"}
+    IN3 -->|"是"| IN4["停下询问缺件<br/>得到答复后再决定是否开审"]
+    IN3 -->|"否 / 仅 pending"| AX["双轴分类<br/>载体轴:文件类型 × 义务轴:项目类型与阶段"]
+    AX --> P2["两遍式审查 → 见图 2"]
+    P2 --> GEN["通用审查<br/>逻辑链 / 逐项矩阵 / 逐节检查点"]
+    GEN --> PC["P-CONTEXT 特质审查<br/>抽取→构造问题→现场查阅→回查→候选"]
+    GEN --> SH["干系人盘查<br/>选任九职→固定追问→标覆盖→候选"]
+    PC --> FD["findings.json 汇总<br/>问题 / 逐节 / 印象 / 两类提示"]
+    SH --> FD
+    FD --> GATE["三道门禁 → 见图 3"]
+    GATE --> REP["build_report.py<br/>Word + HTML 双载体"]
+    REP --> FIN["project_flow.py finalize<br/>回填状态 / 归档报告 / 重建工作台"]</pre>
+    </details>
+  </section>
+
+  <section id="s2" class="s2">
+    <h2>② 两遍式审查（推荐流程）</h2>
+    <p class="sub">第一遍只铺事实、不产任何缺陷；模型通读阶段判定包人工定项目类型与阶段；第二遍按认领范围加载骨架与检查点。</p>
+    <div class="chart">
+<pre class="mermaid">
+flowchart TD
+    P1["第一遍: stage_probe.py"] --> P1O["stage_pack.md 阶段判定包<br/>doc.json / meta / slice_map / claim_index<br/>stage_profile.template.json"]
+    P1O --> P2["模型通读 stage_pack<br/>判 project_kind × stage<br/>依据绑段落号, 看结论落点"]
+    P2 --> P3["写 stage_profile.json<br/>scope 从对照速查表复制"]
+    P3 --> P4["第二遍: run_review.py --stage-profile"]
+    P4 --> P5["scope_filter.py<br/>按 out_of_scope 剔除越界义务<br/>产出 scope_filter.json 留痕"]
+    P5 --> P6["pack.md 审查包<br/>逻辑链 / 逐节检查 / 逐项矩阵"]
+    P5 --> P7["context_trace.template.md<br/>P-CONTEXT 五步脚手架"]
+    P5 --> P8["stakeholder_trace.template.md<br/>干系人四步脚手架"]
+    P7 --> PC["模型填两份轨迹<br/>现场查阅 + 逐角色追问"]
+    P8 --> PC
+    P6 --> JD["模型逐节判定<br/>写 findings.json"]
+    PC --> JD
+</pre>
+    </div>
+    <ul class="points">
+      <li><span class="tag t-amber">结论落点</span>“下一阶段计划”判阶段性总结；“具备结项条件／验收交付”判结题；基础版／升级版是配置分层，不是研发阶段迭代。</li>
+      <li><span class="tag t-blue">越界裁剪</span>out_of_scope 与职责包越界清单里的义务缺失不算缺陷，不得以缺项出题；conditional 项保留供模型按口径判。</li>
+      <li><span class="tag t-green">无记忆复核</span>重复审查或复核时开全新上下文，只传技能路径、文件路径、脚本产物路径，不传上一轮 findings 与报告。</li>
+    </ul>
+    <details><summary>查看 Mermaid 源码</summary>
+<pre>flowchart TD
+    P1["第一遍: stage_probe.py"] --> P1O["stage_pack.md 阶段判定包<br/>doc.json / meta / slice_map / claim_index<br/>stage_profile.template.json"]
+    P1O --> P2["模型通读 stage_pack<br/>判 project_kind × stage<br/>依据绑段落号, 看结论落点"]
+    P2 --> P3["写 stage_profile.json<br/>scope 从对照速查表复制"]
+    P3 --> P4["第二遍: run_review.py --stage-profile"]
+    P4 --> P5["scope_filter.py<br/>按 out_of_scope 剔除越界义务<br/>产出 scope_filter.json 留痕"]
+    P5 --> P6["pack.md 审查包<br/>逻辑链 / 逐节检查 / 逐项矩阵"]
+    P5 --> P7["context_trace.template.md<br/>P-CONTEXT 五步脚手架"]
+    P5 --> P8["stakeholder_trace.template.md<br/>干系人四步脚手架"]
+    P7 --> PC["模型填两份轨迹<br/>现场查阅 + 逐角色追问"]
+    P8 --> PC
+    P6 --> JD["模型逐节判定<br/>写 findings.json"]
+    PC --> JD</pre>
+    </details>
+  </section>
+
+  <section id="s3" class="s3">
+    <h2>③ 三道门禁与呈现规则</h2>
+    <p class="sub">门禁失败即拒绝出报告。呈现规则只作用于渲染层，不改动审查判定、问题条目与计数。</p>
+    <div class="chart">
+<pre class="mermaid">
+flowchart TD
+    F["findings.json"] --> G1{"context_gate<br/>轨迹五步 / 查阅来源 / coverage"}
+    G1 -->|"通过"| G2{"stakeholder_gate<br/>九职四步 / 角色选任"}
+    G2 -->|"通过"| G3{"execution_gate<br/>E1 节覆盖 / E2 命中无 / E3 suppress<br/>E4 P-CONTEXT 穷举 / E5 角色覆盖"}
+    G3 -->|"通过"| B["build_report.py"]
+    B --> V1["证据章节定位<br/>（章节·主题）不用行号"]
+    B --> V2["同类去重 dedup<br/>drop 不渲染 / keep 标注合并"]
+    B --> V3["总体评价产品视角<br/>产品画像→短板→推断提示"]
+    B --> V4["机判 FMT 去重<br/>问题项建议栏不空"]
+    V1 --> O["Word 归档件 + HTML 阅读件"]
+    V2 --> O
+    V3 --> O
+    V4 --> O
+    G1 -->|"拦截"| X["拒绝出报告 · 返回补正"]
+    G2 -->|"拦截"| X
+    G3 -->|"拦截"| X
+</pre>
+    </div>
+    <ul class="points">
+      <li><span class="tag t-green">保护字段</span>context_risks 与 stakeholder_reviews 是受保护字段，重组 findings 时先读再局部改，禁止整体覆盖或清空。</li>
+      <li><span class="tag t-blue">E1–E5</span>逐节覆盖 / 命中无消费 / suppress 仅收 FMT-xx / P-CONTEXT 五类方向穷举 / 上场角色在 Step2 与 Step3 均留痕。</li>
+      <li><span class="tag t-red">呈现层</span>证据定位用原文章节而非审查包行号；与问题清单同类或被合并的提示按 dedup 标记过滤，原始条目留痕供追溯。</li>
+    </ul>
+    <details><summary>查看 Mermaid 源码</summary>
+<pre>flowchart TD
+    F["findings.json"] --> G1{"context_gate<br/>轨迹五步 / 查阅来源 / coverage"}
+    G1 -->|"通过"| G2{"stakeholder_gate<br/>九职四步 / 角色选任"}
+    G2 -->|"通过"| G3{"execution_gate<br/>E1 节覆盖 / E2 命中无 / E3 suppress<br/>E4 P-CONTEXT 穷举 / E5 角色覆盖"}
+    G3 -->|"通过"| B["build_report.py"]
+    B --> V1["证据章节定位<br/>（章节·主题）不用行号"]
+    B --> V2["同类去重 dedup<br/>drop 不渲染 / keep 标注合并"]
+    B --> V3["总体评价产品视角<br/>产品画像→短板→推断提示"]
+    B --> V4["机判 FMT 去重<br/>问题项建议栏不空"]
+    V1 --> O["Word 归档件 + HTML 阅读件"]
+    V2 --> O
+    V3 --> O
+    V4 --> O
+    G1 -->|"拦截"| X["拒绝出报告 · 返回补正"]
+    G2 -->|"拦截"| X
+    G3 -->|"拦截"| X</pre>
+    </details>
+  </section>
+
+  <footer>依据 project-review-assistant / SKILL.md 当前版本整理 · 生成时间 2026-12-03</footer>
+</div>
+
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'neutral',
+    securityLevel: 'loose',
+    flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis', nodeSpacing: 42, rankSpacing: 56 },
+    themeVariables: {
+      fontFamily: '"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif',
+      fontSize: '14px',
+      primaryColor: '#eff6ff',
+      primaryBorderColor: '#93c5fd',
+      primaryTextColor: '#1e3a8a',
+      lineColor: '#64748b',
+      secondaryColor: '#fffbeb',
+      tertiaryColor: '#f0fdf4'
+    }
+  });
+  setTimeout(function(){
+    var pending = document.querySelectorAll('.chart .mermaid:not(.mermaid-done)');
+    var unrendered = Array.prototype.filter.call(pending, function(e){ return !e.querySelector('svg'); });
+    if(unrendered.length){ document.getElementById('warn').style.display='block'; }
+  }, 6000);
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+    "schema_version": "1.0",
+    "project_id": "sp-001",
+    "document_id": "test",
+    "source_name": "test.docx",
+    "source_sha256": "d5717a5bef5e08cb524b0c1b57759683fa4e7f424f7d97a55c5a3852571ea792",
+    "document_sha256": "915b893e8e77714c5633391784d2bfb137762421c067b2ec8454ac311e700fbd",
+    "document_type": {
+        "type": "design_report",
+        "label": "设计报告",
+        "source": "title",
+        "evidence": {
+            "block_id": "B0002",
+            "text": "基础版实物制作设计报告  V1.0  /  2026年12月10日"
+        },
+        "template_version": "0.1"
+    },
+    "required_predecessors": [],
+    "received_at": "2026-12-15T18:16:43.243067+00:00"
+}

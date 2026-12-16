@@ -1,0 +1,40 @@
+{
+    "source_file": "closure.docx",
+    "section_count": 3,
+    "passed": true,
+    "gates": {
+        "context_gate": {
+            "passed": true,
+            "errors": []
+        },
+        "stakeholder_gate": {
+            "passed": true,
+            "errors": []
+        },
+        "execution_gate": {
+            "passed": true,
+            "checks": {
+                "E1": {
+                    "passed": true,
+                    "errors": []
+                },
+                "E2": {
+                    "passed": true,
+                    "errors": []
+                },
+                "E3": {
+                    "passed": true,
+                    "errors": []
+                },
+                "E4": {
+                    "passed": true,
+                    "errors": []
+                },
+                "E5": {
+                    "passed": true,
+                    "errors": []
+                }
+            }
+        }
+    }
+}

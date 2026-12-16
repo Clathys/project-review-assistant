@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+
+# API secrets
+.env
+
+# Generated files
+output/
+
+# Vue build and browser verification
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/

@@ -1,0 +1,1179 @@
+{
+    "schema_version": "1.3",
+    "project": {
+        "project_kind": "embedded",
+        "stage": "integration_testing",
+        "source_file": "prototype-test.docx"
+    },
+    "standard_versions": {
+        "GENERAL": "0.1",
+        "EMBEDDED": "0.1",
+        "CONSISTENCY": "0.1"
+    },
+    "summary": {
+        "satisfied": 0,
+        "issue": 3,
+        "insufficient_evidence": 10,
+        "not_applicable": 3
+    },
+    "findings": [
+        {
+            "requirement_id": "GEN-001",
+            "applicability": "applicable",
+            "status": "insufficient_evidence",
+            "reason": "原文只有项目名称和样机联调记录，没有说明需要解决什么问题、预期实现哪些功能以及可验证的预期成果，无法判断项目目标是否明确。",
+            "suggestion": "补充项目需求说明或目标描述，明确问题背景、功能清单、性能指标和验收口径，并使其可量化验证。",
+            "evidence": [
+                {
+                    "block_id": "B0001",
+                    "heading_path": [],
+                    "quote": "SmartPlant 单盆样机"
+                },
+                {
+                    "block_id": "B0002",
+                    "heading_path": [],
+                    "quote": "样机测试报告 V1.0"
+                },
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                }
+            ]
+        },
+        {
+            "requirement_id": "GEN-002",
+            "applicability": "applicable",
+            "status": "insufficient_evidence",
+            "reason": "原文出现串口通信和 OLED 刷新记录，但没有总体设计方案、技术选型说明或系统架构说明，无法判断技术方案是否覆盖主要功能需求及选型是否合理。",
+            "suggestion": "补充总体设计方案、关键器件与通信方案选型依据以及系统架构说明，说明其如何支撑项目目标。",
+            "evidence": [
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                },
+                {
+                    "block_id": "B0005",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。"
+                }
+            ]
+        },
+        {
+            "requirement_id": "GEN-003",
+            "applicability": "applicable",
+            "status": "insufficient_evidence",
+            "reason": "原文未提供已确认的设计方案、源代码或开发记录，无法核对实际实现是否符合设计；OLED 刷新周期超过设计上限也没有偏差原因和影响说明。",
+            "suggestion": "补充受控设计文档、与设计对应的实现记录及偏差记录，对 OLED 刷新超限说明原因、影响和处理措施。",
+            "evidence": [
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                },
+                {
+                    "block_id": "B0005",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。"
+                }
+            ]
+        },
+        {
+            "requirement_id": "GEN-004",
+            "applicability": "applicable",
+            "status": "insufficient_evidence",
+            "reason": "原文仅记录串口收发和 OLED 观察结果，没有开发日志、问题记录或版本记录，无法追溯关键研发活动及问题处理过程。",
+            "suggestion": "补充样机联调开发日志、问题清单及处理状态、软件或样机版本记录，形成可追溯证据链。",
+            "evidence": [
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                },
+                {
+                    "block_id": "B0005",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。"
+                },
+                {
+                    "block_id": "B0006",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "本次为样机联调，低水位停泵尚未安排实测。"
+                }
+            ]
+        },
+        {
+            "requirement_id": "GEN-005",
+            "applicability": "applicable",
+            "status": "issue",
+            "reason": "原文给出了串口和 OLED 的联调观察，但没有对应的测试方案、测试记录表和结果判定依据；OLED 只写超过设计上限，未给出设计上限数值，串口“符合设计”也未给出对应设计要求，结果证据不足以支撑验证结论。",
+            "suggestion": "补充测试方案和逐项测试记录，写明测试条件、方法、设计指标、实测值及判定结果；对 OLED 给出设计上限并说明超限影响。",
+            "evidence": [
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                },
+                {
+                    "block_id": "B0005",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。"
+                }
+            ]
+        },
+        {
+            "requirement_id": "GEN-006",
+            "applicability": "applicable",
+            "status": "insufficient_evidence",
+            "reason": "原文只说明串口正常收发、OLED 刷新超限以及低水位停泵尚未实测，未说明当前集成测试阶段的阶段目标、已完成成果清单和剩余工作安排，无法判断成果与阶段目标的对应关系。",
+            "suggestion": "补充阶段目标与成果对照表，列明已完成测试、未完成项目及原因和计划完成时间。",
+            "evidence": [
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                },
+                {
+                    "block_id": "B0005",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。"
+                },
+                {
+                    "block_id": "B0006",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "本次为样机联调，低水位停泵尚未安排实测。"
+                }
+            ]
+        },
+        {
+            "requirement_id": "EMB-001",
+            "applicability": "applicable",
+            "status": "insufficient_evidence",
+            "reason": "原文未提供硬件原理图、器件选型说明或电源、时钟、复位及外围电路设计资料，无法判断硬件设计是否满足项目需求。",
+            "suggestion": "补充硬件原理图、主控及关键器件选型依据、电源/时钟/复位和外围电路设计说明，并注明与功能需求的对应关系。",
+            "evidence": [
+                {
+                    "block_id": "B0001",
+                    "heading_path": [],
+                    "quote": "SmartPlant 单盆样机"
+                },
+                {
+                    "block_id": "B0002",
+                    "heading_path": [],
+                    "quote": "样机测试报告 V1.0"
+                }
+            ]
+        },
+        {
+            "requirement_id": "EMB-002",
+            "applicability": "applicable",
+            "status": "insufficient_evidence",
+            "reason": "原文未给出引脚分配表、原理图连接信息、外设初始化代码或配置说明，无法核对 MCU 引脚分配、外设配置与实际硬件连接是否一致。",
+            "suggestion": "补充引脚分配表、原理图相关页、外设初始化代码与配置说明，并检查引脚冲突和资源重复使用情况。",
+            "evidence": [
+                {
+                    "block_id": "B0001",
+                    "heading_path": [],
+                    "quote": "SmartPlant 单盆样机"
+                },
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                }
+            ]
+        },
+        {
+            "requirement_id": "EMB-003",
+            "applicability": "applicable",
+            "status": "insufficient_evidence",
+            "reason": "原文未提供固件源代码、软件架构说明或程序流程图，无法判断固件模块划分、执行逻辑和模块调用关系是否合理。",
+            "suggestion": "补充固件源代码、软件架构说明和关键功能流程图，说明模块职责、调用关系及状态管理。",
+            "evidence": [
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                },
+                {
+                    "block_id": "B0005",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。"
+                },
+                {
+                    "block_id": "B0006",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "本次为样机联调，低水位停泵尚未安排实测。"
+                }
+            ]
+        },
+        {
+            "requirement_id": "EMB-004",
+            "applicability": "undetermined",
+            "status": "insufficient_evidence",
+            "reason": "原文只记录了串口与 OLED 的行为，未说明项目是否使用中断、定时任务或存在明确实时性与资源限制，无法判断适用条件是否触发，也未提供中断、定时器、存储资源或时序测试资料。",
+            "suggestion": "补充系统是否使用中断和定时任务的说明，以及定时器配置、RAM/Flash 使用量和时序测试记录，以判断条件是否成立及其满足情况。",
+            "evidence": [
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                },
+                {
+                    "block_id": "B0005",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。"
+                }
+            ]
+        },
+        {
+            "requirement_id": "EMB-005",
+            "applicability": "undetermined",
+            "status": "insufficient_evidence",
+            "reason": "原文提及低水位停泵尚未实测，但未说明该场景是否涉及控制风险或其他关键故障场景，也未给出通信异常、传感器异常处理设计，无法判断适用条件是否触发。",
+            "suggestion": "补充关键故障场景清单及通信失败、传感器异常、低水位等保护需求说明；如确认存在此类场景，再补充异常处理代码、故障处理设计及异常测试记录。",
+            "evidence": [
+                {
+                    "block_id": "B0006",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "本次为样机联调，低水位停泵尚未安排实测。"
+                }
+            ]
+        },
+        {
+            "requirement_id": "CON-001",
+            "applicability": "not_applicable",
+            "status": "not_applicable",
+            "reason": "原文仅在各自位置陈述串口收发和 OLED 刷新周期，没有同一对象的同一指标在两个位置分别给出数值或规格，适用条件不成立。",
+            "suggestion": "",
+            "evidence": [
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                },
+                {
+                    "block_id": "B0005",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。"
+                }
+            ]
+        },
+        {
+            "requirement_id": "CON-002",
+            "applicability": "applicable",
+            "status": "issue",
+            "reason": "原文已给出串口“符合设计”和 OLED“超过设计上限”的达成判断，但没有列出对应设计指标、目标口径或可追溯的结果记录。OLED 仅给出实测最长刷新周期 2 秒，未给出设计上限，无法据此判断超出多少；串口也未给出设计要求和测试记录，结论证据支撑不足。",
+            "suggestion": "补充串口和 OLED 的设计指标、测试条件及原始记录，逐一对照实测值与判据作出明确结论；对 OLED 超限说明判定依据和整改安排。",
+            "evidence": [
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                },
+                {
+                    "block_id": "B0005",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。"
+                }
+            ]
+        },
+        {
+            "requirement_id": "CON-003",
+            "applicability": "not_applicable",
+            "status": "not_applicable",
+            "reason": "原文未列出同一活动或版本中具有先后关系的日期或时间，无法触发时间线一致性核对。",
+            "suggestion": "",
+            "evidence": [
+                {
+                    "block_id": "B0002",
+                    "heading_path": [],
+                    "quote": "样机测试报告 V1.0"
+                },
+                {
+                    "block_id": "B0006",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "本次为样机联调，低水位停泵尚未安排实测。"
+                }
+            ]
+        },
+        {
+            "requirement_id": "CON-004",
+            "applicability": "not_applicable",
+            "status": "not_applicable",
+            "reason": "原文标题为“SmartPlant 单盆样机”“样机测试报告 V1.0”“样机联调”和“范围说明”，均为普通名称或章节名，没有“已通过验证”“无故障运行”等明确事实判断，不构成标题与正文的事实矛盾核对条件。",
+            "suggestion": "",
+            "evidence": [
+                {
+                    "block_id": "B0001",
+                    "heading_path": [],
+                    "quote": "SmartPlant 单盆样机"
+                },
+                {
+                    "block_id": "B0003",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调"
+                },
+                {
+                    "block_id": "B0007",
+                    "heading_path": [
+                        "范围说明"
+                    ],
+                    "quote": "范围说明"
+                }
+            ]
+        },
+        {
+            "requirement_id": "FMT-07",
+            "applicability": "applicable",
+            "status": "issue",
+            "reason": "文档名称为样机测试报告，正文有样机联调记录，可定位到 SmartPlant 单盆样机及 V1.0 报告版本，并看到串口和 OLED 的结果；但没有测试记录或结果表，也未列出各项测试的记录位置，低水位停泵仅说明尚未实测，方法、条件和完整测试清单不可定位。",
+            "suggestion": "在报告中增加测试对象与版本说明、测试项目清单及对应记录位置，并使用测试记录/结果表列明测试方法、条件、实测结果和状态。",
+            "evidence": [
+                {
+                    "block_id": "B0002",
+                    "heading_path": [],
+                    "quote": "样机测试报告 V1.0"
+                },
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                },
+                {
+                    "block_id": "B0005",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。"
+                },
+                {
+                    "block_id": "B0006",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "本次为样机联调，低水位停泵尚未安排实测。"
+                }
+            ]
+        }
+    ],
+    "document_type": {
+        "type": "prototype_test_report",
+        "label": "样机测试报告",
+        "source": "title",
+        "evidence": {
+            "block_id": "B0002",
+            "text": "样机测试报告 V1.0"
+        },
+        "template_version": "0.1"
+    },
+    "advisory_catalog_version": "0.1",
+    "context_trace": [
+        {
+            "direction": "requirements",
+            "label": "项目目标、使用场景和需求边界",
+            "observation": "原文只给出“SmartPlant 单盆样机”和 V1.0 样机测试报告标题，并用“范围说明”笼统限定为当前样机联调范围，未展开使用场景、功能需求或预期成果。",
+            "question": "项目要解决什么问题、预期实现哪些功能，以及当前阶段的范围边界能否从原文定位？",
+            "cross_check": "回看标题和范围说明，只能确认文档对象是单盆样机，记录范围是当前样机联调；没有需求说明、目标描述或功能清单，B0008 的范围陈述也未列出具体边界。",
+            "sources": [
+                {
+                    "block_id": "B0001",
+                    "heading_path": [],
+                    "quote": "SmartPlant 单盆样机"
+                },
+                {
+                    "block_id": "B0002",
+                    "heading_path": [],
+                    "quote": "样机测试报告 V1.0"
+                },
+                {
+                    "block_id": "B0007",
+                    "heading_path": [
+                        "范围说明"
+                    ],
+                    "quote": "范围说明"
+                },
+                {
+                    "block_id": "B0008",
+                    "heading_path": [
+                        "范围说明"
+                    ],
+                    "quote": "本文件记录当前样机联调范围。"
+                }
+            ],
+            "coverage": "gap",
+            "advice": "建议补充当前集成测试阶段的样机目标、必须实现的功能清单、本轮联调范围和暂不覆盖的场景。"
+        },
+        {
+            "direction": "interfaces",
+            "label": "模块、数据和外部依赖的接口",
+            "observation": "原文出现串口监视器和 OLED 两个可观察接口，但没有模块划分、接口定义、数据格式、连接关系或外部依赖说明。",
+            "question": "串口和 OLED 分别连接哪些模块，接口参数、数据内容及模块边界是否可定位？",
+            "cross_check": "回看 B0004 只能得到串口按 115200 bit/s 正常收发；回看 B0005 只能得到 OLED 连续观察 10 次的刷新情况。原文未说明串口收发内容、协议、双方设备、OLED 与主控关系及其他接口。",
+            "sources": [
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                },
+                {
+                    "block_id": "B0005",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。"
+                }
+            ],
+            "coverage": "gap",
+            "advice": "建议补充联调接口表，列明串口与 OLED 的连接对象、引脚或链路、协议或数据格式、刷新/收发内容及外部依赖。"
+        },
+        {
+            "direction": "operating_conditions",
+            "label": "使用环境、资源和实际运行条件",
+            "observation": "原文记录了串口 115200 bit/s 和 OLED 连续观察 10 次的实际联调条件，也写明低水位停泵尚未实测；但没有环境、供电、负载、资源或运行边界说明。",
+            "question": "当前联调是在什么供电、负载、环境及运行条件下进行的，是否存在尚未覆盖的关键运行条件？",
+            "cross_check": "回看原文可确认串口速率、OLED 观察次数和低水位停泵未实测这三项信息；未给出供电方式、环境条件、泵或传感器负载、持续运行时长等，无法判断结果是否受特定条件限制。",
+            "sources": [
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                },
+                {
+                    "block_id": "B0005",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。"
+                },
+                {
+                    "block_id": "B0006",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "本次为样机联调，低水位停泵尚未安排实测。"
+                }
+            ],
+            "coverage": "gap",
+            "advice": "建议补充本轮联调的供电条件、泵和传感器状态、环境条件、持续时间，以及低水位停泵等未覆盖运行条件的安排。"
+        },
+        {
+            "direction": "failure_recovery",
+            "label": "异常、降级和恢复",
+            "observation": "原文只提到低水位停泵尚未实测，未描述低水位触发后的停泵动作、通信失败、传感器异常或恢复流程。",
+            "question": "出现低水位、通信异常或传感器异常时，样机如何识别、保护、降级或恢复，是否有相应验证安排？",
+            "cross_check": "回看 B0004 仅陈述串口正常收发，未说明失败处理；回看 B0006 仅确认低水位停泵尚未实测，没有给出保护阈值、动作和恢复条件，也没有其他异常处理资料。",
+            "sources": [
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                },
+                {
+                    "block_id": "B0006",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "本次为样机联调，低水位停泵尚未安排实测。"
+                }
+            ],
+            "coverage": "gap",
+            "advice": "建议补充低水位停泵及通信、传感器异常的触发条件、保护动作、恢复方式和后续异常测试安排。"
+        },
+        {
+            "direction": "verification",
+            "label": "可验证性和证据缺口",
+            "observation": "原文给出串口正常收发和 OLED 最长刷新周期两项观察结果，但缺少测试记录位置、设计判据和可复现步骤；低水位停泵仅标明未实测。",
+            "question": "现有联调观察能否对应到明确的测试方法、判据和记录，并支撑“符合设计”及“超过设计上限”的结论？",
+            "cross_check": "回看 B0004 可见“符合设计”，但没有串口设计要求、测试步骤或原始记录；回看 B0005 可见最长 2 秒和“超过设计上限”，但没有设计上限数值及记录位置；回看 B0006 可确认低水位停泵尚未实测。现有文本不足以复现或判定通过。",
+            "sources": [
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                },
+                {
+                    "block_id": "B0005",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。"
+                },
+                {
+                    "block_id": "B0006",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "本次为样机联调，低水位停泵尚未安排实测。"
+                }
+            ],
+            "coverage": "gap",
+            "advice": "建议为每项联调结果补充测试步骤、设计判据、原始记录位置和通过条件，并明确 OLED 设计上限及低水位停泵后续验证计划。"
+        }
+    ],
+    "stakeholder_trace": [
+        {
+            "role": "project_owner",
+            "label": "项目负责人",
+            "selected": true,
+            "selection_reason": "当前处于集成测试阶段，需要确认阶段范围、已完成成果和交接责任是否能在报告中定位。",
+            "question": "当前范围、阶段目标和交接责任是否能在文档中定位？",
+            "assessment": "原文可定位项目名称为 SmartPlant 单盆样机、报告版本为 V1.0，并说明记录当前样机联调范围；但未列出阶段目标、已完成成果清单、剩余工作安排及交接责任，无法据此确认项目负责人需要掌握的进度边界。",
+            "sources": [
+                {
+                    "block_id": "B0001",
+                    "heading_path": [],
+                    "quote": "SmartPlant 单盆样机"
+                },
+                {
+                    "block_id": "B0002",
+                    "heading_path": [],
+                    "quote": "样机测试报告 V1.0"
+                },
+                {
+                    "block_id": "B0006",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "本次为样机联调，低水位停泵尚未安排实测。"
+                },
+                {
+                    "block_id": "B0008",
+                    "heading_path": [
+                        "范围说明"
+                    ],
+                    "quote": "本文件记录当前样机联调范围。"
+                }
+            ],
+            "coverage": "gap",
+            "advice": "建议补充当前集成测试阶段的目标、已完成与未完成事项、下一阶段门禁及责任人。"
+        },
+        {
+            "role": "end_user",
+            "label": "使用者",
+            "selected": false,
+            "selection_reason": "本阶段文档是内部样机联调记录，原文没有面向最终用户的操作说明或使用流程，使用者不是本轮报告的直接交接对象。",
+            "question": "能否从文档知道如何操作、理解反馈，以及遇到异常时该做什么？",
+            "assessment": "",
+            "sources": [],
+            "coverage": "not_selected",
+            "advice": ""
+        },
+        {
+            "role": "system_architect",
+            "label": "系统设计人员",
+            "selected": true,
+            "selection_reason": "集成测试阶段需要核对样机模块边界、接口和关键依赖，以判断联调记录是否具备系统层面可追溯性。",
+            "question": "能否定位模块边界、各模块之间的接口和关键依赖？",
+            "assessment": "原文只指向串口和 OLED 两个可观察对象，没有模块划分、模块间接口、系统框图或关键依赖说明，无法定位系统架构边界。",
+            "sources": [
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                },
+                {
+                    "block_id": "B0005",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。"
+                }
+            ],
+            "coverage": "gap",
+            "advice": "建议补充样机系统框图、模块边界、串口和 OLED 的连接关系及关键依赖清单。"
+        },
+        {
+            "role": "hardware_engineer",
+            "label": "硬件开发人员",
+            "selected": true,
+            "selection_reason": "样机联调涉及串口和 OLED 硬件链路，硬件开发人员需要从报告中定位接口、供电和装配核对信息。",
+            "question": "能否定位硬件选型、接口、供电和装配约束？",
+            "assessment": "原文没有硬件选型、原理图、引脚分配、供电或装配约束；仅能确认串口使用 115200 bit/s，无法据此核对硬件连接和供电条件。",
+            "sources": [
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                },
+                {
+                    "block_id": "B0005",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。"
+                }
+            ],
+            "coverage": "gap",
+            "advice": "建议补充样机硬件清单、串口与 OLED 接口连接、供电条件和装配或接线核对项。"
+        },
+        {
+            "role": "software_engineer",
+            "label": "软件开发人员",
+            "selected": true,
+            "selection_reason": "集成测试阶段需要从联调结果定位软件接口、状态转换和异常处理路径，以判断后续修正依据。",
+            "question": "能否定位软件接口、状态转换和异常处理路径？",
+            "assessment": "原文只记录串口收发和 OLED 刷新观察，没有软件接口、状态转换、刷新逻辑或异常处理路径，无法定位软件实现和问题所在。",
+            "sources": [
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                },
+                {
+                    "block_id": "B0005",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。"
+                },
+                {
+                    "block_id": "B0006",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "本次为样机联调，低水位停泵尚未安排实测。"
+                }
+            ],
+            "coverage": "gap",
+            "advice": "建议补充串口收发处理、OLED 刷新状态或任务，以及低水位停泵和通信异常相关软件路径。"
+        },
+        {
+            "role": "test_engineer",
+            "label": "测试人员",
+            "selected": true,
+            "selection_reason": "报告处于样机联调阶段，测试人员需要把结果转成可复现步骤和通过条件，是当前文档的核心使用角色。",
+            "question": "能否把关键需求转成可复现的验证步骤和可观察的通过条件？",
+            "assessment": "原文给出串口正常收发、OLED 连续观察 10 次且最长刷新周期 2 秒，以及低水位停泵尚未实测；但没有测试步骤、设计判据、原始记录位置和可观察的通过条件，无法据此复现或判定测试，也不能核对“符合设计”和“超过设计上限”的结论依据。",
+            "sources": [
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                },
+                {
+                    "block_id": "B0005",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。"
+                },
+                {
+                    "block_id": "B0006",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "本次为样机联调，低水位停泵尚未安排实测。"
+                }
+            ],
+            "coverage": "gap",
+            "advice": "建议为串口、OLED 和低水位停泵分别补充测试步骤、输入条件、设计判据、观察点、记录位置和通过条件。"
+        },
+        {
+            "role": "manufacturing",
+            "label": "采购和制作人员",
+            "selected": false,
+            "selection_reason": "当前文档是集成测试记录，原文未涉及采购规格、替换条件或制作前核对资料，制作角色不由本轮报告直接接手。",
+            "question": "能否定位采购规格、允许替换的条件和实际制作前要核对的资料？",
+            "assessment": "",
+            "sources": [],
+            "coverage": "not_selected",
+            "advice": ""
+        },
+        {
+            "role": "maintenance",
+            "label": "维护人员",
+            "selected": true,
+            "selection_reason": "报告提到低水位停泵尚未实测和 OLED 刷新超限，需要通过联调记录判断后续故障诊断与恢复信息是否已形成。",
+            "question": "能否定位故障诊断、调整和恢复所需的信息？",
+            "assessment": "原文只说明低水位停泵尚未实测，没有故障判据、诊断步骤、调整方法或恢复流程；OLED 超限也没有原因和处置信息，维护人员无法据本报告定位故障处理。",
+            "sources": [
+                {
+                    "block_id": "B0005",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。"
+                },
+                {
+                    "block_id": "B0006",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "本次为样机联调，低水位停泵尚未安排实测。"
+                }
+            ],
+            "coverage": "gap",
+            "advice": "建议补充低水位、刷新异常等状态的诊断观察点、处置步骤、恢复条件和需保留的日志或记录。"
+        },
+        {
+            "role": "quality_reviewer",
+            "label": "质量复核人员",
+            "selected": true,
+            "selection_reason": "质量复核需要追溯版本、验证记录和待确认事项，本报告当前缺少测试证据和异常结论依据。",
+            "question": "能否从文档追溯版本、验证记录以及尚待确认的事项？",
+            "assessment": "原文可定位报告名称和 V1.0 版本，并指出低水位停泵尚未实测；但没有修订记录、测试原始记录、判据或待确认事项清单，无法完成质量追溯。",
+            "sources": [
+                {
+                    "block_id": "B0002",
+                    "heading_path": [],
+                    "quote": "样机测试报告 V1.0"
+                },
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                },
+                {
+                    "block_id": "B0006",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "本次为样机联调，低水位停泵尚未安排实测。"
+                }
+            ],
+            "coverage": "gap",
+            "advice": "建议补充版本与修订记录、测试记录索引、未完成验证事项及待确认问题清单。"
+        }
+    ],
+    "context_risks": [
+        {
+            "direction": "requirements",
+            "label": "项目目标、使用场景和需求边界",
+            "question": "项目要解决什么问题、预期实现哪些功能，以及当前阶段的范围边界能否从原文定位？",
+            "advice": "建议补充当前集成测试阶段的样机目标、必须实现的功能清单、本轮联调范围和暂不覆盖的场景。",
+            "sources": [
+                {
+                    "block_id": "B0001",
+                    "heading_path": [],
+                    "quote": "SmartPlant 单盆样机"
+                },
+                {
+                    "block_id": "B0002",
+                    "heading_path": [],
+                    "quote": "样机测试报告 V1.0"
+                },
+                {
+                    "block_id": "B0007",
+                    "heading_path": [
+                        "范围说明"
+                    ],
+                    "quote": "范围说明"
+                },
+                {
+                    "block_id": "B0008",
+                    "heading_path": [
+                        "范围说明"
+                    ],
+                    "quote": "本文件记录当前样机联调范围。"
+                }
+            ]
+        },
+        {
+            "direction": "interfaces",
+            "label": "模块、数据和外部依赖的接口",
+            "question": "串口和 OLED 分别连接哪些模块，接口参数、数据内容及模块边界是否可定位？",
+            "advice": "建议补充联调接口表，列明串口与 OLED 的连接对象、引脚或链路、协议或数据格式、刷新/收发内容及外部依赖。",
+            "sources": [
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                },
+                {
+                    "block_id": "B0005",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。"
+                }
+            ]
+        },
+        {
+            "direction": "operating_conditions",
+            "label": "使用环境、资源和实际运行条件",
+            "question": "当前联调是在什么供电、负载、环境及运行条件下进行的，是否存在尚未覆盖的关键运行条件？",
+            "advice": "建议补充本轮联调的供电条件、泵和传感器状态、环境条件、持续时间，以及低水位停泵等未覆盖运行条件的安排。",
+            "sources": [
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                },
+                {
+                    "block_id": "B0005",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。"
+                },
+                {
+                    "block_id": "B0006",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "本次为样机联调，低水位停泵尚未安排实测。"
+                }
+            ]
+        },
+        {
+            "direction": "failure_recovery",
+            "label": "异常、降级和恢复",
+            "question": "出现低水位、通信异常或传感器异常时，样机如何识别、保护、降级或恢复，是否有相应验证安排？",
+            "advice": "建议补充低水位停泵及通信、传感器异常的触发条件、保护动作、恢复方式和后续异常测试安排。",
+            "sources": [
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                },
+                {
+                    "block_id": "B0006",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "本次为样机联调，低水位停泵尚未安排实测。"
+                }
+            ]
+        },
+        {
+            "direction": "verification",
+            "label": "可验证性和证据缺口",
+            "question": "现有联调观察能否对应到明确的测试方法、判据和记录，并支撑“符合设计”及“超过设计上限”的结论？",
+            "advice": "建议为每项联调结果补充测试步骤、设计判据、原始记录位置和通过条件，并明确 OLED 设计上限及低水位停泵后续验证计划。",
+            "sources": [
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                },
+                {
+                    "block_id": "B0005",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。"
+                },
+                {
+                    "block_id": "B0006",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "本次为样机联调，低水位停泵尚未安排实测。"
+                }
+            ]
+        }
+    ],
+    "stakeholder_reviews": [
+        {
+            "role": "project_owner",
+            "label": "项目负责人",
+            "question": "当前范围、阶段目标和交接责任是否能在文档中定位？",
+            "advice": "建议补充当前集成测试阶段的目标、已完成与未完成事项、下一阶段门禁及责任人。",
+            "sources": [
+                {
+                    "block_id": "B0001",
+                    "heading_path": [],
+                    "quote": "SmartPlant 单盆样机"
+                },
+                {
+                    "block_id": "B0002",
+                    "heading_path": [],
+                    "quote": "样机测试报告 V1.0"
+                },
+                {
+                    "block_id": "B0006",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "本次为样机联调，低水位停泵尚未安排实测。"
+                },
+                {
+                    "block_id": "B0008",
+                    "heading_path": [
+                        "范围说明"
+                    ],
+                    "quote": "本文件记录当前样机联调范围。"
+                }
+            ]
+        },
+        {
+            "role": "system_architect",
+            "label": "系统设计人员",
+            "question": "能否定位模块边界、各模块之间的接口和关键依赖？",
+            "advice": "建议补充样机系统框图、模块边界、串口和 OLED 的连接关系及关键依赖清单。",
+            "sources": [
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                },
+                {
+                    "block_id": "B0005",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。"
+                }
+            ]
+        },
+        {
+            "role": "hardware_engineer",
+            "label": "硬件开发人员",
+            "question": "能否定位硬件选型、接口、供电和装配约束？",
+            "advice": "建议补充样机硬件清单、串口与 OLED 接口连接、供电条件和装配或接线核对项。",
+            "sources": [
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                },
+                {
+                    "block_id": "B0005",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。"
+                }
+            ]
+        },
+        {
+            "role": "software_engineer",
+            "label": "软件开发人员",
+            "question": "能否定位软件接口、状态转换和异常处理路径？",
+            "advice": "建议补充串口收发处理、OLED 刷新状态或任务，以及低水位停泵和通信异常相关软件路径。",
+            "sources": [
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                },
+                {
+                    "block_id": "B0005",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。"
+                },
+                {
+                    "block_id": "B0006",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "本次为样机联调，低水位停泵尚未安排实测。"
+                }
+            ]
+        },
+        {
+            "role": "test_engineer",
+            "label": "测试人员",
+            "question": "能否把关键需求转成可复现的验证步骤和可观察的通过条件？",
+            "advice": "建议为串口、OLED 和低水位停泵分别补充测试步骤、输入条件、设计判据、观察点、记录位置和通过条件。",
+            "sources": [
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                },
+                {
+                    "block_id": "B0005",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。"
+                },
+                {
+                    "block_id": "B0006",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "本次为样机联调，低水位停泵尚未安排实测。"
+                }
+            ]
+        },
+        {
+            "role": "maintenance",
+            "label": "维护人员",
+            "question": "能否定位故障诊断、调整和恢复所需的信息？",
+            "advice": "建议补充低水位、刷新异常等状态的诊断观察点、处置步骤、恢复条件和需保留的日志或记录。",
+            "sources": [
+                {
+                    "block_id": "B0005",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。"
+                },
+                {
+                    "block_id": "B0006",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "本次为样机联调，低水位停泵尚未安排实测。"
+                }
+            ]
+        },
+        {
+            "role": "quality_reviewer",
+            "label": "质量复核人员",
+            "question": "能否从文档追溯版本、验证记录以及尚待确认的事项？",
+            "advice": "建议补充版本与修订记录、测试记录索引、未完成验证事项及待确认问题清单。",
+            "sources": [
+                {
+                    "block_id": "B0002",
+                    "heading_path": [],
+                    "quote": "样机测试报告 V1.0"
+                },
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                },
+                {
+                    "block_id": "B0006",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "本次为样机联调，低水位停泵尚未安排实测。"
+                }
+            ]
+        }
+    ],
+    "section_reviews": [
+        {
+            "section_id": "B0001",
+            "status": "hit",
+            "requirement_ids": [
+                "GEN-001",
+                "EMB-001",
+                "EMB-002",
+                "CON-003",
+                "CON-004",
+                "FMT-07"
+            ],
+            "reason": "开头标明样机名称“SmartPlant 单盆样机”，为测试对象定位提供依据。"
+        },
+        {
+            "section_id": "B0003",
+            "status": "hit",
+            "requirement_ids": [
+                "GEN-001",
+                "GEN-002",
+                "GEN-003",
+                "GEN-004",
+                "GEN-005",
+                "GEN-006",
+                "EMB-002",
+                "EMB-003",
+                "EMB-004",
+                "EMB-005",
+                "CON-001",
+                "CON-002",
+                "CON-003",
+                "CON-004",
+                "FMT-07"
+            ],
+            "reason": "“样机联调”章节记录串口收发、OLED刷新周期及低水位停泵未实测等联调情况。"
+        },
+        {
+            "section_id": "B0007",
+            "status": "hit",
+            "requirement_ids": [
+                "CON-004"
+            ],
+            "reason": "“范围说明”标题为普通章节名，正文仅说明文件记录当前样机联调范围。"
+        }
+    ],
+    "suppress": []
+}

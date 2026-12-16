@@ -1,0 +1,191 @@
+{
+    "kind": "closure",
+    "rows": [
+        {
+            "id": "D01",
+            "name": "串口波特率",
+            "target": "9600",
+            "unit": "bit/s",
+            "verification_stage": "样机联调",
+            "evidence": [
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "目标与验证"
+                    ],
+                    "quote": "串口波特率目标为 9600 bit/s。"
+                }
+            ],
+            "change_status": "documented",
+            "result_status": "supported",
+            "evidence_by_document": {
+                "design": [
+                    {
+                        "block_id": "B0004",
+                        "heading_path": [
+                            "样机联调"
+                        ],
+                        "quote": "串口监视器的目标波特率为 115200 bit/s，样机联调时验证。"
+                    }
+                ],
+                "test": [
+                    {
+                        "block_id": "B0004",
+                        "heading_path": [
+                            "样机联调"
+                        ],
+                        "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                    }
+                ],
+                "closure": [
+                    {
+                        "block_id": "B0004",
+                        "heading_path": [
+                            "目标与验证"
+                        ],
+                        "quote": "串口监视器实测按 115200 bit/s 正常收发。"
+                    }
+                ]
+            },
+            "change_evidence": [
+                {
+                    "block_id": "B0008",
+                    "heading_path": [
+                        "范围说明"
+                    ],
+                    "quote": "变更单 CR-01 已批准：为统一串口调试工具，波特率由 9600 调整为 115200 bit/s。"
+                }
+            ],
+            "test_item_id": "D01",
+            "reason": "CR-01 批准改为 115200，测试与结题值一致。"
+        },
+        {
+            "id": "D02",
+            "name": "OLED 刷新周期",
+            "target": "不超过 3",
+            "unit": "秒",
+            "verification_stage": "样机联调",
+            "evidence": [
+                {
+                    "block_id": "B0005",
+                    "heading_path": [
+                        "目标与验证"
+                    ],
+                    "quote": "OLED 状态刷新周期应不超过 3 秒。"
+                }
+            ],
+            "change_status": "unjustified",
+            "result_status": "contradicted",
+            "evidence_by_document": {
+                "design": [
+                    {
+                        "block_id": "B0005",
+                        "heading_path": [
+                            "样机联调"
+                        ],
+                        "quote": "OLED 的状态刷新周期应不超过 1 秒，样机联调时验证。"
+                    }
+                ],
+                "test": [
+                    {
+                        "block_id": "B0005",
+                        "heading_path": [
+                            "样机联调"
+                        ],
+                        "quote": "OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。"
+                    }
+                ],
+                "closure": [
+                    {
+                        "block_id": "B0005",
+                        "heading_path": [
+                            "目标与验证"
+                        ],
+                        "quote": "OLED 达成 1 秒刷新周期，验证通过。"
+                    }
+                ]
+            },
+            "change_evidence": [],
+            "test_item_id": "D02",
+            "reason": "3 秒改为 1 秒未见变更依据，实测最长 2 秒。"
+        },
+        {
+            "id": "D03",
+            "name": "低水位停泵",
+            "target": "2 秒内停泵",
+            "unit": "",
+            "verification_stage": "样机联调",
+            "evidence": [
+                {
+                    "block_id": "B0006",
+                    "heading_path": [
+                        "目标与验证"
+                    ],
+                    "quote": "低水位触发后应在 2 秒内停泵。"
+                }
+            ],
+            "change_status": "unchanged",
+            "result_status": "missing",
+            "evidence_by_document": {
+                "design": [
+                    {
+                        "block_id": "B0006",
+                        "heading_path": [
+                            "样机联调"
+                        ],
+                        "quote": "低水位触发后应在 2 秒内停泵，样机联调时验证。"
+                    }
+                ],
+                "test": [
+                    {
+                        "block_id": "B0006",
+                        "heading_path": [
+                            "样机联调"
+                        ],
+                        "quote": "本次为样机联调，低水位停泵尚未安排实测。"
+                    }
+                ],
+                "closure": [
+                    {
+                        "block_id": "B0006",
+                        "heading_path": [
+                            "目标与验证"
+                        ],
+                        "quote": "低水位停泵尚未取得实测证据。"
+                    }
+                ]
+            },
+            "change_evidence": [],
+            "test_item_id": "D03",
+            "reason": "保留 2 秒停泵目标，尚无实测。"
+        }
+    ],
+    "no_targets_reason": "",
+    "sources": {
+        "initiation": {
+            "document_id": "initiation",
+            "source_name": "initiation.docx",
+            "source_sha256": "c0a2f99895178bab818a1120154a86217c66a316c5266945523ad817536f664b",
+            "document_sha256": "3be983314468c875d814103f24ae033736741209c56a654d9e7ad126f38d13f4"
+        },
+        "test": {
+            "document_id": "test",
+            "source_name": "test.docx",
+            "source_sha256": "75c0c414783794545d53d275c15d1cecb1d23cb3869b445e8f32fc77a44cf9ec",
+            "document_sha256": "3258de13b4bb34f875fabd140d5f4b68f81251e283f6bce34f7fe31cbb1566c5",
+            "review_chain_sha256": "ad2acebcf6e0f8a8642fd94f89759f95183f77ce04ac1fad7167851db380b43c"
+        },
+        "design": {
+            "document_id": "design",
+            "source_name": "design.docx",
+            "source_sha256": "65df46a84ad1fdd28a991885b7fbefbab2b6d3fc9cf34b0f283e61a9d01692cb",
+            "document_sha256": "472142b3dc02852c3ef8761800f890e01d5e75df162d2f81a27646d33d81e3fc"
+        },
+        "closure": {
+            "document_id": "closure",
+            "source_name": "closure.docx",
+            "source_sha256": "d95407151a02af8703abff174626a5d8aa57f317a4378ea22469c325c6831e7e",
+            "document_sha256": "0ddd42cc00b62874dcd2509af8375d1d02ddefedb4fb6a0a7e2160dde4a213b5"
+        }
+    }
+}

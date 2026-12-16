@@ -1,0 +1,20 @@
+{
+    "schema_version": "1.0",
+    "project_id": "smart-plant",
+    "document_id": "design-v1",
+    "source_name": "design.docx",
+    "source_sha256": "243265b8c6f8420be9f8af5f4febc86bd51b0dc812344c31d4033489504a41be",
+    "document_sha256": "7fcc6bda76fbee9c8155c8495e0189c983e6105c9cfad6f777dd4c2392bb4ece",
+    "document_type": {
+        "type": "design_report",
+        "label": "设计报告",
+        "source": "title",
+        "evidence": {
+            "block_id": "B0002",
+            "text": "设计报告 V1.0"
+        },
+        "template_version": "0.1"
+    },
+    "required_predecessors": [],
+    "received_at": "2026-12-15T12:15:29.363457+00:00"
+}

@@ -1,0 +1,10 @@
+{
+    "archived_at": "2026-12-15T18:16:43.710677+00:00",
+    "project_id": "sp-001",
+    "document_id": "test",
+    "source_sha256": "d5717a5bef5e08cb524b0c1b57759683fa4e7f424f7d97a55c5a3852571ea792",
+    "reports": {
+        "review-report.docx": "582ec62701f8b439912734de2948ef264403cb71776a3111af489a0779a754e6",
+        "review-report.html": "9f3ee316247a24f9563dab2511543f05fe02ec7907a51b659d7bd6a5724973a0"
+    }
+}

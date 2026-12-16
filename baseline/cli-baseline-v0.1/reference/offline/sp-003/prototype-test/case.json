@@ -1,0 +1,22 @@
+{
+    "schema_version": "1.0",
+    "project_id": "sp-003",
+    "document_id": "prototype-test",
+    "source_name": "prototype-test.docx",
+    "source_sha256": "6302db97992276f13af465f7450d2dcdb0c51f017299ff4447f70680ff29370f",
+    "document_sha256": "cf491ae98aa5ebeb2a89b0cac69e3c343da9c7a3dace6fcb4c19522a6543fdc8",
+    "document_type": {
+        "type": "prototype_test_report",
+        "label": "样机测试报告",
+        "source": "title",
+        "evidence": {
+            "block_id": "B0002",
+            "text": "样机测试报告 V1.0"
+        },
+        "template_version": "0.1"
+    },
+    "required_predecessors": [
+        "design_report"
+    ],
+    "received_at": "2026-12-15T18:16:45.895649+00:00"
+}

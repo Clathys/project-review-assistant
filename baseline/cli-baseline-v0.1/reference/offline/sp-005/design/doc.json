@@ -1,0 +1,93 @@
+{
+    "schema_version": "1.0",
+    "metadata": {
+        "file_name": "design.docx",
+        "file_type": "docx",
+        "parsed_at": "2026-12-15T18:16:50.492645+00:00",
+        "block_count": 7
+    },
+    "blocks": [
+        {
+            "type": "paragraph",
+            "block_index": 0,
+            "style": "Title",
+            "text": "SmartPlant 调试装置",
+            "block_id": "B0001",
+            "heading_path": []
+        },
+        {
+            "type": "paragraph",
+            "block_index": 1,
+            "style": "Normal",
+            "text": "设计报告 V1.0",
+            "block_id": "B0002",
+            "heading_path": []
+        },
+        {
+            "type": "paragraph",
+            "block_index": 2,
+            "style": "Heading 1",
+            "text": "供电接口",
+            "block_id": "B0003",
+            "heading_path": [
+                "供电接口"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 3,
+            "style": "Normal",
+            "text": "单盆样机采用 USB 5 V 供电。",
+            "block_id": "B0004",
+            "heading_path": [
+                "供电接口"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 4,
+            "style": "Heading 3",
+            "text": "线材与接口",
+            "block_id": "B0005",
+            "heading_path": [
+                "供电接口",
+                "线材与接口"
+            ]
+        },
+        {
+            "type": "table",
+            "block_index": 5,
+            "rows": [
+                {
+                    "row_index": 0,
+                    "cells": [
+                        {
+                            "cell_index": 0,
+                            "text": "线材规格"
+                        },
+                        {
+                            "cell_index": 1,
+                            "text": "[TBD]"
+                        }
+                    ]
+                }
+            ],
+            "block_id": "B0006",
+            "heading_path": [
+                "供电接口",
+                "线材与接口"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 6,
+            "style": "Normal",
+            "text": "线长待补充，采购前共同确认。",
+            "block_id": "B0007",
+            "heading_path": [
+                "供电接口",
+                "线材与接口"
+            ]
+        }
+    ]
+}

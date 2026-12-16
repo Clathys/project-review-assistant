@@ -1,0 +1,87 @@
+{
+    "schema_version": "1.0",
+    "metadata": {
+        "file_name": "design.docx",
+        "file_type": "docx",
+        "parsed_at": "2026-12-15T18:16:45.712306+00:00",
+        "block_count": 8
+    },
+    "blocks": [
+        {
+            "type": "paragraph",
+            "block_index": 0,
+            "style": "Title",
+            "text": "SmartPlant 单盆样机",
+            "block_id": "B0001",
+            "heading_path": []
+        },
+        {
+            "type": "paragraph",
+            "block_index": 1,
+            "style": "Normal",
+            "text": "设计报告 V1.0",
+            "block_id": "B0002",
+            "heading_path": []
+        },
+        {
+            "type": "paragraph",
+            "block_index": 2,
+            "style": "Heading 1",
+            "text": "样机联调",
+            "block_id": "B0003",
+            "heading_path": [
+                "样机联调"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 3,
+            "style": "Normal",
+            "text": "串口监视器的目标波特率为 115200 bit/s，样机联调时验证。",
+            "block_id": "B0004",
+            "heading_path": [
+                "样机联调"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 4,
+            "style": "Normal",
+            "text": "OLED 的状态刷新周期应不超过 1 秒，样机联调时验证。",
+            "block_id": "B0005",
+            "heading_path": [
+                "样机联调"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 5,
+            "style": "Normal",
+            "text": "低水位触发后应在 2 秒内停泵，样机联调时验证。",
+            "block_id": "B0006",
+            "heading_path": [
+                "样机联调"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 6,
+            "style": "Heading 1",
+            "text": "范围说明",
+            "block_id": "B0007",
+            "heading_path": [
+                "范围说明"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 7,
+            "style": "Normal",
+            "text": "本文件记录当前样机联调范围。",
+            "block_id": "B0008",
+            "heading_path": [
+                "范围说明"
+            ]
+        }
+    ]
+}

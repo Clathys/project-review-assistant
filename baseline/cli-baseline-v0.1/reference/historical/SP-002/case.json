@@ -1,0 +1,20 @@
+{
+    "schema_version": "1.0",
+    "project_id": "smart-plant",
+    "document_id": "design-conflict",
+    "source_name": "design-conflict.docx",
+    "source_sha256": "3c23e4b78f6eedbc5720d1fea87765e7364118d580bb75b960a6a76ed55304ce",
+    "document_sha256": "8e140aeeec90e2f8070f9258636b019e9c84d06bc032bf284569ceac4034922b",
+    "document_type": {
+        "type": "design_report",
+        "label": "设计报告",
+        "source": "title",
+        "evidence": {
+            "block_id": "B0002",
+            "text": "基础版实物制作设计报告  V1.0  /  2026年12月10日"
+        },
+        "template_version": "0.1"
+    },
+    "required_predecessors": [],
+    "received_at": "2026-12-14T17:49:24.473312+00:00"
+}

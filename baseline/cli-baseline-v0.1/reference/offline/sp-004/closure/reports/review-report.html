@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>研发文档审查报告</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #172435; background: #f3f6f9; font: 16px/1.7 system-ui, "Microsoft YaHei", sans-serif; }
+main { max-width: 76ch; margin: 2rem auto; padding: clamp(1.2rem, 4vw, 3.2rem); background: #fff; overflow-wrap: anywhere; }
+h1, h2, h3 { line-height: 1.35; }
+h1 { margin: 0 0 .4rem; font-size: clamp(1.65rem, 5vw, 2.35rem); }
+h2 { margin: 2rem 0 .8rem; padding-bottom: .4rem; border-bottom: 1px solid #dbe3ec; }
+h3 { margin: 1.1rem 0 .5rem; }
+p { margin: .4rem 0; }
+p, blockquote { white-space: pre-wrap; }
+.subtitle { color: #274e6a; font-weight: 600; margin-bottom: .8rem; }
+.meta { color: #47576a; font-size: .92rem; }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: .8rem 0; text-align: left; }
+th, td { padding: .45rem .6rem; border-bottom: 1px solid #dbe3ec; }
+th { background: #eaf0f6; }
+blockquote { margin: .35rem 0 .45rem; padding-left: .8rem; border-left: 3px solid #8eabc0; color: #34475c; }
+@media (max-width: 600px) { main { margin: 0; } }
+@media print { body { background: #fff; } main { margin: 0; padding: 0; } h2, h3 { break-after: avoid; } }
+</style>
+</head>
+<body>
+<main>
+<h1 class="title">研发文档审查报告</h1>
+<p class="subtitle">SmartPlant 单盆样机</p>
+<p class="meta">原文  closure.docx</p>
+<p class="meta">审查范围  嵌入式项目，验收与结题，结题报告</p>
+<p class="meta">报告门禁  三道门禁通过，覆盖 3 个文档部分</p>
+<h2 class="heading">总体评价</h2>
+<table><thead><tr><th scope="col">已满足</th><th scope="col">发现问题</th><th scope="col">证据不足</th><th scope="col">不适用</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>17</td><td>0</td></tr></tbody></table>
+<p class="body">产品画像  本次审查围绕《SmartPlant 单盆样机》的验收与结题阶段文档展开。</p>
+<p class="body">短板与补证  审查结果记录了 0 条问题、17 条证据不足。</p>
+<p class="body">补充核对  本报告列出 0 条独立候选提示，请结合对应原文章节判断。</p>
+<h2 class="heading">立项到结题的文件链核对</h2>
+<p class="meta">立项  initiation · initiation.docx</p>
+<p class="meta">设计  design · design.docx</p>
+<p class="meta">样机测试  test · test.docx</p>
+<p class="meta">结题  closure · closure.docx</p>
+<h3 class="entry">D01  串口波特率</h3>
+<p class="body">立项目标  9600  bit/s</p>
+<p class="body">目标承接  变更有依据</p>
+<p class="body">达成证据  达成值有测试证据</p>
+<p class="body">测试核对项  D01</p>
+<p class="body">核对说明  CR-01 批准改为 115200，测试与结题值一致。</p>
+<blockquote class="evidence">立项原文  目标与验证（B0004）「串口波特率目标为 9600 bit/s。」</blockquote>
+<blockquote class="evidence">设计原文  样机联调（B0004）「串口监视器的目标波特率为 115200 bit/s，样机联调时验证。」</blockquote>
+<blockquote class="evidence">样机测试原文  样机联调（B0004）「样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。」</blockquote>
+<blockquote class="evidence">结题原文  目标与验证（B0004）「串口监视器实测按 115200 bit/s 正常收发。」</blockquote>
+<blockquote class="evidence">变更依据  范围说明（B0008）「变更单 CR-01 已批准：为统一串口调试工具，波特率由 9600 调整为 115200 bit/s。」</blockquote>
+<h3 class="entry">D02  OLED 刷新周期</h3>
+<p class="body">立项目标  不超过 3  秒</p>
+<p class="body">目标承接  目标变更未见依据</p>
+<p class="body">达成证据  结题结论与测试冲突</p>
+<p class="body">测试核对项  D02</p>
+<p class="body">核对说明  3 秒改为 1 秒未见变更依据，实测最长 2 秒。</p>
+<blockquote class="evidence">立项原文  目标与验证（B0005）「OLED 状态刷新周期应不超过 3 秒。」</blockquote>
+<blockquote class="evidence">设计原文  样机联调（B0005）「OLED 的状态刷新周期应不超过 1 秒，样机联调时验证。」</blockquote>
+<blockquote class="evidence">样机测试原文  样机联调（B0005）「OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。」</blockquote>
+<blockquote class="evidence">结题原文  目标与验证（B0005）「OLED 达成 1 秒刷新周期，验证通过。」</blockquote>
+<h3 class="entry">D03  低水位停泵</h3>
+<p class="body">立项目标  2 秒内停泵</p>
+<p class="body">目标承接  目标沿用</p>
+<p class="body">达成证据  未找到验证证据或达成结论</p>
+<p class="body">测试核对项  D03</p>
+<p class="body">核对说明  保留 2 秒停泵目标，尚无实测。</p>
+<blockquote class="evidence">立项原文  目标与验证（B0006）「低水位触发后应在 2 秒内停泵。」</blockquote>
+<blockquote class="evidence">设计原文  样机联调（B0006）「低水位触发后应在 2 秒内停泵，样机联调时验证。」</blockquote>
+<blockquote class="evidence">样机测试原文  样机联调（B0006）「本次为样机联调，低水位停泵尚未安排实测。」</blockquote>
+<blockquote class="evidence">结题原文  目标与验证（B0006）「低水位停泵尚未取得实测证据。」</blockquote>
+<h2 class="heading">问题与补证</h2>
+<h3 class="entry">GEN-001  研发目标明确性（证据不足）</h3>
+<p class="body">审查判断  该条仅用于演练条款覆盖，未设置人工预期。</p>
+<p class="body">处理建议  人工审核时逐条补充结论和证据。</p>
+<h3 class="entry">GEN-002  技术方案合理性（证据不足）</h3>
+<p class="body">审查判断  该条仅用于演练条款覆盖，未设置人工预期。</p>
+<p class="body">处理建议  人工审核时逐条补充结论和证据。</p>
+<h3 class="entry">GEN-003  开发过程与设计一致性（证据不足）</h3>
+<p class="body">审查判断  该条仅用于演练条款覆盖，未设置人工预期。</p>
+<p class="body">处理建议  人工审核时逐条补充结论和证据。</p>
+<h3 class="entry">GEN-004  研发过程记录（证据不足）</h3>
+<p class="body">审查判断  该条仅用于演练条款覆盖，未设置人工预期。</p>
+<p class="body">处理建议  人工审核时逐条补充结论和证据。</p>
+<h3 class="entry">GEN-005  功能测试与验证（证据不足）</h3>
+<p class="body">审查判断  该条仅用于演练条款覆盖，未设置人工预期。</p>
+<p class="body">处理建议  人工审核时逐条补充结论和证据。</p>
+<h3 class="entry">GEN-006  阶段成果与目标对应关系（证据不足）</h3>
+<p class="body">审查判断  该条仅用于演练条款覆盖，未设置人工预期。</p>
+<p class="body">处理建议  人工审核时逐条补充结论和证据。</p>
+<h3 class="entry">EMB-001  硬件设计合理性（证据不足）</h3>
+<p class="body">审查判断  该条仅用于演练条款覆盖，未设置人工预期。</p>
+<p class="body">处理建议  人工审核时逐条补充结论和证据。</p>
+<h3 class="entry">EMB-002  引脚与外设配置（证据不足）</h3>
+<p class="body">审查判断  该条仅用于演练条款覆盖，未设置人工预期。</p>
+<p class="body">处理建议  人工审核时逐条补充结论和证据。</p>
+<h3 class="entry">EMB-003  固件程序结构（证据不足）</h3>
+<p class="body">审查判断  该条仅用于演练条款覆盖，未设置人工预期。</p>
+<p class="body">处理建议  人工审核时逐条补充结论和证据。</p>
+<h3 class="entry">EMB-004  实时性与资源管理（证据不足）</h3>
+<p class="body">审查判断  该条仅用于演练条款覆盖，未设置人工预期。</p>
+<p class="body">处理建议  人工审核时逐条补充结论和证据。</p>
+<h3 class="entry">EMB-005  异常处理与保护机制（证据不足）</h3>
+<p class="body">审查判断  该条仅用于演练条款覆盖，未设置人工预期。</p>
+<p class="body">处理建议  人工审核时逐条补充结论和证据。</p>
+<h3 class="entry">CON-001  同一指标与参数的口径一致性（证据不足）</h3>
+<p class="body">审查判断  该条仅用于演练条款覆盖，未设置人工预期。</p>
+<p class="body">处理建议  人工审核时逐条补充结论和证据。</p>
+<h3 class="entry">CON-002  实测与结论的可比性和证据支撑（证据不足）</h3>
+<p class="body">审查判断  该条仅用于演练条款覆盖，未设置人工预期。</p>
+<p class="body">处理建议  人工审核时逐条补充结论和证据。</p>
+<h3 class="entry">CON-003  同一事项的时间线一致性（证据不足）</h3>
+<p class="body">审查判断  该条仅用于演练条款覆盖，未设置人工预期。</p>
+<p class="body">处理建议  人工审核时逐条补充结论和证据。</p>
+<h3 class="entry">CON-004  标题中的事实判断与正文一致（证据不足）</h3>
+<p class="body">审查判断  该条仅用于演练条款覆盖，未设置人工预期。</p>
+<p class="body">处理建议  人工审核时逐条补充结论和证据。</p>
+<h3 class="entry">FMT-05  结题报告分节与定位（证据不足）</h3>
+<p class="body">审查判断  该条仅用于演练条款覆盖，未设置人工预期。</p>
+<p class="body">处理建议  人工审核时逐条补充结论和证据。</p>
+<h3 class="entry">FMT-06  交付清单与附件索引（证据不足）</h3>
+<p class="body">审查判断  该条仅用于演练条款覆盖，未设置人工预期。</p>
+<p class="body">处理建议  人工审核时逐条补充结论和证据。</p>
+<h2 class="heading">其他条款结论</h2>
+<p class="body">当前展示范围内没有其他条款结论。</p>
+<h2 class="heading">候选提示（待人工判断）</h2>
+<p class="body">当前展示范围内没有独立候选提示。</p>
+<h2 class="heading">格式检查与人工核实</h2>
+<p class="body">当前自动规则没有命中。</p>
+<p class="body">待人工核实  页眉页脚、文本框、图内文字和公式的内容及排版请对照原文件核实。</p>
+<h2 class="heading">外部参考（待人工判断）</h2>
+<p class="body">本轮没有登记外部资料快照。</p>
+</main>
+</body>
+</html>

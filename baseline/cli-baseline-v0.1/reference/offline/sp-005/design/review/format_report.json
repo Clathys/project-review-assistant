@@ -1,0 +1,33 @@
+{
+    "version": "0.1",
+    "issues": [
+        {
+            "code": "LAY-01",
+            "message": "标题从 1 跳到 3 级。",
+            "evidence": {
+                "block_id": "B0005",
+                "heading_path": [
+                    "供电接口",
+                    "线材与接口"
+                ],
+                "quote": "线材与接口"
+            }
+        },
+        {
+            "code": "LAY-02",
+            "message": "保留了独立的待填写占位符。",
+            "evidence": {
+                "block_id": "B0006",
+                "heading_path": [
+                    "供电接口",
+                    "线材与接口"
+                ],
+                "quote": "[TBD]",
+                "cell_id": "R1C2"
+            }
+        }
+    ],
+    "manual": [
+        "页眉页脚、文本框、图内文字和公式的内容及排版请对照原文件核实。"
+    ]
+}

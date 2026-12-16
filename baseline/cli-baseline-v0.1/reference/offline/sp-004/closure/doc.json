@@ -1,0 +1,87 @@
+{
+    "schema_version": "1.0",
+    "metadata": {
+        "file_name": "closure.docx",
+        "file_type": "docx",
+        "parsed_at": "2026-12-15T18:16:47.763474+00:00",
+        "block_count": 8
+    },
+    "blocks": [
+        {
+            "type": "paragraph",
+            "block_index": 0,
+            "style": "Title",
+            "text": "SmartPlant 单盆样机",
+            "block_id": "B0001",
+            "heading_path": []
+        },
+        {
+            "type": "paragraph",
+            "block_index": 1,
+            "style": "Normal",
+            "text": "结题报告 V1.0",
+            "block_id": "B0002",
+            "heading_path": []
+        },
+        {
+            "type": "paragraph",
+            "block_index": 2,
+            "style": "Heading 1",
+            "text": "目标与验证",
+            "block_id": "B0003",
+            "heading_path": [
+                "目标与验证"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 3,
+            "style": "Normal",
+            "text": "串口监视器实测按 115200 bit/s 正常收发。",
+            "block_id": "B0004",
+            "heading_path": [
+                "目标与验证"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 4,
+            "style": "Normal",
+            "text": "OLED 达成 1 秒刷新周期，验证通过。",
+            "block_id": "B0005",
+            "heading_path": [
+                "目标与验证"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 5,
+            "style": "Normal",
+            "text": "低水位停泵尚未取得实测证据。",
+            "block_id": "B0006",
+            "heading_path": [
+                "目标与验证"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 6,
+            "style": "Heading 1",
+            "text": "范围说明",
+            "block_id": "B0007",
+            "heading_path": [
+                "范围说明"
+            ]
+        },
+        {
+            "type": "paragraph",
+            "block_index": 7,
+            "style": "Normal",
+            "text": "本报告覆盖单盆样机。",
+            "block_id": "B0008",
+            "heading_path": [
+                "范围说明"
+            ]
+        }
+    ]
+}

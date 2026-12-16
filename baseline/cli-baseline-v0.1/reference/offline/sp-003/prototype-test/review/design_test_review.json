@@ -1,0 +1,96 @@
+{
+    "rows": [
+        {
+            "id": "D01",
+            "name": "串口监视器波特率",
+            "target": "115200",
+            "unit": "bit/s",
+            "verification_stage": "样机联调",
+            "evidence": [
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "串口监视器的目标波特率为 115200 bit/s，样机联调时验证。"
+                }
+            ],
+            "status": "matched",
+            "reason": "B0004 明确记录样机联调期间串口监视器按 115200 bit/s 正常收发，与目标口径一致并符合设计。",
+            "test_evidence": [
+                {
+                    "block_id": "B0004",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "样机联调期间，串口监视器按 115200 bit/s 正常收发，符合设计。"
+                }
+            ]
+        },
+        {
+            "id": "D02",
+            "name": "OLED 状态刷新周期",
+            "target": "不超过 1 秒",
+            "unit": "秒",
+            "verification_stage": "样机联调",
+            "evidence": [
+                {
+                    "block_id": "B0005",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "OLED 的状态刷新周期应不超过 1 秒，样机联调时验证。"
+                }
+            ],
+            "status": "deviated",
+            "reason": "B0005 记录 OLED 连续观察 10 次，最长刷新周期为 2 秒，超过“不超过 1 秒”的设计上限，结果明确偏离目标。",
+            "test_evidence": [
+                {
+                    "block_id": "B0005",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "OLED 连续观察 10 次，最长刷新周期为 2 秒，超过设计上限。"
+                }
+            ]
+        },
+        {
+            "id": "D03",
+            "name": "低水位触发后停泵时间",
+            "target": "在 2 秒内停泵",
+            "unit": "秒",
+            "verification_stage": "样机联调",
+            "evidence": [
+                {
+                    "block_id": "B0006",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "低水位触发后应在 2 秒内停泵，样机联调时验证。"
+                }
+            ],
+            "status": "missing",
+            "reason": "B0006 明确说明本次样机联调中低水位停泵尚未安排实测，未找到停泵时间测试记录。",
+            "test_evidence": [
+                {
+                    "block_id": "B0006",
+                    "heading_path": [
+                        "样机联调"
+                    ],
+                    "quote": "本次为样机联调，低水位停泵尚未安排实测。"
+                }
+            ]
+        }
+    ],
+    "no_targets_reason": "",
+    "design": {
+        "document_id": "design",
+        "source_name": "design.docx",
+        "source_sha256": "243265b8c6f8420be9f8af5f4febc86bd51b0dc812344c31d4033489504a41be",
+        "document_sha256": "a56c175f3b6b3e62f48e576b7c809df4422f50f06ad27f05284b468332637c81"
+    },
+    "test": {
+        "document_id": "prototype-test",
+        "source_name": "prototype-test.docx"
+    }
+}

@@ -1,0 +1,15 @@
+[
+  {
+    "title": "供电参考快照（合成验收示例）",
+    "url": "https://example.com/usb-example",
+    "direction": "interfaces",
+    "snapshot_text": "示例快照内容：现场核对 USB 供电条件。",
+    "quote": "现场核对 USB 供电条件",
+    "note": "这条合成资料用于验收引用和定位链路。",
+    "evidence": [
+      {
+        "block_id": "B0004"
+      }
+    ]
+  }
+]

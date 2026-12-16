@@ -1,0 +1,122 @@
+
+{
+  "standard_id": "GENERAL",
+  "standard_version": "0.1",
+  "description": "通用研发项目审查标准",
+  "requirements": [
+    {
+      "requirement_id": "GEN-001",
+      "category": "requirements",
+      "name": "研发目标明确性",
+      "description": "检查项目目标、功能需求和预期成果是否明确。",
+      "applicability": "required",
+      "applicable_stages": ["planning", "design", "development", "integration_testing", "acceptance"],
+      "condition": null,
+      "review_questions": [
+        "项目需要解决什么问题？",
+        "是否明确规定预期实现的功能？",
+        "是否存在无法验证的模糊目标？"
+      ],
+      "evidence_requirements": [
+        "项目需求说明",
+        "项目目标描述",
+        "功能需求记录"
+      ]
+    },
+    {
+      "requirement_id": "GEN-002",
+      "category": "technical_design",
+      "name": "技术方案合理性",
+      "description": "检查技术方案是否能够支撑项目目标。",
+      "applicability": "required",
+      "applicable_stages": ["design", "development", "integration_testing", "acceptance"],
+      "condition": null,
+      "review_questions": [
+        "技术方案是否覆盖主要功能需求？",
+        "关键技术选型是否有合理依据？",
+        "是否存在明显的技术实现障碍？"
+      ],
+      "evidence_requirements": [
+        "总体设计方案",
+        "技术选型说明",
+        "系统架构说明"
+      ]
+    },
+    {
+      "requirement_id": "GEN-003",
+      "category": "development",
+      "name": "开发过程与设计一致性",
+      "description": "检查实际开发内容是否与已确认的设计方案保持一致，偏差是否有记录。",
+      "applicability": "required",
+      "applicable_stages": ["development", "integration_testing", "acceptance"],
+      "condition": null,
+      "review_questions": [
+        "实际实现是否符合设计方案？",
+        "是否发生重要设计变更？",
+        "变更是否说明原因及影响？"
+      ],
+      "evidence_requirements": [
+        "设计文档",
+        "源代码",
+        "开发记录",
+        "变更记录"
+      ]
+    },
+    {
+      "requirement_id": "GEN-004",
+      "category": "documentation",
+      "name": "研发过程记录",
+      "description": "检查关键研发活动是否留下可追溯记录。",
+      "applicability": "required",
+      "applicable_stages": ["development", "integration_testing", "acceptance"],
+      "condition": null,
+      "review_questions": [
+        "关键开发活动是否有记录？",
+        "重要问题及解决过程是否可追溯？"
+      ],
+      "evidence_requirements": [
+        "开发日志",
+        "问题记录",
+        "版本记录"
+      ]
+    },
+    {
+      "requirement_id": "GEN-005",
+      "category": "testing",
+      "name": "功能测试与验证",
+      "description": "检查已实现功能是否有对应的测试方法和验证结果。",
+      "applicability": "required",
+      "applicable_stages": ["development", "integration_testing", "acceptance"],
+      "condition": null,
+      "review_questions": [
+        "已经实现的功能是否经过测试？",
+        "测试方法是否能够验证对应需求？",
+        "测试结果是否有证据支撑？"
+      ],
+      "evidence_requirements": [
+        "测试方案",
+        "测试记录",
+        "测试结果"
+      ]
+    },
+    {
+      "requirement_id": "GEN-006",
+      "category": "deliverables",
+      "name": "阶段成果与目标对应关系",
+      "description": "检查当前阶段已完成成果是否与阶段目标相对应。",
+      "applicability": "required",
+      "applicable_stages": ["development", "integration_testing", "acceptance"],
+      "condition": null,
+      "review_questions": [
+        "当前阶段已经完成哪些成果？",
+        "成果是否有实际材料或测试结果支撑？",
+        "尚未完成的工作是否有明确说明？"
+      ],
+      "evidence_requirements": [
+        "阶段成果记录",
+        "功能演示或测试结果",
+        "阶段总结"
+      ]
+    }
+  ]
+}
